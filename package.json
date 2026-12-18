@@ -1,0 +1,1 @@
+{"name":"the-garden-lodge","version":"0.1.0","private":true,"type":"module","scripts":{"check":"node --check app.js && node --check api/mcp.js"}}
