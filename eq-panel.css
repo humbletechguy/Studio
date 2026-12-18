@@ -1,0 +1,11 @@
+.studio-eq{background:#1b1e1c;color:#e7e3d9;border:1px solid #50534d;border-radius:8px;padding:16px;font-family:inherit;box-shadow:inset 0 1px #ffffff12}
+.studio-eq h2{font-size:1.1rem;margin:0 0 12px;letter-spacing:.04em}
+.eq-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.eq-toolbar button{background:#30342f;color:inherit;border:1px solid #686b60;border-radius:4px;padding:8px 12px;cursor:pointer}
+.eq-toolbar button[aria-pressed=true]{border-color:#d7b77a;color:#d7b77a}
+.studio-eq svg{width:100%;margin:12px 0;background:#111411;border-radius:4px}
+.eq-bands{display:grid;grid-template-columns:repeat(15,minmax(36px,1fr));gap:4px;overflow-x:auto;padding:8px 0 16px}
+.eq-bands label{display:flex;align-items:center;flex-direction:column;gap:8px;font-size:10px;font-variant-numeric:tabular-nums}
+.eq-bands input{writing-mode:vertical-lr;direction:rtl;width:24px;height:125px;accent-color:#d7b77a;cursor:ns-resize}
+.eq-bands output{white-space:nowrap;color:#d7b77a}
+.studio-eq small{color:#b3b4aa}
