@@ -5,3 +5,5 @@
 .eq-control{flex-direction:column}.eq-control input[type=range]{box-sizing:border-box}.device-controls .eq-control{align-self:stretch}.device-controls .eq-choice{justify-content:flex-start}.device-mini.blue{background:linear-gradient(#537ba2,#315c86)}.device-mini.silver{background:linear-gradient(#d0d0c8,#81857f)}.device-mini.cream{background:linear-gradient(#e0d8bd,#9f947a)}.device-mini.redkeys{background:linear-gradient(#a5433d,#632924)}.device-mini.green{background:linear-gradient(#6f9879,#345642)}
 
 .rack-eq-curve{display:block;width:100%;height:auto;max-height:130px;background:#111411;border:1px solid #45483e;border-radius:4px;margin:10px 0 0}.virtual-device:has(.rack-eq-curve) .device-controls{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px}.virtual-device:has(.rack-eq-curve) .eq-fader{flex:0 0 40px;min-width:40px}
+
+.virtual-device .device-group[hidden]{display:none!important}.rack-eq-presets{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px}.rack-eq-presets label{display:flex;align-items:center;gap:8px}.rack-eq-presets select{min-width:110px}.eq-home{margin-top:16px}
