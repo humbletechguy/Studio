@@ -248,3 +248,5 @@
 
 /* Keep preamp recall focused on adjustable controls. */
 .compact-mpa .device-ports,.compact-mpa .device-foot{display:none!important}
+
+.umc-console{padding:12px!important;background:linear-gradient(145deg,#303635,#151918)!important}.umc-heading{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:4px 0 12px}.umc-heading span{margin-left:auto;font-size:10px}.umc-channels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:12px 0}.umc-strip{min-width:0;padding:8px 3px;background:#202522;border:1px solid #ffffff20;border-radius:5px;display:flex;flex-direction:column;gap:9px}.umc-strip h4{text-align:center;font-size:11px;color:#e4c58a;margin:0}.umc-strip .eq-control{min-width:0;font-size:10px;text-align:center}.umc-strip .eq-knob{width:36px;height:36px}.umc-strip input[type=range],.umc-strip select{width:100%;min-width:0;margin:0}.umc-strip select{font-size:11px;padding:7px 1px}.umc-monitor summary{padding:12px 2px;color:#e4c58a}.umc-monitor .device-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
