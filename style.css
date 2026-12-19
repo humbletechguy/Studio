@@ -305,3 +305,5 @@ html[data-wall="blue"] .shell{background-color:#202c3c;background-blend-mode:mul
 .paper-with-picker .paper-share{flex:0 0 32px;width:32px;min-height:32px;padding:0;background:transparent;border:0;box-shadow:none;color:#29384b;font-size:22px;}
 .paper-with-picker .paper-writing{font:400 20px/32px 'Bradley Hand','Segoe Print','Chalkboard SE',cursive;color:#29384b;background:transparent;border:0;box-shadow:none;padding:0;margin:0;min-height:0;resize:none;}
 .paper-with-picker .paper-notes{display:block;margin:0;padding:0;}
+
+.home-lyric-paper.paper-with-picker textarea.paper-writing,.home-lyric-paper.paper-with-picker .paper-notes textarea.paper-writing{font-family:'Bradley Hand','Segoe Print','Chalkboard SE',cursive!important;font-size:20px!important;line-height:32px!important;color:#29384b!important;-webkit-text-fill-color:#29384b;}
