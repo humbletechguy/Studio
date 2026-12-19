@@ -1,0 +1,28 @@
+/* Drum machine: compact, touch-friendly layout for the songwriting desk. */
+.studio-home .drum-machine{padding:7px 9px 9px}
+.studio-home .drum-machine>summary{padding:5px 3px 8px;font-size:19px;letter-spacing:.02em}
+.studio-home .drum-machine>summary small{display:none}
+.studio-home .drum-face{min-width:0}
+.studio-home .drum-lcd{min-height:42px;box-sizing:border-box;padding:4px 9px;border-width:2px}
+.studio-home .drum-lcd label{margin:0;gap:6px}
+.studio-home .drum-lcd input{width:64px;font-size:24px}
+.studio-home .drum-lcd [data-groove-name]{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:45%;text-align:right}
+.studio-home .drum-transport{gap:5px;margin:7px 0}
+.studio-home .drum-transport button{min-width:0;min-height:42px;padding:4px 1px;letter-spacing:0;font-size:11px}
+.studio-home .drum-pads{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:7px 0}
+.studio-home .drum-pads button{min-width:0;min-height:46px;padding:7px 2px 4px;line-height:1.1;letter-spacing:0;font-size:11px}
+.studio-home .drum-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:9px 0}
+.studio-home .drum-controls>label{grid-column:span 2;display:flex;align-items:center;gap:6px;min-width:0;min-height:42px;margin:0;padding:0 2px;letter-spacing:0}
+.studio-home .drum-controls>label input[type=range]{flex:1 1 auto;width:0;min-width:0;margin:0;padding:0}
+.studio-home .drum-controls>select{grid-column:span 2;box-sizing:border-box;width:100%;min-width:0;min-height:42px;margin:0;padding:6px 5px;font-size:13px}
+.studio-home .drum-controls>button{box-sizing:border-box;width:100%;min-width:0;min-height:42px;padding:4px 2px;font:11px/1.1 system-ui,sans-serif;letter-spacing:0;white-space:normal}
+.studio-home .drum-editor{margin:0}
+.studio-home .drum-editor>summary{padding:8px 2px;font:13px/1.2 system-ui,sans-serif;letter-spacing:0}
+.studio-home .drum-face>[data-drum-status]{display:block;min-height:1.2em;margin-top:7px;font:10px/1.2 system-ui,sans-serif;letter-spacing:.02em;overflow-wrap:anywhere}
+@media(max-width:350px){
+ .studio-home .drum-machine{padding-inline:6px}
+ .studio-home .drum-pads{gap:4px}
+ .studio-home .drum-pads button{font-size:10px}
+ .studio-home .drum-controls{gap:4px}
+ .studio-home .drum-controls>button{font-size:10px}
+}
