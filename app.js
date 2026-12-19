@@ -1,4 +1,4 @@
-import {drumMachine,setDrumTempo} from './drum-machine.js';
+import {drumMachine,setDrumTempo} from './drum-machine.js?v=compact2';
 import {URL as BASE,KEY} from './config.js';
 import {setupVoiceCapture,formatTime,MAX_AUDIO_BYTES,recorderFor,extensionFor} from './audio.js';
 import {models,rackIds,panelHTML,applyControl,formatValue,limits,applyEQPreset,choiceAngle} from './equipment.js?v=pedal9';

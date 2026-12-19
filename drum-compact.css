@@ -26,3 +26,17 @@
  .studio-home .drum-controls{gap:4px}
  .studio-home .drum-controls>button{font-size:10px}
 }
+
+/* Rhythm and level sit in the display; editor sections share one compact row. */
+.studio-home .drum-lcd{display:flex;align-items:center;gap:5px}
+.studio-home .drum-lcd label{flex:0 0 auto;font-size:10px}
+.studio-home .drum-lcd input{width:45px;font-size:20px}
+.studio-home .drum-lcd select[data-drum-preset]{flex:1 1 auto;min-width:0;width:0;min-height:40px;padding:4px 2px;background:transparent;border:0;color:#efc56f;font-size:12px}
+.studio-home .drum-level{display:flex;align-items:center;gap:1px;flex:0 0 auto;color:#efc56f;font:10px system-ui,sans-serif}
+.studio-home .drum-level button{min-width:28px;min-height:40px;padding:0;border:0;background:transparent;color:inherit;font-size:18px}
+.studio-home .drum-level output{min-width:20px;text-align:center;font-size:11px}
+.studio-home .drum-editors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.studio-home .drum-editors .drum-editor{min-width:0}
+.studio-home .drum-editors .drum-editor>summary{padding:8px 2px;font:11px/1.2 system-ui,sans-serif;overflow-wrap:anywhere}
+.studio-home .drum-editors .drum-editor[open]{grid-column:1/-1}
+.studio-home .drum-face>[data-drum-status]:empty{display:none}
