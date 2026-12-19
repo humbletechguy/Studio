@@ -165,3 +165,33 @@
 .deck-transport [data-play]:before{content:'';position:absolute;top:5px;left:calc(50% - 7px);width:14px;height:3px;border-radius:2px;background:#20281d;box-shadow:inset 0 1px 2px #0009}
 .deck-transport [data-play][aria-label="Pause"]:before{background:#a8c88b;box-shadow:0 0 7px #a8c88b88}
 .deck-transport button:active{transform:translateY(3px);box-shadow:0 2px 0 #101410,inset 0 2px 5px #0007!important}
+
+/* Owner-photo stompbox finishes and individual faceplate geometry. */
+.real-pedal.boss.drive,.pedal-face.pedal-28{background:linear-gradient(145deg,#285d91,#123b65 65%,#102e50)!important;color:#e9c66b!important}
+.real-pedal.boss.drive .mini-dial i,.pedal-28 .eq-knob{background:conic-gradient(#e3c77d,#8b672f,#e5cc8e,#94703b,#e3c77d);border:3px solid #171a18}
+.real-pedal.boss.drive .pedal-switches:after{content:"BOSS";position:absolute;bottom:25px;font:bold 17px system-ui;color:#171b19;text-shadow:0 1px #777}
+.real-pedal.spatial,.pedal-face.pedal-29{background:linear-gradient(135deg,#ef9c35,#c76a15)!important;color:#fff2d9!important}
+.real-pedal.spatial .pedal-dials{display:grid;grid-template-columns:repeat(2,1fr);width:80%}
+.real-pedal.spatial .mini-dial i,.pedal-29 .eq-knob{background:repeating-conic-gradient(#f5edda 0 25deg,#d5c9b2 26deg 30deg);border:2px solid #e4dac5}
+.real-pedal.spatial .mini-dial i:after{background:#292a24}
+.real-pedal.spatial .pedal-art{inset:14px 4px 22px;background:repeating-linear-gradient(45deg,transparent 0 13px,#fff2d9aa 14px 16px,transparent 17px 23px),repeating-linear-gradient(-45deg,transparent 0 17px,#fff2d999 18px 20px,transparent 21px 29px)}
+.real-pedal.monument,.pedal-face.pedal-30{background:linear-gradient(145deg,#28576b,#163c4e)!important;color:#f3e7c9!important}
+.real-pedal.monument .pedal-art{inset:62px 4px 12px;background:#e8d9b7;clip-path:polygon(0 85%,15% 55%,26% 62%,48% 7%,57% 19%,66% 14%,80% 64%,100% 38%,100% 100%,0 100%)}
+.real-pedal.afterneath,.pedal-face.pedal-32{background:linear-gradient(140deg,#ded8c5,#bfb9a8 46%,#191b1a 47%,#101211)!important;color:#f3ead7!important}
+.real-pedal.afterneath .pedal-dials{color:#24231f;display:grid;grid-template-columns:repeat(3,1fr)}
+.real-pedal.afterneath .pedal-art{inset:65px 3px 12px;background:#ddd5bd;clip-path:polygon(0 0,12% 34%,22% 5%,31% 58%,43% 12%,52% 42%,63% 0,72% 48%,84% 9%,100% 0,100% 90%,86% 65%,73% 100%,58% 69%,45% 100%,30% 66%,15% 100%,0 70%)}
+.real-pedal.dirt,.pedal-face.pedal-dirt-transmitter{background:linear-gradient(180deg,#56c1c0 0 60%,#111918 61%)!important;color:#bce9df!important}
+.real-pedal.dirt .pedal-brand,.real-pedal.dirt .pedal-dials{color:#132b2a}
+.real-pedal.dirt .pedal-dials{display:grid;grid-template-columns:repeat(2,1fr);width:85%;border:1px solid #214c4b;border-radius:3px;padding:4px}
+.real-pedal.dirt .mini-dial i{width:22px;height:22px;border-radius:4px}
+.real-pedal.dirt .pedal-art{position:absolute;inset:75px 4px 20px;background:repeating-radial-gradient(circle at 10% 50%,transparent 0 7px,#173b3b88 8px 9px,transparent 10px 14px);z-index:-1}
+.real-pedal.dl4,.pedal-face.pedal-31{background:linear-gradient(145deg,#6ab8a0,#327d68 60%,#225848)!important;color:#e7e9d8!important}
+.real-pedal.dl4 .pedal-dials{background:linear-gradient(120deg,#b8bcb2,#777e76,#d4d5ca);border:2px solid #255b4d;border-radius:5px;padding:5px 2px;color:#202b25}
+.real-pedal.dl4 .pedal-brand{background:#171d19;border:1px solid #a7b7a9;padding:2px 9px;border-radius:3px}
+.real-pedal.looper{background:linear-gradient(145deg,#e9e6db,#b7b8ad);color:#182b38}
+.real-pedal.looper .pedal-dials{background:#3578a2;padding:6px;width:90%;border-radius:3px;color:white}
+.real-pedal.looper .pedal-switches{background:#151b20;color:#eee;padding:5px;border-radius:3px}
+.pedal-face.pedal-29 .device-controls,.pedal-face.pedal-dirt-transmitter .device-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pedal-face.pedal-32 .device-group,.pedal-face.pedal-dirt-transmitter .device-group{background:#151a19cc!important;color:#eee7d7;padding:10px!important;border-radius:4px}
+.pedal-face .device-view,.pedal-face .device-foot{background:#141a18cc;color:#e6e0cf;padding:8px;border-radius:4px}
+.real-pedal .pedal-art{pointer-events:none}
