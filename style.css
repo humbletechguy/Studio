@@ -385,3 +385,27 @@ html[data-wall="blue"] .shell{background-color:#202c3c;background-blend-mode:mul
 
 /* Continuous studio desk */
 .studio-home .unified-console{padding:9px;gap:3px;border:1px solid #73583c;border-radius:8px;background:linear-gradient(90deg,#513922,#806044 2%,#3b2c20 5%,#30251d 95%,#806044 98%,#513922);box-shadow:0 8px 20px #0005,0 0 24px rgba(222,164,73,calc(var(--lodge-light,.65)*.16))}.unified-console .recorder-console,.unified-console .drum-machine{margin:0!important;border-radius:3px;border:1px solid #66695b;box-shadow:inset 0 1px 0 #ffffff22,0 2px 5px #0008}.unified-console .drum-machine>summary{padding:10px;letter-spacing:.08em}.recorder-heading,.rack-brand,.drum-transport,.drum-controls,.drum-channel{font-family:system-ui,sans-serif;font-weight:600;letter-spacing:.045em}.drum-lcd,.tempo-readout,.tempo-value{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums}.studio-light-switch{margin-left:auto;border:1px solid #857455;background:#38382e;color:#e4c589;border-radius:50%;width:30px;height:30px;min-height:30px;padding:0;box-shadow:inset 0 1px 2px #fff2}.studio-light-switch:active{box-shadow:inset 0 2px 5px #0009}.studio-home .oak-rack{box-shadow:0 8px 20px #0006,0 0 28px rgba(221,163,77,calc(var(--lodge-light,.65)*.2))}.studio-home .rack-expand>summary:active{filter:brightness(.92)}
+
+/* Physical pedalboard: compact controls, textured mounting surface and hardware. */
+.pedal-console{padding:12px;border:1px solid #665d43;border-radius:12px;background:linear-gradient(100deg,#30251d,#171c19 12%,#171c19 88%,#30251d);box-shadow:inset 0 0 12px #0008,0 8px 20px #0004}
+.pedal-preset-bar{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;padding:8px 4px 14px}
+.pedal-preset-bar label{min-width:0;font-size:11px;color:#c9c0a7}
+.pedal-preset-bar input,.pedal-preset-bar select{width:100%;min-width:0;font-size:13px;padding:9px 7px}
+.pedal-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px!important;align-items:start;padding:10px;background:repeating-linear-gradient(0deg,#202421 0 3px,#191d1a 4px 7px);border-radius:6px}
+.pedal-grid .board-slot{min-width:0;padding:0!important}
+.pedal-grid .board-slot:has(.pedal-31){grid-column:1/-1}
+.pedal-grid .virtual-device.clean-stomp{width:100%;padding:13px 9px 10px;border-radius:7px;box-shadow:inset 1px 1px 2px #fff5,inset -3px -4px 5px #0006,0 5px 8px #0009}
+.pedal-grid .stomp-brand{font-size:8px;letter-spacing:.1em;margin-bottom:10px}
+.pedal-grid .stomp-controls{gap:9px 4px}
+.pedal-grid .eq-control{font-size:10px;gap:3px}
+.pedal-grid .eq-control output{font-size:9px}
+.pedal-grid .eq-knob{width:36px;height:36px;border-width:2px}
+.pedal-grid .stomp-title{font-family:Arial,sans-serif;font-size:15px;letter-spacing:-.03em;margin:12px 0 8px}
+.pedal-grid .clean-stomp select{font-size:10px;padding:5px 2px}
+.pedal-grid .stomp-base{height:24px;width:24px;margin:7px auto 0;border-radius:50%;border:2px solid #62635d;background:conic-gradient(#bfc0b9,#555852,#e1e0d7,#686b65,#bfc0b9);box-shadow:0 2px 4px #0009}
+.pedal-grid .pedal-28 .stomp-base{width:100%;height:35px;border-radius:4px;background:repeating-linear-gradient(#242725 0 4px,#343734 5px 7px);border-color:#151715}
+.pedal-grid .pedal-28 .eq-control.unset .eq-knob{background:conic-gradient(#d6bb7c,#806031,#e9d09b,#8d6b35,#d6bb7c)!important;opacity:1}
+.pedal-grid .pedal-dirt-transmitter{background:linear-gradient(180deg,#4db7b5 0 78%,#171f1e 78%)!important}
+.pedal-grid .pedal-dirt-transmitter .stomp-title{background:transparent;color:#102c2b;padding:0}
+.pedal-grid .pedal-31 .stomp-controls{padding:8px 5px}
+@media(max-width:380px){.pedal-console{padding:7px}.pedal-grid{padding:5px;gap:7px!important}.pedal-grid .eq-knob{width:30px;height:30px}.pedal-grid .stomp-title{font-size:13px}.pedal-preset-bar{grid-template-columns:1fr 1fr}.pedal-preset-bar button{grid-column:1/-1}}
