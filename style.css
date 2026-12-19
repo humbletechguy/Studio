@@ -288,3 +288,6 @@ html[data-wall="blue"] .shell{background-color:#202c3c;background-blend-mode:mul
 .home-tape .deck-transport button{height:40px;min-height:40px}
 .home-tape .deck-clock{padding:4px 8px}
 .home-tape .deck-advanced{margin:0;font-size:.75rem}
+
+/* Keep playback transport simple; hide optional looping controls. */
+.recording-deck .deck-advanced,.recording-deck .deck-full-loop{display:none!important}
