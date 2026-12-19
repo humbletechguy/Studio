@@ -221,3 +221,5 @@ async function boot(){
  }
 }
 boot();
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mpa-switch]');if(!b)return;e.preventDefault();const label=b.closest('.mpa-switch'),select=label.querySelector('select');select.selectedIndex=(select.selectedIndex+1)%select.options.length;select.dispatchEvent(new Event('input',{bubbles:true}));label.querySelector('output').textContent=select.value||'Unset';b.setAttribute('aria-label',select.getAttribute('aria-label')+': '+(select.value||'Unset'))});
