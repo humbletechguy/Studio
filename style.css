@@ -295,3 +295,13 @@ html[data-wall="blue"] .shell{background-color:#202c3c;background-blend-mode:mul
 .paper-with-picker{margin-top:0}.home-lyric-paper #desk-song-select{appearance:auto;width:100%;font:bold 1.35rem/28px Georgia,serif;color:#433522;background:transparent;border:0;box-shadow:none;padding:0;margin:0;min-height:32px}.paper-with-picker .inline-paper{padding:0;margin-top:8px}.paper-with-picker .inline-paper summary{min-height:28px}.paper-with-picker .paper-title{padding-right:0}
 
 .home-lyric-paper .paper-writing{display:block;width:100%;box-sizing:border-box;background:transparent!important;color:#433522!important;border:0!important;border-radius:0!important;box-shadow:none!important;outline:none!important;padding:0!important;margin:0!important;font:16px/28px Georgia,serif!important;resize:none;overflow:hidden;min-height:56px}.home-lyric-paper .paper-writing::placeholder{color:#897746;opacity:.8}.home-lyric-paper .paper-title{margin-bottom:28px}.home-lyric-paper .paper-notes{display:block;color:#433522!important;font:bold 16px/28px Georgia,serif;margin:28px 0 0!important}.home-lyric-paper .paper-writing:focus{outline:none!important;box-shadow:none!important}
+
+/* Songwriter's legal pad */
+.home-lyric-paper.paper-with-picker{background:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,rgba(85,100,112,.20) 31px,rgba(85,100,112,.20) 32px),#f5e39b;color:#29384b;padding:18px 18px 16px 32px;position:relative;min-height:0;font-family:'Bradley Hand','Segoe Print','Chalkboard SE',cursive;}
+.paper-with-picker:before{content:'';position:absolute;left:22px;top:0;bottom:0;border-left:1px solid #c77b71;pointer-events:none}
+.paper-with-picker .paper-title{display:flex;align-items:center;gap:6px;margin:0 0 8px;padding:0;flex-wrap:nowrap}
+.paper-with-picker .paper-name{flex:1;min-width:0;width:0;background:transparent;border:0;box-shadow:none;color:#29384b;font:700 26px/32px 'Bradley Hand','Segoe Print','Chalkboard SE',cursive;padding:0;}
+.paper-with-picker #desk-song-select{flex:0 0 30px;width:30px;min-width:0;padding:0;border:0;background:transparent;color:#29384b;appearance:none;font-size:20px;text-align:center;}
+.paper-with-picker .paper-share{flex:0 0 32px;width:32px;min-height:32px;padding:0;background:transparent;border:0;box-shadow:none;color:#29384b;font-size:22px;}
+.paper-with-picker .paper-writing{font:400 20px/32px 'Bradley Hand','Segoe Print','Chalkboard SE',cursive;color:#29384b;background:transparent;border:0;box-shadow:none;padding:0;margin:0;min-height:0;resize:none;}
+.paper-with-picker .paper-notes{display:block;margin:0;padding:0;}
