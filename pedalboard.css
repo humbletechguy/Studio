@@ -102,3 +102,80 @@
 .real-pedal strong{margin-top:auto}
 .real-pedal.spatial .pedal-art,.real-pedal.monument .pedal-art,.real-pedal.afterneath .pedal-art,.real-pedal.dirt .pedal-art{opacity:.25}
 .real-pedal.afterneath .pedal-dials{color:#171b18}
+
+/* Aligned instrument panels: every control owns one equal-width cell. */
+.pedal-console .pedal-grid{grid-template-columns:minmax(0,1fr)!important;justify-items:center;gap:12px!important}
+.pedal-console .pedal-grid .board-slot{width:100%;max-width:520px}
+.pedal-console .pedal-grid .board-slot:has(.pedal-31){grid-column:auto}
+.virtual-device.pedal-face.clean-stomp{height:auto!important;min-height:0;padding:12px!important}
+.pedal-face.clean-stomp .stomp-brand{margin:0 0 9px;font-size:9px;letter-spacing:.11em}
+.pedal-face.clean-stomp .stomp-controls{width:100%;box-sizing:border-box;gap:12px 4px}
+.pedal-face.clean-stomp .stomp-controls .eq-control{
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+ justify-content:stretch!important;justify-items:center!important;align-content:start!important;
+ box-sizing:border-box;width:100%;min-width:0!important;max-width:none!important;
+ margin:0!important;padding:0!important;gap:4px!important;
+ text-align:center;letter-spacing:normal
+}
+.pedal-face.clean-stomp .stomp-controls .eq-control>span:first-child{
+ display:flex;justify-content:center;align-items:end;text-align:center;
+ min-height:2.3em;width:100%;padding:0 2px;box-sizing:border-box;
+ overflow-wrap:normal;word-break:normal
+}
+.pedal-face.clean-stomp .stomp-controls .eq-control output{
+ display:block;width:100%;min-height:2.35em;box-sizing:border-box;
+ text-align:center;letter-spacing:normal;line-height:1.15
+}
+.pedal-face.clean-stomp .stomp-controls .eq-knob,
+.pedal-face.clean-stomp .stomp-controls .selector-dial{margin:0 auto;flex:none}
+.pedal-face.clean-stomp .stomp-title{margin:8px 0 0!important;padding:7px 4px 2px!important}
+.pedal-face.clean-stomp.pedal-28 .stomp-controls{grid-template-columns:repeat(3,minmax(0,1fr))!important;padding:8px 4px}
+.pedal-face.clean-stomp.pedal-28 .stomp-controls .eq-control:nth-child(3){grid-column:auto;margin:0!important}
+.pedal-face.clean-stomp.pedal-29 .stomp-controls{grid-template-columns:repeat(2,minmax(0,1fr))!important;padding:9px 5px}
+.pedal-face.clean-stomp.pedal-29 .stomp-controls [data-face-control="Mode"]{
+ grid-column:1/-1!important;grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr)!important;
+ align-items:center;gap:8px!important;margin:0!important
+}
+.pedal-face.clean-stomp.pedal-29 .stomp-controls [data-face-control="Mode"]>span:first-child{
+ min-height:0;justify-content:flex-end;padding:0
+}
+.pedal-face.clean-stomp.pedal-29 .stomp-controls [data-face-control="Mode"] output{
+ min-height:0;text-align:left
+}
+.pedal-face.clean-stomp.pedal-30 .stomp-controls,
+.pedal-face.clean-stomp.pedal-32 .stomp-controls,
+.pedal-face.clean-stomp.pedal-31 .stomp-controls{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.pedal-face.clean-stomp.pedal-30 .stomp-controls{padding:6px 3px}
+.pedal-face.clean-stomp.pedal-30 .stomp-art{height:27%;opacity:.48}
+.pedal-face.clean-stomp.pedal-30 .stomp-title{background:#ebdfc2!important}
+.pedal-face.clean-stomp.pedal-32 .stomp-controls{padding:9px 4px}
+.pedal-face.clean-stomp.pedal-32 .stomp-controls [data-face-control="Mode"]{
+ grid-column:1/-1!important;grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr)!important;
+ align-items:center;gap:8px!important
+}
+.pedal-face.clean-stomp.pedal-32 .stomp-controls [data-face-control="Mode"]>span:first-child{
+ min-height:0;justify-content:flex-end;padding:0
+}
+.pedal-face.clean-stomp.pedal-32 .stomp-controls [data-face-control="Mode"] output{min-height:0;text-align:left}
+.pedal-face.clean-stomp.pedal-dirt-transmitter .stomp-controls{grid-template-columns:repeat(2,minmax(0,1fr))!important;padding:9px 5px}
+.pedal-face.clean-stomp.pedal-31 .stomp-controls{padding:10px 6px!important}
+@media(min-width:720px){
+ .pedal-console .pedal-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:start}
+ .pedal-console .pedal-grid .board-slot:has(.pedal-31){grid-column:1/-1;max-width:700px}
+ .pedal-face.clean-stomp.pedal-31 .stomp-controls{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+}
+
+/* Home thumbnails are visual shortcuts, not miniature control labels. */
+.studio-pedal-strip .real-board{align-items:stretch;scroll-snap-type:x proximity;padding:8px 2px 13px;gap:9px}
+.studio-pedal-strip .real-pedal{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;flex:0 0 100px;height:116px;box-sizing:border-box;gap:6px;padding:8px 6px!important}
+.studio-pedal-strip .real-pedal.dl4{flex-basis:166px}
+.studio-pedal-strip .real-pedal .pedal-brand{display:block;min-height:14px;width:100%;font:700 7px/1.1 system-ui,sans-serif;letter-spacing:.04em;text-align:center}
+.studio-pedal-strip .real-pedal .pedal-dials{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;justify-items:center;align-content:center;gap:5px 2px!important;width:100%;min-height:40px;box-sizing:border-box}
+.studio-pedal-strip .real-pedal.spatial .pedal-dials,.studio-pedal-strip .real-pedal.dirt .pedal-dials{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.studio-pedal-strip .real-pedal.dl4 .pedal-dials{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+.studio-pedal-strip .real-pedal .mini-dial{display:flex;justify-content:center;align-items:center;min-width:0}
+.studio-pedal-strip .real-pedal .mini-dial i{box-sizing:border-box;width:16px!important;height:16px!important;border-width:1px!important}
+.studio-pedal-strip .real-pedal .mini-dial small{display:none!important}
+.studio-pedal-strip .real-pedal strong{display:block;margin:auto 0 0;max-width:100%;font:700 10px/1.08 system-ui,sans-serif;text-align:center;letter-spacing:normal;overflow-wrap:normal}
+.studio-pedal-strip .real-pedal .pedal-subtitle{display:none!important}
+.studio-pedal-strip .real-pedal .pedal-art{pointer-events:none}
