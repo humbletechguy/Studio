@@ -203,3 +203,9 @@
 .desk-controls .tempo-unit,.desk-controls .lodge-controls>div:last-child{gap:17px}
 .song-delete-footer{margin:28px 0 12px;padding:16px 0;border-top:1px solid #ffffff20;display:flex;justify-content:center}
 .song-delete-footer button{color:#e8a69a;border:1px solid #a96558;background:transparent;padding:12px 18px;border-radius:5px}
+
+.home-song-swipe .song-sleeve{position:relative;z-index:1;width:100%;transition:transform .18s ease;margin:0}
+.home-song-swipe{margin:6px 0}
+.home-song-swipe.revealed .song-sleeve{transform:translateX(-88px)}
+.home-song-swipe .song-delete{position:absolute;right:0;top:0;bottom:0;width:88px;height:100%;border-radius:0;background:#883e35;color:#fff}
+@media(prefers-reduced-motion:reduce){.home-song-swipe .song-sleeve{transition:none}}
