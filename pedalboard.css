@@ -1,0 +1,104 @@
+/* Photo-referenced manual recall faces. No physical switch or socket simulations. */
+.pedal-console{padding:8px;background:#1a1e1c;border:1px solid #45483e;border-radius:9px}
+.pedal-console .pedal-grid{gap:9px!important;padding:6px;align-items:stretch;background:repeating-linear-gradient(0deg,#202420 0 2px,#1a1e1b 3px 6px)}
+.pedal-grid .board-slot>div{min-width:0;height:100%}
+.pedal-grid .board-slot:has(.pedal-31){order:10;grid-column:1/-1}
+.virtual-device.pedal-face.clean-stomp{
+ --dial-size:42px;--face-ink:#eddfbd;--knob-base:#191c1c;--pointer:#ffedcc;
+ display:flex;flex-direction:column;box-sizing:border-box;width:100%;max-width:420px;
+ padding:9px!important;border:1px solid #ffffff50!important;border-radius:8px!important;
+ box-shadow:inset 1px 1px 1px #fff5,inset -2px -4px 5px #0006,0 4px 5px #0009!important;
+ color:var(--face-ink)!important;overflow:hidden;min-width:0;
+}
+.pedal-grid .clean-stomp{height:100%;max-width:none}
+.clean-stomp .stomp-brand{font:700 8px/1.2 system-ui,sans-serif;text-align:center;letter-spacing:.11em;margin:1px 0 8px;white-space:normal}
+.clean-stomp .stomp-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 4px;align-items:start;position:relative;z-index:2}
+.clean-stomp .eq-control{position:relative;display:grid;justify-items:center;align-content:start;gap:3px;min-width:0!important;max-width:none;width:100%;font:600 11px/1.12 system-ui,sans-serif;color:var(--face-ink)!important;margin:0}
+.clean-stomp .eq-control>span:first-child{min-height:0;display:block;line-height:1.15;overflow-wrap:normal;max-width:100%}
+.clean-stomp .eq-control output{font:500 10px/1.15 ui-monospace,monospace;color:var(--face-ink)!important;min-height:12px;max-width:100%;overflow-wrap:anywhere;opacity:1;white-space:normal;text-align:center}
+.clean-stomp .eq-control.unset output{opacity:.64}
+.clean-stomp .eq-knob,.clean-stomp .selector-dial{
+ position:relative;box-sizing:border-box;width:var(--dial-size);height:var(--dial-size);border:2px solid #111a;
+ display:block;border-radius:50%;background:repeating-conic-gradient(#212423 0deg 8deg,#3c403d 9deg 12deg)!important;
+ box-shadow:0 3px 4px #0008,inset 0 0 0 5px #161819,inset 0 1px 1px #fff8;
+ touch-action:none;cursor:ns-resize;opacity:1!important;
+}
+.clean-stomp .eq-knob:before,.clean-stomp .pedal-detent .selector-dial:before{
+ content:'';position:absolute;inset:5px;border-radius:50%;background:conic-gradient(from 35deg,#666b68,#202222,#464948,#111413,#666b68);box-shadow:inset 0 1px 1px #fff4
+}
+.clean-stomp .eq-knob i,.clean-stomp .selector-dial i{position:absolute;left:calc(50% - 1px);top:4px;width:3px;height:12px;border-radius:1px;background:var(--pointer)!important;z-index:1;box-shadow:0 1px 1px #0005}
+.clean-stomp .eq-control.unset .eq-knob i,.clean-stomp .eq-control.unset .selector-dial i{opacity:.25}
+.clean-stomp .eq-rotary input[type=range]{position:absolute;opacity:0;width:1px;height:1px;left:50%;bottom:0}
+.clean-stomp .selector-dial{transform:rotate(var(--selector-angle));cursor:pointer}
+.clean-stomp .pedal-selector select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:3;font-size:16px;margin:0}
+.clean-stomp .eq-control:focus-within .eq-knob,.clean-stomp .pedal-selector:focus-within .selector-dial{outline:2px solid #f5d675;outline-offset:3px}
+.clean-stomp .pedal-toggle .selector-dial{width:34px;height:30px;background:radial-gradient(circle,#716e63 0 18%,#d6d4c9 19% 32%,#7c7e74 34% 42%,#d3cfc0 44% 53%,#4b4b45 55% 63%,#c3c0b2 65% 72%,transparent 74%)!important;border:0;box-shadow:none;transform:rotate(calc(var(--selector-angle) / 4))}
+.clean-stomp .pedal-toggle .selector-dial i{width:8px;height:17px;left:calc(50% - 4px);top:3px;background:linear-gradient(90deg,#555,#e7e6dc 45%,#777)!important;border-radius:5px;box-shadow:1px 2px 3px #0008}
+.clean-stomp .stomp-title{position:relative;margin:auto 0 0!important;padding:12px 0 1px!important;text-align:center;font:700 17px/1.06 Georgia,serif;letter-spacing:-.025em;color:inherit;text-shadow:none;z-index:1;background:none!important}
+.clean-stomp .stomp-art{position:absolute;inset:0;pointer-events:none;z-index:-1}
+
+/* BD-2: blue cast enclosure, deeply recessed control bank, brass caps. */
+.virtual-device.clean-stomp.pedal-28{--face-ink:#f4ce77;--pointer:#fff8dc;background:linear-gradient(155deg,#326b98,#15426d 58%,#123a61)!important}
+.clean-stomp.pedal-28 .stomp-controls{background:linear-gradient(155deg,#143b61,#0c2845);border:1px solid #86aac344;border-radius:5px;padding:8px 5px 5px;box-shadow:inset 0 2px 6px #0008}
+.clean-stomp.pedal-28 .eq-control:nth-child(3){grid-column:1/-1;margin-top:-4px}
+.clean-stomp.pedal-28 .eq-knob{background:repeating-conic-gradient(#111 0 15deg,#323334 16deg 25deg)!important;border:2px solid #101517}
+.clean-stomp.pedal-28 .eq-knob:before{inset:6px;background:conic-gradient(from 30deg,#d1a453,#ffe2a1,#9a6c2e,#e8c77a,#8d642f,#d1a453);box-shadow:0 1px 2px #0009}
+.clean-stomp.pedal-28 .eq-knob i{top:2px;height:8px;width:3px}
+.clean-stomp.pedal-28 .stomp-title{font:800 19px/1.05 system-ui,sans-serif;letter-spacing:-.05em}
+
+/* Spatial Delivery: orange enclosure, warm cream label, 2 x 2 plus centre mode. */
+.virtual-device.clean-stomp.pedal-29{--face-ink:#542d14;--pointer:#26221d;background:linear-gradient(150deg,#f9af49,#cb6f1c)!important;color:#fff8e7!important}
+.clean-stomp.pedal-29 .stomp-brand{color:#fff7e4}
+.clean-stomp.pedal-29 .stomp-controls{padding:7px 5px;background:linear-gradient(135deg,#fff4dfed,#efdbc0f5);border-radius:4px;border:1px solid #a95522}
+.clean-stomp.pedal-29 .eq-knob,.clean-stomp.pedal-29 .pedal-detent .selector-dial{background:repeating-conic-gradient(#f8edda 0 19deg,#c9bda5 20deg 24deg)!important;border-color:#d4c8ac;box-shadow:0 3px 4px #71513199,inset 0 0 0 3px #ede4ce}
+.clean-stomp.pedal-29 .eq-knob:before,.clean-stomp.pedal-29 .pedal-detent .selector-dial:before{inset:4px;background:radial-gradient(circle at 30% 20%,#fff9ea,#dfd2b9)}
+.clean-stomp.pedal-29 [data-face-control="Mode"]{grid-column:1/-1;grid-template-columns:auto 34px auto;align-items:center;justify-content:center;gap:5px;margin:-2px 0}
+.clean-stomp.pedal-29 .stomp-art{background:repeating-linear-gradient(45deg,transparent 0 12px,#ffe8bd70 13px 15px,transparent 16px 25px),repeating-linear-gradient(-45deg,transparent 0 16px,#ffe8bd50 17px 19px,transparent 20px 30px)}
+.clean-stomp.pedal-29 .stomp-title{color:#fff8e7;font-style:italic}
+
+/* Monument: three upper controls, harmonic switch between shape and depth. */
+.virtual-device.clean-stomp.pedal-30{--face-ink:#fff0d2;--dial-size:39px;background:linear-gradient(150deg,#285b70,#143b50)!important}
+.clean-stomp.pedal-30 .stomp-controls,.clean-stomp.pedal-32 .stomp-controls{grid-template-columns:repeat(3,minmax(0,1fr))}
+.clean-stomp.pedal-30 .stomp-controls{padding:3px 0 4px}
+.clean-stomp.pedal-30 .eq-knob:before,.clean-stomp.pedal-30 .pedal-detent .selector-dial:before{inset:3px;background:conic-gradient(from 35deg,#666b68,#151617,#424745,#131719,#666b68)}
+.clean-stomp.pedal-30 .stomp-art{inset:auto 0 0;height:46%;background:#ebdfc2;opacity:1;clip-path:polygon(0 100%,0 76%,12% 45%,25% 65%,40% 42%,49% 4%,57% 10%,65% 44%,76% 67%,89% 32%,100% 45%,100% 100%)}
+.clean-stomp.pedal-30 .stomp-title{color:#12394a;background:#ebdfc2!important;border-radius:3px;padding:6px 2px!important;margin-top:auto!important;font-family:system-ui,sans-serif;text-transform:uppercase;font-size:14px;letter-spacing:.04em}
+
+/* Afterneath: cream engraved panel, six lobed knobs, nine-position selector. */
+.virtual-device.clean-stomp.pedal-32{--face-ink:#272720;--dial-size:39px;background:linear-gradient(155deg,#e6ddc8,#bfb7a4 68%,#161918 69%)!important;color:#f1e8d3!important}
+.clean-stomp.pedal-32 .stomp-brand{color:#20221e}
+.clean-stomp.pedal-32 .stomp-controls{background:#eee4d0;border-radius:4px;padding:6px 2px;box-shadow:inset 0 0 0 1px #45423870}
+.clean-stomp.pedal-32 .eq-knob{background:repeating-conic-gradient(#101211 0deg 32deg,#40413b 33deg 45deg)!important;box-shadow:0 2px 3px #0008,inset 0 0 0 3px #0d100e;border:2px solid #848071}
+.clean-stomp.pedal-32 [data-face-control="Mode"]{grid-column:1/-1;grid-template-columns:auto 30px auto;align-items:center;justify-content:center;gap:8px}
+.clean-stomp.pedal-32 [data-face-control="Mode"] .selector-dial{width:30px;height:30px}
+.clean-stomp.pedal-32 .stomp-art{inset:auto 0 0;height:35%;background:#20221d;opacity:1;clip-path:polygon(0 0,15% 35%,23% 3%,34% 61%,47% 12%,56% 47%,65% 5%,78% 56%,90% 16%,100% 0,100% 100%,0 100%)}
+.clean-stomp.pedal-32 .stomp-title{font-style:italic;color:#f4e9d0;background:#171b18!important;padding:5px 2px!important}
+
+/* Dirt Transmitter: turquoise command panel, black pointer-bar caps. */
+.virtual-device.clean-stomp.pedal-dirt-transmitter{--face-ink:#142c2b;--dial-size:45px;background:linear-gradient(155deg,#65c6c0,#369e9b 80%,#141a19 81%)!important;color:#d0f2e9!important}
+.clean-stomp.pedal-dirt-transmitter .stomp-brand{color:#173b38}
+.clean-stomp.pedal-dirt-transmitter .stomp-controls{border:1px solid #214945;padding:8px 5px 7px;border-radius:5px;background:#65c0b9bb}
+.clean-stomp.pedal-dirt-transmitter .eq-knob:before,.clean-stomp.pedal-31 .eq-knob:before,.clean-stomp.pedal-31 .pedal-detent .selector-dial:before{inset:4px 10px;border-radius:2px;background:linear-gradient(90deg,#101211,#3d403c 48%,#141715);box-shadow:1px 1px 4px #000a}
+.clean-stomp.pedal-dirt-transmitter .stomp-title{color:#a9e1d9;background:#171e1c!important;padding:8px 3px!important;margin-top:8px!important;font-style:italic}
+.clean-stomp.pedal-dirt-transmitter .stomp-art{inset:auto 0 0;height:26%;background:repeating-radial-gradient(ellipse at 15% 90%,transparent 0 7px,#9cd9d05c 8px 9px,transparent 10px 15px);opacity:.9}
+
+/* Original DL4: wide cast green enclosure with brushed aluminium control strip. */
+.virtual-device.clean-stomp.pedal-31{--face-ink:#17291f;--dial-size:44px;max-width:650px;background:linear-gradient(150deg,#66b49c,#408d75 55%,#24614f)!important;color:#e5f1dc!important;border-radius:13px!important}
+.clean-stomp.pedal-31 .stomp-brand{align-self:center;background:#182622;color:#e1e6d9;padding:3px 12px;border:1px solid #bbc6b6;border-radius:3px;margin-bottom:8px}
+.clean-stomp.pedal-31 .stomp-controls{grid-template-columns:repeat(3,minmax(0,1fr));background:repeating-linear-gradient(0deg,#ffffff16 0 1px,#00000009 1px 2px),linear-gradient(115deg,#d1d3c8,#a4aaa1,#dedfd6);padding:9px 5px;border:3px solid #1c5343;border-radius:7px;box-shadow:inset 0 2px 4px #0005,0 1px 1px #9ce3cb}
+.clean-stomp.pedal-31 .stomp-title{font:800 19px/1 system-ui,sans-serif;letter-spacing:.08em}
+.clean-stomp.pedal-31 .stomp-art{background:none;opacity:0}
+@media(min-width:600px){.pedal-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.pedal-grid .board-slot:has(.pedal-31){grid-column:span 2}.pedal-grid .clean-stomp.pedal-31 .stomp-controls{grid-template-columns:repeat(6,minmax(0,1fr))}.clean-stomp{--dial-size:48px}}
+@media(max-width:390px){.pedal-console .pedal-grid{padding:4px;gap:7px!important}.virtual-device.pedal-face.clean-stomp{padding:7px!important;--dial-size:39px}.virtual-device.clean-stomp.pedal-30,.virtual-device.clean-stomp.pedal-32{--dial-size:35px}.clean-stomp .eq-control{font-size:10px}.clean-stomp .stomp-title{font-size:15px}}
+@media(max-width:352px){.clean-stomp.pedal-30 .stomp-controls,.clean-stomp.pedal-32 .stomp-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.clean-stomp.pedal-30 [data-face-control="Mode"]{grid-column:auto}.clean-stomp.pedal-32 [data-face-control="Mode"]{grid-column:1/-1}}
+/* A small home thumbnail only; the working controls live in the faceplate. */
+.studio-pedal-strip .real-pedal{height:105px;flex-basis:94px;justify-content:flex-start;gap:5px;padding:7px 4px;min-height:0}
+.studio-pedal-strip .real-pedal.dl4{flex-basis:165px;height:105px}
+.real-pedal .pedal-switches,.real-pedal .pedal-indicator,.pedal-face .pedal-hardware{display:none!important}
+.real-pedal.boss.drive{color:#f4ce77!important}
+.real-pedal .mini-dial.unset i:after{opacity:.24}
+.real-pedal .pedal-dials{gap:4px 2px!important}
+.real-pedal .pedal-subtitle{display:none}
+.real-pedal strong{margin-top:auto}
+.real-pedal.spatial .pedal-art,.real-pedal.monument .pedal-art,.real-pedal.afterneath .pedal-art,.real-pedal.dirt .pedal-art{opacity:.25}
+.real-pedal.afterneath .pedal-dials{color:#171b18}
