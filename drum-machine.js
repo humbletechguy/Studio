@@ -1,14 +1,132 @@
-// Sample-based drum machine. No server processing.
+// Sample-based drum machine. Shared audio is downloaded once and cached locally.
+import {URL as BASE,KEY} from './config.js';
 const names=['Kick','Snare','Closed hat','Open hat','Low tom','Mid tom','High tom','Ride','Crash','Rim','Clap','Percussion'];
 let volume=.65, looping=true, recording=false, startTime=0, ctx, buffers=[], timer=null, next=0, step=0, bpm=100, pattern=names.map(()=>Array(16).fill(false)), loading;
 function audio(){return ctx??=new (window.AudioContext||window.webkitAudioContext)()}
 const sampleNumbers=[24,22,18,14,17,13,10,8,4,20,21,2];
-let kitOwner='', kitFiles=[], assignments=sampleNumbers.slice();
+const SHARED_OWNER='cb14b3a1-2862-4926-a5bf-af255904093c';
+const KIT_LIMIT=50*1024*1024, KIT_PATH=BASE+'/storage/v1/object/';
+let kitOwner='', kitFiles=[], assignments=sampleNumbers.slice(), getToken=null, kitEpoch=0, kitTask=null;
 function kitDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open('studio-private-drum-kit',1);req.onupgradeneeded=()=>req.result.createObjectStore('kits');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
-async function kitStore(mode,value){const db=await kitDB();try{return await new Promise((resolve,reject)=>{const tx=db.transaction('kits',mode),store=tx.objectStore('kits'),req=mode==='readonly'?store.get(kitOwner):store.put(value,kitOwner);tx.oncomplete=()=>resolve(req.result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error)})}finally{db.close()}}
-async function load(){if(!loading)loading=(async()=>{if(!kitFiles.length&&kitOwner){const saved=await kitStore('readonly');kitFiles=saved?.files||[];assignments=saved?.assignments||sampleNumbers.slice()}if(kitFiles.length){buffers=await Promise.all(assignments.map(n=>{const f=kitFiles.find(f=>Number(f.name.split('-')[0])===n);if(!f)throw Error('Missing sample '+n);return f.arrayBuffer().then(b=>audio().decodeAudioData(b))}));return}const r=await fetch('/drums/kit.json');if(!r.ok)throw Error('Import your private drum kit first');const kit=await r.json();buffers=await Promise.all(names.map(async(_,i)=>{const res=await fetch(kit.samples[i]);if(!res.ok)throw Error('Missing drum sample');return audio().decodeAudioData(await res.arrayBuffer())}));})().catch(e=>{loading=null;throw e});return loading}
-function kitChoices(){const host=document.querySelector('[data-kit-choices]');if(!host)return;host.replaceChildren();if(!kitFiles.length)return;names.forEach((name,i)=>{const label=document.createElement('label');label.textContent=name+' ';const select=document.createElement('select');select.dataset.kitPad=i;for(const f of kitFiles){const n=Number(f.name.split('-')[0]);select.add(new Option(f.name.replace(/^\d+-/,'').replace(/\.wav$/i,'').replaceAll('-',' '),n,false,n===assignments[i]))}label.append(select);host.append(label)})}
-document.addEventListener('change',async e=>{const t=e.target,status=document.querySelector('[data-drum-status]');try{if(t.matches('[data-kit-import]')){if(!kitOwner)throw Error('Sign in first');const files=Array.from(t.files).filter(f=>/^\d+-.*\.wav$/i.test(f.name)).sort((a,b)=>a.name.localeCompare(b.name));if(!sampleNumbers.every(n=>files.some(f=>Number(f.name.split('-')[0])===n)))throw Error('Select all extracted WAV files');stop();kitFiles=files;assignments=sampleNumbers.slice();loading=null;buffers=[];await kitStore('readwrite',{files,assignments});await audio().resume();await load();kitChoices();if(status)status.textContent=files.length+' private samples installed'}else if(t.matches('[data-kit-pad]')){stop();assignments[Number(t.dataset.kitPad)]=Number(t.value);loading=null;buffers=[];await kitStore('readwrite',{files:kitFiles,assignments});await load()}}catch(err){if(status)status.textContent=err.message}});
+async function kitStore(mode,value,owner=kitOwner){const db=await kitDB();try{return await new Promise((resolve,reject)=>{const tx=db.transaction('kits',mode),store=tx.objectStore('kits'),req=mode==='readonly'?store.get(owner):store.put(value,owner);tx.oncomplete=()=>resolve(req.result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error)})}finally{db.close()}}
+const numberOf=f=>Number(f.name.split('-')[0]);
+function validateKit(files){
+  if(!Array.isArray(files)||files.length>256||!files.every(f=>/^\d+-[^/\\]+\.wav$/i.test(f.name)&&f.name.length<=200&&Number.isSafeInteger(f.size)&&f.size>44))throw Error('Invalid drum kit WAV files');
+  if(new Set(files.map(numberOf)).size!==files.length||!sampleNumbers.every(n=>files.some(f=>numberOf(f)===n)))throw Error('Select all extracted WAV files, without duplicates');
+}
+function packKit(files){
+  validateKit(files);
+  const manifest=new TextEncoder().encode(JSON.stringify(files.map(f=>({name:f.name,size:f.size}))));
+  const header=new ArrayBuffer(4);new DataView(header).setUint32(0,manifest.length);
+  const blob=new Blob([header,manifest,...files],{type:'application/octet-stream'});
+  if(blob.size>KIT_LIMIT)throw Error('The shared kit exceeds 50 MB');
+  return blob;
+}
+function unpackKit(data){
+  if(data.byteLength<5||data.byteLength>KIT_LIMIT)throw Error('Invalid shared kit size');
+  const length=new DataView(data).getUint32(0);
+  if(!length||length>65536||length>data.byteLength-4)throw Error('Invalid shared kit header');
+  const entries=JSON.parse(new TextDecoder().decode(new Uint8Array(data,4,length)));
+  if(!Array.isArray(entries)||entries.length>256)throw Error('Invalid shared kit manifest');
+  let offset=4+length;
+  const files=entries.map(entry=>{
+    if(!entry||typeof entry.name!=='string'||!Number.isSafeInteger(entry.size)||entry.size<=44||entry.size>data.byteLength-offset)throw Error('Invalid shared kit sample');
+    const file=new File([data.slice(offset,offset+entry.size)],entry.name,{type:'audio/wav'});offset+=entry.size;return file;
+  });
+  if(offset!==data.byteLength)throw Error('Invalid shared kit length');
+  validateKit(files);return files;
+}
+function checkEpoch(epoch){if(epoch!==kitEpoch)throw Error('Studio account changed')}
+function statusKit(message,epoch){if(epoch===kitEpoch){const el=document.querySelector('[data-drum-status]');if(el)el.textContent=message}}
+async function headersFor(epoch){const provider=getToken;if(!kitOwner||!provider)throw Error('Sign in first');const token=await provider();checkEpoch(epoch);if(!token)throw Error('Sign in again');return {apikey:KEY,Authorization:'Bearer '+token}}
+async function downloadKit(epoch){
+  const headers=await headersFor(epoch);
+  const response=await fetch(KIT_PATH+'authenticated/studio-shared-drums/kit.bin',{headers,cache:'no-store'});
+  checkEpoch(epoch);
+  if(response.status===404||response.status===400){const err=await response.json().catch(()=>({}));if(response.status===404||/not found|does not exist/i.test(JSON.stringify(err)))throw Error('No shared kit yet. Sean can publish it from his device.')}
+  if(!response.ok)throw Error('Could not download shared kit ('+response.status+')');
+  const data=await response.arrayBuffer();checkEpoch(epoch);return unpackKit(data);
+}
+async function installKit(files,epoch){
+  validateKit(files);checkEpoch(epoch);const owner=kitOwner;
+  const nextAssignments=assignments.map((n,i)=>files.some(f=>numberOf(f)===n)?n:sampleNumbers[i]);
+  await kitStore('readwrite',{files,assignments:nextAssignments},owner);checkEpoch(epoch);
+  stop();kitFiles=files;assignments=nextAssignments;loading=null;buffers=[];kitChoices();
+}
+function withKitTask(action){
+  if(kitTask)return kitTask;
+  const epoch=kitEpoch;
+  const task=Promise.resolve().then(()=>action(epoch));kitTask=task;
+  task.finally(()=>{if(kitTask===task)kitTask=null}).catch(()=>{});
+  return task;
+}
+async function ensureKit(epoch){
+  if(kitFiles.length)return;
+  if(!kitOwner)throw Error('Sign in first');
+  await withKitTask(async e=>{
+    const saved=await kitStore('readonly',undefined,kitOwner);checkEpoch(e);
+    if(saved?.files?.length){kitFiles=saved.files;assignments=saved.assignments||sampleNumbers.slice();kitChoices();statusKit('Acoustic kit cached on this device',e);return}
+    statusKit('Downloading shared acoustic kit…',e);
+    const files=await downloadKit(e);await installKit(files,e);
+    statusKit(files.length+' shared samples · ready offline',e);
+  });
+  checkEpoch(epoch);
+}
+async function load(){
+  if(!loading){
+    const epoch=kitEpoch;
+    const task=(async()=>{
+      await ensureKit(epoch);checkEpoch(epoch);
+      if(!kitFiles.length)throw Error('No drum samples installed');
+      const decoded=await Promise.all(assignments.map(n=>{const f=kitFiles.find(f=>numberOf(f)===n);if(!f)throw Error('Missing sample '+n);return f.arrayBuffer().then(b=>audio().decodeAudioData(b))}));
+      checkEpoch(epoch);buffers=decoded;
+    })();
+    loading=task;task.catch(()=>{if(loading===task)loading=null});
+  }
+  return loading;
+}
+function kitChoices(){const host=document.querySelector('[data-kit-choices]');if(!host)return;host.replaceChildren();if(!kitFiles.length)return;names.forEach((name,i)=>{const label=document.createElement('label');label.textContent=name+' ';const select=document.createElement('select');select.dataset.kitPad=i;for(const f of kitFiles){const n=numberOf(f);select.add(new Option(f.name.replace(/^\d+-/,'').replace(/\.wav$/i,'').replaceAll('-',' '),n,false,n===assignments[i]))}label.append(select);host.append(label)})}
+document.addEventListener('toggle',e=>{
+  if(!e.target.matches?.('.drum-machine')||!e.target.open||!kitOwner)return;
+  const epoch=kitEpoch;ensureKit(epoch).then(()=>{if(epoch===kitEpoch)kitChoices()}).catch(err=>statusKit(err.message,epoch));
+},true);
+document.addEventListener('click',async e=>{
+  const button=e.target.closest('[data-kit-action]');if(!button)return;
+  const epoch=kitEpoch;
+  try{
+    if(kitTask)await kitTask.catch(()=>{});
+    checkEpoch(epoch);
+    if(button.dataset.kitAction==='download'){
+      await withKitTask(async e=>{statusKit('Downloading shared kit…',e);const files=await downloadKit(e);await installKit(files,e);statusKit(files.length+' shared samples · ready offline',e)});
+    }else if(button.dataset.kitAction==='publish'){
+      if(kitOwner!==SHARED_OWNER)throw Error('Only Sean can publish the shared kit');
+      await withKitTask(async e=>{
+        const saved=kitFiles.length?{files:kitFiles}:await kitStore('readonly',undefined,kitOwner);
+        checkEpoch(e);if(!saved?.files?.length)throw Error('Import your extracted WAV files before publishing');
+        const blob=packKit(saved.files);const headers=await headersFor(e);
+        statusKit('Publishing '+(blob.size/1024/1024).toFixed(1)+' MB shared kit…',e);
+        const response=await fetch(KIT_PATH+'studio-shared-drums/kit.bin',{method:'POST',headers:{...headers,'Content-Type':'application/octet-stream','x-upsert':'true','cache-control':'0'},body:blob});
+        if(!response.ok)throw Error('Could not publish shared kit ('+response.status+')');
+        statusKit('Shared kit published · available to Studio logins',e);
+      });
+    }
+  }catch(err){statusKit(err.message,epoch)}
+});
+document.addEventListener('change',async e=>{
+  const t=e.target,epoch=kitEpoch;
+  if(!t.matches('[data-kit-import],[data-kit-pad]'))return;
+  try{
+    if(!kitOwner)throw Error('Sign in first');
+    if(kitTask)await kitTask.catch(()=>{});checkEpoch(epoch);
+    if(t.matches('[data-kit-import]')){
+      const files=Array.from(t.files).filter(f=>/^\d+-.*\.wav$/i.test(f.name)).sort((a,b)=>a.name.localeCompare(b.name));
+      await withKitTask(async e=>{await installKit(files,e);statusKit(files.length+' local samples installed'+(kitOwner===SHARED_OWNER?' · publish to share':''),e)});
+    }else{
+      stop();assignments[Number(t.dataset.kitPad)]=Number(t.value);loading=null;buffers=[];
+      await kitStore('readwrite',{files:kitFiles,assignments},kitOwner);
+    }
+  }catch(err){statusKit(err.message,epoch)}
+});
 function hit(i,t){if(!buffers[i])return;const s=audio().createBufferSource();s.buffer=buffers[i];const g=audio().createGain();g.gain.value=volume*levels[i]*(muted[i]||(solo.some(Boolean)&&!solo[i])?0:1);s.connect(g).connect(audio().destination);s.start(t??audio().currentTime);const delay=Math.max(0,((t??audio().currentTime)-audio().currentTime)*1000);setTimeout(()=>{const pad=document.querySelector('[data-drum-pad="'+i+'"]');if(!pad||muted[i]||(solo.some(Boolean)&&!solo[i]))return;pad.classList.add('fired');setTimeout(()=>pad.classList.remove('fired'),90)},delay)}
 function stop(){if(syncedPlayer){syncedPlayer.pause();syncedPlayer=null}recording=false;clearInterval(timer);timer=null;document.querySelectorAll('.drum-step.current').forEach(b=>b.classList.remove('current'))}
 const grooves={'Straight rock':['0,8','4,12','0,2,4,6,8,10,12,14'],'Classic rock':['0,6,8,10','4,12','0,2,4,6,8,10,12,14'],'Half time':['0,6,10','8','0,2,4,6,8,10,12,14'],'Indie':['0,3,8,11','4,12','0,2,4,6,8,10,12,14'],'Garage':['0,2,8,10','4,12','0,4,8,12'],'Funk':['0,3,7,10,14','4,12','0,2,3,6,8,10,11,14'],'Pocket':['0,7,10','4,12','0,2,4,6,8,10,12,14'],'Breakbeat':['0,3,8,11','4,10,12','0,2,6,8,10,14'],'Motown':['0,4,8,12','4,12','0,2,4,6,8,10,12,14'],'Soul':['0,6,10','4,12','0,2,6,8,10,14'],'Train beat':['0,8','2,6,10,14','0,4,8,12'],'Four on floor':['0,4,8,12','4,12','2,6,10,14']};
@@ -18,11 +136,11 @@ function preset(name='Straight rock'){groove=name;pattern=names.map(()=>Array(16
 preset();
 let songKey=null, savePattern=null, syncedPlayer=null, sync=false, saveTimer;function autoSave(){const save=savePattern;if(!save)return;const data={steps:pattern.map(r=>r.slice()),bpm,volume,loop:looping,levels:levels.slice(),muted:muted.slice(),solo:solo.slice(),swing,human,groove};clearTimeout(saveTimer);saveTimer=setTimeout(()=>save(data).catch(e=>{const status=document.querySelector('[data-drum-status]');if(status)status.textContent=e.message}),500)}
 export function setDrumTempo(value){bpm=Math.max(40,Math.min(240,Number(value)||100));const input=document.querySelector('[data-drum-tempo]');if(input)input.value=bpm;autoSave()}
-export function drumMachine(song, persist, userId){if(kitOwner!==(userId||'')){stop();kitOwner=userId||'';kitFiles=[];assignments=sampleNumbers.slice();loading=null;buffers=[]}const key=(userId||'')+':'+(song?.id||'');if(key!==songKey){stop();history=[];songKey=key;preset();levels=names.map(()=>1);muted=names.map(()=>false);solo=names.map(()=>false);swing=0;human=0;const d=song?.data?.drumPattern;if(d&&Array.isArray(d.steps)&&d.steps.length===12&&d.steps.every(row=>Array.isArray(row)&&row.length===16)){pattern=d.steps.map(row=>row.map(Boolean));bpm=Math.max(40,Math.min(240,Number(d.bpm)||100));volume=Math.max(0,Math.min(1,Number(d.volume??.65)));looping=d.loop!==false;levels=names.map((_,i)=>Math.max(0,Math.min(1,Number(d.levels?.[i]??1))));muted=names.map((_,i)=>!!d.muted?.[i]);solo=names.map((_,i)=>!!d.solo?.[i]);swing=Math.max(0,Math.min(50,Number(d.swing)||0));human=Math.max(0,Math.min(20,Number(d.human)||0));groove=Object.hasOwn(grooves,d.groove)?d.groove:'Custom'}else{bpm=Math.max(40,Math.min(240,Number(song?.data?.bpm||song?.data?.tempo)||100));volume=.65;looping=true}sync=false}savePattern=song?.id?persist:null;return '<details class="drum-machine"><summary>Drum Machine <small>RHYTHM / 12</small></summary><div class="drum-face"><div class="drum-lcd"><label>BPM <input type="number" min="40" max="240" value="'+bpm+'" data-drum-tempo></label><span data-groove-name>'+groove+'</span></div><div class="drum-transport"><button type="button" data-drum="play" aria-label="Play">▶</button><button type="button" data-drum="stop" aria-label="Stop">■</button><button type="button" data-drum="record" aria-pressed="'+recording+'">● REC</button><button type="button" data-drum="loop" aria-pressed="'+looping+'">↻ LOOP</button></div><div class="drum-pads">'+names.map((n,i)=>'<button type="button" data-drum-pad="'+i+'"><i></i>'+n+'</button>').join('')+'</div><div class="drum-controls"><label>LEVEL <input type="range" min="0" max="1" step=".01" value="'+volume+'" data-drum-level></label><select data-drum-preset aria-label="Rhythm preset">'+Object.keys(grooves).map(n=>'<option '+(n===groove?'selected':'')+'>'+n+'</option>').join('')+'</select><button type="button" data-drum="clear">Clear</button><button type="button" data-drum="undo">Undo</button><button type="button" data-drum="sync" aria-pressed="'+sync+'">With song</button><button type="button" data-drum="save" '+(savePattern?'':'disabled')+'>Save to song</button></div><details class="drum-editor"><summary>Pattern editor</summary><label>Swing <input type="range" min="0" max="50" value="'+swing+'" data-drum-swing></label><label>Humanize <input type="range" min="0" max="20" value="'+human+'" data-drum-human></label><div class="drum-grid">'+names.map((n,i)=>'<div class="drum-row"><span>'+n+'</span>'+pattern[i].map((on,j)=>'<button type="button" class="drum-step'+(on?' on':'')+'" data-drum-step="'+i+':'+j+'" aria-label="'+n+' step '+(j+1)+'" aria-pressed="'+on+'"></button>').join('')+'</div>').join('')+'</div></details><details class="drum-editor"><summary>Mixer</summary><div class="drum-mixer">'+names.map((n,i)=>'<div class="drum-channel"><small>'+n+'</small><input type="range" min="0" max="1" step=".01" value="'+levels[i]+'" data-channel-level="'+i+'" aria-label="'+n+' level"><button type="button" data-channel-mute="'+i+'" aria-pressed="'+muted[i]+'">M</button><button type="button" data-channel-solo="'+i+'" aria-pressed="'+solo[i]+'">S</button></div>').join('')+'</div></details><details class="drum-editor"><summary>Private sample kit</summary><label>Import extracted WAV files<input type="file" multiple accept=".wav,audio/wav" data-kit-import></label><div data-kit-choices></div></details><small data-drum-status role="status">Private kit · stored on this device</small></div></details>'}
+export function drumMachine(song, persist, userId, tokenProvider){if(kitOwner!==(userId||'')){stop();kitEpoch++;kitTask=null;kitOwner=userId||'';kitFiles=[];assignments=sampleNumbers.slice();loading=null;buffers=[]}getToken=tokenProvider;const key=(userId||'')+':'+(song?.id||'');if(key!==songKey){stop();history=[];songKey=key;preset();levels=names.map(()=>1);muted=names.map(()=>false);solo=names.map(()=>false);swing=0;human=0;const d=song?.data?.drumPattern;if(d&&Array.isArray(d.steps)&&d.steps.length===12&&d.steps.every(row=>Array.isArray(row)&&row.length===16)){pattern=d.steps.map(row=>row.map(Boolean));bpm=Math.max(40,Math.min(240,Number(d.bpm)||100));volume=Math.max(0,Math.min(1,Number(d.volume??.65)));looping=d.loop!==false;levels=names.map((_,i)=>Math.max(0,Math.min(1,Number(d.levels?.[i]??1))));muted=names.map((_,i)=>!!d.muted?.[i]);solo=names.map((_,i)=>!!d.solo?.[i]);swing=Math.max(0,Math.min(50,Number(d.swing)||0));human=Math.max(0,Math.min(20,Number(d.human)||0));groove=Object.hasOwn(grooves,d.groove)?d.groove:'Custom'}else{bpm=Math.max(40,Math.min(240,Number(song?.data?.bpm||song?.data?.tempo)||100));volume=.65;looping=true}sync=false}savePattern=song?.id?persist:null;return '<details class="drum-machine"><summary>Drum Machine <small>RHYTHM / 12</small></summary><div class="drum-face"><div class="drum-lcd"><label>BPM <input type="number" min="40" max="240" value="'+bpm+'" data-drum-tempo></label><span data-groove-name>'+groove+'</span></div><div class="drum-transport"><button type="button" data-drum="play" aria-label="Play">▶</button><button type="button" data-drum="stop" aria-label="Stop">■</button><button type="button" data-drum="record" aria-pressed="'+recording+'">● REC</button><button type="button" data-drum="loop" aria-pressed="'+looping+'">↻ LOOP</button></div><div class="drum-pads">'+names.map((n,i)=>'<button type="button" data-drum-pad="'+i+'"><i></i>'+n+'</button>').join('')+'</div><div class="drum-controls"><label>LEVEL <input type="range" min="0" max="1" step=".01" value="'+volume+'" data-drum-level></label><select data-drum-preset aria-label="Rhythm preset">'+Object.keys(grooves).map(n=>'<option '+(n===groove?'selected':'')+'>'+n+'</option>').join('')+'</select><button type="button" data-drum="clear">Clear</button><button type="button" data-drum="undo">Undo</button><button type="button" data-drum="sync" aria-pressed="'+sync+'">With song</button><button type="button" data-drum="save" '+(savePattern?'':'disabled')+'>Save to song</button></div><details class="drum-editor"><summary>Pattern editor</summary><label>Swing <input type="range" min="0" max="50" value="'+swing+'" data-drum-swing></label><label>Humanize <input type="range" min="0" max="20" value="'+human+'" data-drum-human></label><div class="drum-grid">'+names.map((n,i)=>'<div class="drum-row"><span>'+n+'</span>'+pattern[i].map((on,j)=>'<button type="button" class="drum-step'+(on?' on':'')+'" data-drum-step="'+i+':'+j+'" aria-label="'+n+' step '+(j+1)+'" aria-pressed="'+on+'"></button>').join('')+'</div>').join('')+'</div></details><details class="drum-editor"><summary>Mixer</summary><div class="drum-mixer">'+names.map((n,i)=>'<div class="drum-channel"><small>'+n+'</small><input type="range" min="0" max="1" step=".01" value="'+levels[i]+'" data-channel-level="'+i+'" aria-label="'+n+' level"><button type="button" data-channel-mute="'+i+'" aria-pressed="'+muted[i]+'">M</button><button type="button" data-channel-solo="'+i+'" aria-pressed="'+solo[i]+'">S</button></div>').join('')+'</div></details><details class="drum-editor"><summary>Acoustic sample kit</summary><button type="button" data-kit-action="download">Download shared kit</button>'+(kitOwner===SHARED_OWNER?'<button type="button" data-kit-action="publish">Publish local kit</button>':'')+'<label>Import local WAV files<input type="file" multiple accept=".wav,audio/wav" data-kit-import></label><div data-kit-choices></div></details><small data-drum-status role="status">Shared kit · cached on this device</small></div></details>'}
 function refresh(){const label=document.querySelector('[data-groove-name]');if(label)label.textContent=groove;document.querySelectorAll('[data-drum="loop"]').forEach(b=>b.setAttribute('aria-pressed',String(looping)));document.querySelectorAll('[data-drum="record"]').forEach(b=>b.setAttribute('aria-pressed',String(recording)));document.querySelectorAll('[data-drum-step]').forEach(b=>{const [i,j]=b.dataset.drumStep.split(':').map(Number);b.classList.toggle('on',pattern[i][j]);b.setAttribute('aria-pressed',String(pattern[i][j]))})}
 document.addEventListener('input',e=>{if(e.target.matches('[data-drum-level]')){volume=Number(e.target.value);autoSave()}});
 document.addEventListener('change',e=>{if(e.target.matches('[data-drum-tempo]')){bpm=Math.max(40,Math.min(240,Number(e.target.value)||100));e.target.value=bpm;document.dispatchEvent(new CustomEvent('studio-tempo',{detail:bpm}));autoSave()}});
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-drum],[data-drum-pad],[data-drum-step]');if(!b)return;const status=document.querySelector('[data-drum-status]');try{if(b.dataset.drum==='clear'){checkpoint();pattern=names.map(()=>Array(16).fill(false));groove='Custom';refresh();autoSave();return}if(b.dataset.drum==='undo'){if(history.length){pattern=history.pop();groove='Custom';refresh();autoSave()}return}if(b.dataset.drumStep){checkpoint();const [i,j]=b.dataset.drumStep.split(':').map(Number);pattern[i][j]=!pattern[i][j];groove='Custom';refresh();autoSave();return}if(b.dataset.drum==='save'){if(!savePattern)return;await savePattern({steps:pattern.map(row=>row.slice()),bpm,volume,loop:looping,levels:levels.slice(),muted:muted.slice(),solo:solo.slice(),swing,human,groove});if(status)status.textContent='Pattern saved to song';return}if(b.dataset.drum==='sync'){sync=!sync;b.setAttribute('aria-pressed',String(sync));return}if(b.dataset.drum==='loop'){looping=!looping;refresh();autoSave();return}if(b.dataset.drum==='stop'){stop();refresh();return}if(b.dataset.drum==='preset'){preset();refresh();autoSave();return}await audio().resume();await load();kitChoices();if(status)status.textContent='Acoustic kit ready';if(b.dataset.drumPad!==undefined){const i=Number(b.dataset.drumPad);hit(i);if(recording&&timer){const j=Math.max(0,Math.round((audio().currentTime-startTime)/(60/bpm/4)))%16;pattern[i][j]=true;refresh();autoSave()}return}if(b.dataset.drum==='record'){recording=!recording;refresh();if(!recording)return}if(['play','record'].includes(b.dataset.drum)&&!timer){step=0;next=audio().currentTime+.05;startTime=next;if(sync){const p=document.querySelector('.home-tape audio');if(!p||!p.src)throw Error('Select a loaded song recording');await p.play();syncedPlayer=p;const offset=p.currentTime;const duration=60/bpm/4;step=Math.floor(offset/duration)%16;next=audio().currentTime+(duration-offset%duration);step=(step+1)%16;startTime=next-step*duration}timer=setInterval(()=>{if(!document.querySelector('.drum-machine')||(syncedPlayer&&(syncedPlayer.paused||!syncedPlayer.isConnected))){stop();return}while(next<audio().currentTime+.1){pattern.forEach((row,i)=>{if(row[step])hit(i,Math.max(audio().currentTime,next+(step%2?swing/100*60/bpm/4:0)+(Math.random()-.5)*human/1000))});const current=step;document.querySelectorAll('.drum-step').forEach(x=>x.classList.toggle('current',Number(x.dataset.drumStep.split(':')[1])===current));step=(step+1)%16;next+=60/bpm/4;if(step===0&&!looping&&!recording){stop();refresh();break}}},25)}}catch(err){if(status)status.textContent=err.message}});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-drum],[data-drum-pad],[data-drum-step]');if(!b)return;const epoch=kitEpoch,status=document.querySelector('[data-drum-status]');try{if(b.dataset.drum==='clear'){checkpoint();pattern=names.map(()=>Array(16).fill(false));groove='Custom';refresh();autoSave();return}if(b.dataset.drum==='undo'){if(history.length){pattern=history.pop();groove='Custom';refresh();autoSave()}return}if(b.dataset.drumStep){checkpoint();const [i,j]=b.dataset.drumStep.split(':').map(Number);pattern[i][j]=!pattern[i][j];groove='Custom';refresh();autoSave();return}if(b.dataset.drum==='save'){if(!savePattern)return;await savePattern({steps:pattern.map(row=>row.slice()),bpm,volume,loop:looping,levels:levels.slice(),muted:muted.slice(),solo:solo.slice(),swing,human,groove});if(status)status.textContent='Pattern saved to song';return}if(b.dataset.drum==='sync'){sync=!sync;b.setAttribute('aria-pressed',String(sync));return}if(b.dataset.drum==='loop'){looping=!looping;refresh();autoSave();return}if(b.dataset.drum==='stop'){stop();refresh();return}if(b.dataset.drum==='preset'){preset();refresh();autoSave();return}await audio().resume();checkEpoch(epoch);await load();checkEpoch(epoch);kitChoices();if(status)status.textContent='Acoustic kit ready';if(b.dataset.drumPad!==undefined){const i=Number(b.dataset.drumPad);hit(i);if(recording&&timer){const j=Math.max(0,Math.round((audio().currentTime-startTime)/(60/bpm/4)))%16;pattern[i][j]=true;refresh();autoSave()}return}if(b.dataset.drum==='record'){recording=!recording;refresh();if(!recording)return}if(['play','record'].includes(b.dataset.drum)&&!timer){step=0;next=audio().currentTime+.05;startTime=next;if(sync){const p=document.querySelector('.home-tape audio');if(!p||!p.src)throw Error('Select a loaded song recording');await p.play();syncedPlayer=p;const offset=p.currentTime;const duration=60/bpm/4;step=Math.floor(offset/duration)%16;next=audio().currentTime+(duration-offset%duration);step=(step+1)%16;startTime=next-step*duration}timer=setInterval(()=>{if(!document.querySelector('.drum-machine')||(syncedPlayer&&(syncedPlayer.paused||!syncedPlayer.isConnected))){stop();return}while(next<audio().currentTime+.1){pattern.forEach((row,i)=>{if(row[step])hit(i,Math.max(audio().currentTime,next+(step%2?swing/100*60/bpm/4:0)+(Math.random()-.5)*human/1000))});const current=step;document.querySelectorAll('.drum-step').forEach(x=>x.classList.toggle('current',Number(x.dataset.drumStep.split(':')[1])===current));step=(step+1)%16;next+=60/bpm/4;if(step===0&&!looping&&!recording){stop();refresh();break}}},25)}}catch(err){if(status)status.textContent=err.message}});
 
 document.addEventListener('change',e=>{const t=e.target;if(t.matches('[data-drum-preset]')){checkpoint();preset(t.value);refresh();autoSave()}if(t.matches('[data-drum-swing]')){swing=Number(t.value);autoSave()}if(t.matches('[data-drum-human]')){human=Number(t.value);autoSave()}});
 
