@@ -179,3 +179,36 @@
 .studio-pedal-strip .real-pedal strong{display:block;margin:auto 0 0;max-width:100%;font:700 10px/1.08 system-ui,sans-serif;text-align:center;letter-spacing:normal;overflow-wrap:normal}
 .studio-pedal-strip .real-pedal .pedal-subtitle{display:none!important}
 .studio-pedal-strip .real-pedal .pedal-art{pointer-events:none}
+
+/* One pedal at a time, with touch swiping and accessible previous/next controls. */
+.pedal-carousel{min-width:0;width:100%}
+.pedal-carousel-nav{display:flex;align-items:center;justify-content:center;gap:14px;color:#d8c9a5;font:600 12px/1 system-ui,sans-serif;padding:0 0 8px}
+.pedal-carousel-nav button{display:grid;place-items:center;width:36px;height:36px;min-height:36px;padding:0;border:1px solid #68725e;border-radius:50%;background:#232b23;color:#eddbaf;font:24px/1 system-ui,sans-serif}
+.pedal-carousel-nav [data-pedal-position]{min-width:45px;text-align:center;font-variant-numeric:tabular-nums}
+.pedal-console .pedal-grid.pedal-swipe,.song-pedals .pedal-grid.pedal-swipe{
+ display:flex!important;flex-flow:row nowrap!important;justify-content:flex-start!important;align-items:flex-start!important;
+ gap:10px!important;width:100%;max-width:100%;min-width:0;box-sizing:border-box;
+ overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;
+ scroll-padding-inline:6px;-webkit-overflow-scrolling:touch;padding:6px!important;
+ border-radius:6px;background:repeating-linear-gradient(0deg,#202420 0 2px,#1a1e1b 3px 6px)
+}
+.pedal-console .pedal-grid.pedal-swipe .board-slot,.song-pedals .pedal-grid.pedal-swipe .board-slot{
+ flex:0 0 100%;width:100%;max-width:none;min-width:0;order:0!important;
+ scroll-snap-align:start;scroll-snap-stop:normal;box-sizing:border-box
+}
+.pedal-grid.pedal-swipe .board-slot>div{width:100%}
+.pedal-grid.pedal-swipe .virtual-device.clean-stomp{max-width:none;width:100%}
+.pedal-swipe:focus-visible{outline:2px solid #e4c17e;outline-offset:2px}
+.song-pedals .song-pedal-heading{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.song-pedals .song-pedal-heading h2{margin:0}
+.song-pedals .song-pedal-picker{position:relative;margin:0}
+.song-pedals .song-pedal-picker>summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;border:1px solid #757963;border-radius:6px;background:#253026;color:#f0dfb7;padding:10px 12px;font:600 13px/1 system-ui,sans-serif}
+.song-pedals .song-pedal-picker>summary::-webkit-details-marker{display:none}
+.song-pedals .song-pedal-picker>summary:after{content:'▾';font-size:12px}
+.song-pedals .song-pedal-picker[open]>summary:after{content:'▴'}
+.song-pedals .song-pedal-options{position:absolute;z-index:20;right:0;top:calc(100% + 5px);width:min(270px,calc(100vw - 55px));padding:5px;background:#202a22;border:1px solid #7c806e;border-radius:7px;box-shadow:0 8px 20px #000a}
+.song-pedals .song-pedal-options label{display:flex;align-items:center;gap:10px;min-height:42px;margin:0;padding:5px 8px;color:#f3e7d0;font:500 14px/1.2 system-ui,sans-serif}
+.song-pedals .song-pedal-options input{display:block;flex:0 0 19px;width:19px;height:19px;min-width:19px;margin:0;padding:0;accent-color:#d8b477}
+.song-pedals .pedal-carousel-nav{padding-top:0}
+.song-pedals .pedal-carousel{overflow:visible}
+.song-pedals .pedal-grid:empty{min-height:45px}
