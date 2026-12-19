@@ -291,3 +291,5 @@ html[data-wall="blue"] .shell{background-color:#202c3c;background-blend-mode:mul
 
 /* Keep playback transport simple; hide optional looping controls. */
 .recording-deck .deck-advanced,.recording-deck .deck-full-loop{display:none!important}
+
+.paper-with-picker{margin-top:0}.home-lyric-paper #desk-song-select{appearance:auto;width:100%;font:bold 1.35rem/28px Georgia,serif;color:#433522;background:transparent;border:0;box-shadow:none;padding:0;margin:0;min-height:32px}.paper-with-picker .inline-paper{padding:0;margin-top:8px}.paper-with-picker .inline-paper summary{min-height:28px}.paper-with-picker .paper-title{padding-right:0}
