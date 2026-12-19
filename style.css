@@ -250,3 +250,18 @@
 .compact-mpa .device-ports,.compact-mpa .device-foot{display:none!important}
 
 .umc-console{padding:12px!important;background:linear-gradient(145deg,#303635,#151918)!important}.umc-heading{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:4px 0 12px}.umc-heading span{margin-left:auto;font-size:10px}.umc-channels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:12px 0}.umc-strip{min-width:0;padding:8px 3px;background:#202522;border:1px solid #ffffff20;border-radius:5px;display:flex;flex-direction:column;gap:9px}.umc-strip h4{text-align:center;font-size:11px;color:#e4c58a;margin:0}.umc-strip .eq-control{min-width:0;font-size:10px;text-align:center}.umc-strip .eq-knob{width:36px;height:36px}.umc-strip input[type=range],.umc-strip select{width:100%;min-width:0;margin:0}.umc-strip select{font-size:11px;padding:7px 1px}.umc-monitor summary{padding:12px 2px;color:#e4c58a}.umc-monitor .device-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+
+/* Persistent studio navigation */
+.shell{display:block}
+.shell>.sidebar{display:none}
+.shell .main{padding-top:0;padding-bottom:calc(28px + env(safe-area-inset-bottom));overflow:visible}
+.studio-topbar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;background:#273429;padding:calc(12px + env(safe-area-inset-top)) 12px 12px;margin-bottom:16px;box-shadow:0 4px 12px #0005}
+.topbar .studio-wordmark{display:block;font:500 30px/1.15 "Baskerville","Palatino Linotype",Palatino,Georgia,serif;letter-spacing:-.035em;color:#f1d9a7;background:none;border:0;padding:4px 0}
+.studio-menu{position:relative}
+.studio-menu summary{list-style:none;cursor:pointer;display:grid;place-items:center;width:44px;height:44px;font-size:24px;color:#f1d9a7;border:1px solid #77745c;border-radius:6px}
+.studio-menu summary::-webkit-details-marker{display:none}
+.studio-menu nav{position:absolute;right:0;top:calc(100% + 8px);width:200px;background:#273429;border:1px solid #77745c;border-radius:8px;padding:8px;box-shadow:0 12px 30px #0009}
+.studio-menu nav button{display:flex;width:100%;min-height:44px;text-align:left;gap:12px;align-items:center}
+.desk-heading h2,.pedalboard-heading{font-family:"Baskerville","Palatino Linotype",Palatino,Georgia,serif!important;font-weight:500!important;letter-spacing:-.025em}
+.desk-heading h2{font-size:26px!important}
+.desk-heading .console-key{width:42px;min-height:42px!important;font-size:24px!important;justify-content:center;padding:0!important}
