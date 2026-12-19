@@ -351,3 +351,5 @@ html[data-wall="blue"] .shell{background-color:#202c3c;background-blend-mode:mul
 .drum-editor{border-top:1px solid #55584e;padding:8px 0}
 .drum-editor summary{font:12px monospace;color:#c4bdab}
 .drum-face>[data-drum-status]{font:10px monospace;color:#a6a598}
+
+.recorder-utility{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}.recorder-utility .recorder-markers{flex:1;min-width:0;margin:0;display:flex;flex-wrap:wrap;gap:4px}.recorder-utility .lodge-controls{display:flex;flex:none;align-items:center;justify-content:flex-end;gap:10px;margin:0;padding:0;border:0}.recorder-utility .tempo-knob,.recorder-utility .lodge-tuner{width:34px;height:34px;min-height:0}.recorder-utility .lodge-controls small{font-size:8px;letter-spacing:.5px;white-space:nowrap}.recorder-utility .lodge-controls>div{display:flex;flex-direction:column;align-items:center;gap:3px}.recorder-utility .tempo-lamp{display:none}
