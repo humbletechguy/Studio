@@ -195,3 +195,11 @@
 .pedal-face.pedal-32 .device-group,.pedal-face.pedal-dirt-transmitter .device-group{background:#151a19cc!important;color:#eee7d7;padding:10px!important;border-radius:4px}
 .pedal-face .device-view,.pedal-face .device-foot{background:#141a18cc;color:#e6e0cf;padding:8px;border-radius:4px}
 .real-pedal .pedal-art{pointer-events:none}
+
+/* Recording timer occupies its own line without overlapping the label. */
+.desk-controls .inline-rec{height:auto;min-height:48px;gap:4px}
+.desk-controls #inline-time{position:static;display:block;min-height:12px;line-height:12px;font-size:11px;font-variant-numeric:tabular-nums;letter-spacing:.04em;color:#f1d7ac}
+.desk-controls .lodge-controls>div{justify-content:flex-start}
+.desk-controls .tempo-unit,.desk-controls .lodge-controls>div:last-child{gap:17px}
+.song-delete-footer{margin:28px 0 12px;padding:16px 0;border-top:1px solid #ffffff20;display:flex;justify-content:center}
+.song-delete-footer button{color:#e8a69a;border:1px solid #a96558;background:transparent;padding:12px 18px;border-radius:5px}
