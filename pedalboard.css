@@ -309,3 +309,211 @@
 .virtual-device.expansion-stomp.finish-cream .eq-knob{background:repeating-conic-gradient(#171918 0 20deg,#444640 21deg 30deg)!important}
 .virtual-device.expansion-stomp.finish-cream .eq-knob:before{background:radial-gradient(circle at 30% 25%,#444640,#101211 75%)!important}
 .virtual-device.expansion-stomp.finish-cream .stomp-art{height:3px!important;background:#a33d31!important;opacity:.85}
+
+/* Individual expansion faceplates. These are compact recall interfaces, not
+   replicas: actual settings controls remain the only interactive hardware. */
+.virtual-device.clean-stomp.expansion-stomp,.studio-pedal-strip .real-pedal.expansion-mini{
+ --metal:linear-gradient(105deg,#d4d5cf,#8c918d 55%,#d5d7d0);
+ border:1px solid var(--rim,#a5a49b)!important;
+ background:var(--enclosure)!important;color:var(--ink)!important;
+ --face-ink:var(--control-ink,var(--ink));--pointer:var(--marker,#f7f2db);
+}
+.virtual-device.clean-stomp.expansion-stomp .stomp-brand{
+ color:var(--brand-ink,var(--ink));font:700 9px/1.2 Arial,sans-serif;
+ letter-spacing:.13em;margin-bottom:9px
+}
+.virtual-device.clean-stomp.expansion-stomp .stomp-controls{
+ background:var(--control-bed,transparent)!important;
+ border:1px solid var(--bed-rim,transparent);border-radius:5px;
+ padding:7px 4px!important;box-shadow:var(--bed-shadow,none);
+ gap:8px 3px
+}
+.pedal-face.clean-stomp.expansion-stomp .stomp-controls .eq-control>span:first-child{
+ font:700 11px/1.1 Arial,sans-serif;min-height:2.2em
+}
+.pedal-face.clean-stomp.expansion-stomp .stomp-controls .eq-control output{min-height:1.3em}
+.virtual-device.clean-stomp.expansion-stomp .stomp-title{
+ color:var(--title-ink,var(--ink))!important;background:var(--title-bed,none)!important;
+ font:var(--title-font,900 24px/1.04 Arial,sans-serif)!important;
+ letter-spacing:var(--title-tracking,-.045em)!important;
+ text-transform:var(--title-case,none)!important;
+ text-shadow:none!important;border-radius:3px;
+ padding:9px 7px!important;margin:5px 0 0!important;overflow-wrap:anywhere
+}
+.studio-pedal-strip .real-pedal.expansion-mini .pedal-brand{color:var(--brand-ink,var(--ink))}
+.studio-pedal-strip .real-pedal.expansion-mini strong{
+ color:var(--title-ink,var(--ink))!important;background:var(--title-bed,none)!important;
+ font:var(--mini-font,900 12px/1.04 Arial,sans-serif)!important;
+ letter-spacing:var(--title-tracking,-.045em)!important;
+ text-transform:var(--title-case,none)!important;text-shadow:none!important;
+ padding:4px 2px;border-radius:2px;overflow-wrap:anywhere;width:100%;box-sizing:border-box
+}
+.virtual-device.clean-stomp.expansion-stomp .eq-knob,
+.virtual-device.clean-stomp.expansion-stomp .pedal-detent .selector-dial{
+ background:var(--knob, repeating-conic-gradient(#161918 0 15deg,#444743 16deg 24deg))!important
+}
+.virtual-device.clean-stomp.expansion-stomp .eq-knob:before,
+.virtual-device.clean-stomp.expansion-stomp .pedal-detent .selector-dial:before{
+ background:var(--cap,radial-gradient(circle at 30% 25%,#52544f,#151817 78%))!important
+}
+.studio-pedal-strip .real-pedal.expansion-mini .mini-dial i{background:var(--cap,radial-gradient(circle at 30% 25%,#52544f,#151817 78%))!important}
+.virtual-device.clean-stomp.expansion-stomp .stomp-art,
+.studio-pedal-strip .real-pedal.expansion-mini .pedal-art{
+ position:absolute;inset:0;width:auto;height:auto;z-index:-1;
+ border:0;box-shadow:none;opacity:1;background:var(--art,none);pointer-events:none
+}
+/* Retain the previous OCD and SD-1 refinements within the consistent shell. */
+.finish-cream{
+ --enclosure:linear-gradient(145deg,#fff9e8,#e5dcc5 70%,#c3b69b);
+ --ink:#171815;--rim:#aaa18c;--title-font:900 italic 32px/.95 Arial,sans-serif;
+ --mini-font:900 italic 17px/1 Arial,sans-serif;--title-tracking:-.12em;
+ --art:linear-gradient(0deg,transparent 10px,#a33d31 10px 13px,transparent 13px)
+}
+.finish-yellow{
+ --enclosure:linear-gradient(145deg,#f5d749,#d5a91e 65%,#ac8012);
+ --ink:#171a17;--control-ink:#f4eee0;--control-bed:linear-gradient(#171a1b,#292b2b);
+ --bed-rim:#090b0c;--bed-shadow:inset 0 2px 5px #0009;
+ --title-font:900 23px/1.04 Arial,sans-serif;--title-tracking:-.065em
+}
+/* Batch 2 · fuzz and chorus */
+.finish-silver-red{
+ --enclosure:repeating-linear-gradient(0deg,#ffffff0e 0 1px,#00000008 1px 2px),linear-gradient(135deg,#dadbd4,#a2a5a0);
+ --ink:#202322;--rim:#a9aca7;--title-ink:#ef6257;--title-bed:#181b1a;
+ --title-font:950 30px/.95 Impact,"Arial Black",Arial,sans-serif;--mini-font:900 15px/.95 "Arial Black",Arial,sans-serif;
+ --title-case:uppercase;--title-tracking:-.055em;--control-bed:#dfe0d8a0;--bed-rim:#a5a7a0;
+ --art:linear-gradient(0deg,transparent 0 9px,#a82827 9px 12px,transparent 12px)
+}
+.finish-lime{
+ --enclosure:linear-gradient(110deg,#c0c4b8 0 3%,#799c4a 3% 97%,#a6aa9e 97%);
+ --ink:#1d2518;--rim:#a1a69b;--title-ink:#eff2d9;--title-bed:#26351e;
+ --title-font:950 27px/1 Impact,"Arial Black",Arial,sans-serif;--mini-font:900 13px/1 Arial,sans-serif;
+ --title-case:uppercase;--title-tracking:-.045em;--control-bed:linear-gradient(#a9c77c,#93b26b);--bed-rim:#67804b;
+ --art:repeating-linear-gradient(135deg,transparent 0 8px,#253d1d18 9px 10px,transparent 11px 17px)
+}
+.virtual-device.clean-stomp.finish-lime .stomp-controls [data-face-control="Mode"]{grid-column:1/-1}
+.finish-purple{
+ --enclosure:linear-gradient(135deg,#242727,#131616);--ink:#eae6f1;
+ --rim:#92948b;--title-ink:#fff7ff;--title-bed:linear-gradient(100deg,#513171,#734791,#442958);
+ --title-case:uppercase;--title-font:900 26px/.98 "Arial Black",Arial,sans-serif;
+ --mini-font:900 14px/.98 Arial,sans-serif;--title-tracking:-.045em;
+ --control-bed:#302a3b;--bed-rim:#625176;
+ --art:repeating-linear-gradient(115deg,transparent 0 16px,#b3a0cf18 17px 18px,transparent 19px 24px)
+}
+.virtual-device.clean-stomp.finish-purple .stomp-controls{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.studio-pedal-strip .real-pedal.finish-purple .pedal-dials{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+/* Batch 3 · modulation / time */
+.finish-pulsar{
+ --enclosure:linear-gradient(110deg,#9b9e94 0 2%,#171d1d 2% 98%,#8d9189 98%);--ink:#b5e4dd;
+ --rim:#989f96;--title-ink:#9ce2df;--title-font:italic 900 29px/1 Georgia,serif;
+ --mini-font:italic 900 16px/1 Georgia,serif;--title-tracking:-.07em;
+ --bed-rim:#4f6965;--control-bed:#152321;
+ --art:repeating-radial-gradient(ellipse at 50% 110%,transparent 0 8px,#63c5bc24 9px 10px,transparent 11px 17px)
+}
+.virtual-device.clean-stomp.finish-pulsar .stomp-controls [data-face-control="Wave"]{grid-column:1/-1}
+.finish-ocean{
+ --enclosure:linear-gradient(145deg,#284647,#0d1d22);--ink:#b4e5dc;--rim:#667f79;
+ --title-ink:#d0f6eb;--title-font:italic 900 30px/1 Georgia,serif;--mini-font:italic 900 15px/1 Georgia,serif;
+ --title-tracking:-.05em;--control-bed:#10292bc9;--bed-rim:#416e6b;
+ --cap:radial-gradient(circle at 30% 22%,#f5f0d9,#9ba59a 80%);--marker:#283b39;
+ --art:repeating-radial-gradient(ellipse at 0% 110%,transparent 0 9px,#83d9cb25 10px 11px,transparent 12px 18px)
+}
+.virtual-device.clean-stomp.finish-ocean .stomp-controls [data-face-control="Reverb Type"]{grid-column:1/-1}
+.virtual-device.clean-stomp.finish-ocean .stomp-controls [data-face-control="Engine"],
+.virtual-device.clean-stomp.finish-ocean .stomp-controls [data-face-control="Mode"],
+.virtual-device.clean-stomp.finish-ocean .stomp-controls [data-face-control="Tails"],
+.virtual-device.clean-stomp.finish-ocean .stomp-controls [data-face-control="Function"]{grid-column:span 1}
+.finish-aqua{
+ --enclosure:linear-gradient(145deg,#59b5c0,#237e90 60%,#17566c);--ink:#ffedcf;--rim:#78b8c1;
+ --title-font:900 italic 31px/1 Georgia,serif;--mini-font:900 italic 16px/1 Georgia,serif;--title-tracking:-.08em;
+ --control-bed:#14556869;--bed-rim:#def3e480;--title-ink:#fff1d7;
+ --art:repeating-radial-gradient(ellipse at 15% 110%,transparent 0 13px,#ebf3d52c 14px 15px,transparent 16px 21px)
+}
+/* Batch 4 · synth and bass drivers */
+.finish-silver{
+ --enclosure:repeating-linear-gradient(0deg,#ffffff1b 0 1px,#0000000b 1px 2px),linear-gradient(135deg,#e0e1d8,#adb2ac);
+ --ink:#232925;--rim:#c0c3bb;--marker:#161c1a;
+ --title-font:900 25px/.95 "Courier New",monospace;--mini-font:900 13px/.98 "Courier New",monospace;
+ --title-case:uppercase;--title-tracking:-.07em;--bed-rim:#929a91;--control-bed:#f0f1e963;
+ --cap:radial-gradient(circle at 35% 30%,#fff,#aaa99c 80%);
+ --art:repeating-linear-gradient(90deg,transparent 0 14px,#555e5422 15px 16px,transparent 17px 23px)
+}
+.finish-gold{
+ --enclosure:linear-gradient(145deg,#e9cf42,#b29b21);--ink:#24271a;--rim:#bfad48;
+ --marker:#f4eccc;--title-font:900 30px/1 Georgia,serif;--mini-font:900 17px/1 Georgia,serif;
+ --title-tracking:-.07em;--title-bed:#e8d45b;
+ --art:repeating-radial-gradient(ellipse at 25% 90%,transparent 0 4px,#4b491d40 5px 6px,transparent 7px 12px);
+ --control-bed:#e9d55aeb;--bed-rim:#9a862f
+}
+.virtual-device.clean-stomp.finish-gold .stomp-controls [data-face-control="Clipping"]{grid-column:1/-1}
+.finish-sansamp{
+ --enclosure:linear-gradient(150deg,#303330,#111614);--ink:#f0cf70;--rim:#a99557;
+ --control-bed:#151a17;--bed-rim:#b89b47;--title-font:900 italic 24px/1 Arial,sans-serif;
+ --mini-font:900 italic 12px/1 Arial,sans-serif;--title-tracking:-.05em;
+ --art:linear-gradient(0deg,transparent 8px,#ae943e 8px 10px,transparent 10px)
+}
+.virtual-device.clean-stomp.finish-sansamp .stomp-controls [data-face-control="Channel"]{grid-column:1/-1}
+.studio-pedal-strip .real-pedal.finish-sansamp{flex-basis:166px}
+/* Batch 5 · equalizers and expression */
+.finish-black-eq{
+ --enclosure:linear-gradient(145deg,#414442,#181c1a);--ink:#eeeae0;--rim:#868c83;
+ --control-bed:#111614;--bed-rim:#777c70;--title-font:900 22px/1 Arial,sans-serif;
+ --title-tracking:-.02em;--mini-font:900 12px/1 Arial,sans-serif;
+ --art:linear-gradient(0deg,transparent 6px,#b0b5a845 6px 8px,transparent 8px)
+}
+.finish-beige-eq{
+ --enclosure:linear-gradient(145deg,#e0ded1,#aaa99b);--ink:#222622;--rim:#bab9ad;
+ --control-ink:#f4efe0;--control-bed:#252a27;--bed-rim:#54594e;
+ --title-ink:#232822;--title-font:900 23px/1 Arial,sans-serif;--mini-font:900 12px/1 Arial,sans-serif;
+ --title-tracking:-.05em
+}
+.virtual-device.clean-stomp.expansion-stomp.graphic-eq .stomp-controls{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.virtual-device.clean-stomp.expansion-stomp.graphic-eq .eq-fader input[type=range]{height:84px;min-height:84px;width:23px;accent-color:#c7c9bf}
+.studio-pedal-strip .real-pedal.finish-black-eq,.studio-pedal-strip .real-pedal.finish-beige-eq{flex-basis:150px}
+.studio-pedal-strip .real-pedal.finish-black-eq .mini-dial i,.studio-pedal-strip .real-pedal.finish-beige-eq .mini-dial i{background:#d8d9cf!important}
+.finish-red{
+ --enclosure:linear-gradient(145deg,#ee5045,#b42125 68%,#81191b);--ink:#fff4e1;--rim:#c66a61;
+ --control-bed:#3c1819;--bed-rim:#b65b52;
+ --title-font:900 italic 31px/.95 Arial,sans-serif;--mini-font:900 italic 17px/.95 Arial,sans-serif;--title-tracking:-.08em
+}
+.finish-black-tread{
+ --enclosure:linear-gradient(145deg,#454943,#151a17);--ink:#f1eedc;--rim:#83877d;
+ --control-bed:#272c28;--bed-rim:#686c62;
+ --title-font:900 italic 25px/1 Arial,sans-serif;--mini-font:900 italic 14px/1 Arial,sans-serif;
+ --title-tracking:-.04em;--title-case:uppercase
+}
+.virtual-device.clean-stomp.expansion-stomp.treadle-stomp .stomp-controls{grid-template-columns:minmax(0,1fr)!important}
+.virtual-device.clean-stomp.expansion-stomp.treadle-stomp .eq-fader input[type=range]{
+ width:90%;height:44px;min-height:44px;appearance:none;
+ background:repeating-linear-gradient(90deg,#151918 0 4px,#424740 5px 7px);border:1px solid #777e71;border-radius:5px;
+ box-shadow:inset 0 2px 5px #0008;cursor:ew-resize
+}
+.virtual-device.clean-stomp.expansion-stomp.treadle-stomp .eq-fader input[type=range]::-webkit-slider-thumb{
+ appearance:none;width:22px;height:37px;border:1px solid #a2a69b;border-radius:3px;background:linear-gradient(90deg,#555b53,#dadcd1,#6f746b)
+}
+.virtual-device.clean-stomp.expansion-stomp.treadle-stomp .eq-fader input[type=range]::-moz-range-thumb{
+ width:22px;height:37px;border:1px solid #a2a69b;border-radius:3px;background:linear-gradient(90deg,#555b53,#dadcd1,#6f746b)
+}
+.studio-pedal-strip .real-pedal.finish-red .pedal-art,.studio-pedal-strip .real-pedal.finish-black-tread .pedal-art{
+ inset:25% auto 26% 8%;width:40%;height:auto;border:1px solid #777c72;border-radius:4px;
+ background:repeating-linear-gradient(0deg,#151918 0 3px,#454b42 4px 6px);box-shadow:1px 2px 3px #0008
+}
+@media(max-width:390px){
+ .virtual-device.clean-stomp.expansion-stomp .stomp-title{font-size:clamp(20px,7vw,27px)!important}
+ .virtual-device.clean-stomp.expansion-stomp .stomp-controls{gap:7px 2px}
+}
+
+/* Balance mixed control banks without adding dummy slots. */
+.virtual-device.clean-stomp.finish-ocean .stomp-controls{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+.virtual-device.clean-stomp.finish-ocean .stomp-controls>.eq-control{grid-column:span 2}
+.virtual-device.clean-stomp.finish-ocean .stomp-controls [data-face-control="Engine"],
+.virtual-device.clean-stomp.finish-ocean .stomp-controls [data-face-control="Mode"],
+.virtual-device.clean-stomp.finish-ocean .stomp-controls [data-face-control="Tails"],
+.virtual-device.clean-stomp.finish-ocean .stomp-controls [data-face-control="Function"]{grid-column:span 3}
+.virtual-device.clean-stomp.finish-ocean .stomp-controls [data-face-control="Reverb Type"]{grid-column:1/-1}
+.virtual-device.clean-stomp.finish-yellow .stomp-title:after{content:none}
+.studio-pedal-strip .real-pedal.expansion-mini.finish-ocean,
+.studio-pedal-strip .real-pedal.expansion-mini.finish-silver{flex-basis:132px}
+.studio-pedal-strip .real-pedal.expansion-mini.finish-lime,
+.studio-pedal-strip .real-pedal.expansion-mini.finish-silver-red{flex-basis:118px}
+.studio-pedal-strip .real-pedal.expansion-mini.finish-sansamp{flex-basis:166px}
+.studio-pedal-strip .real-pedal.expansion-mini.finish-gold .pedal-dials{grid-template-columns:repeat(2,minmax(0,1fr))!important}
