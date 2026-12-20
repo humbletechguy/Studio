@@ -917,3 +917,18 @@ html[data-temperature]:not([data-temperature=""]) .shell .main{background-image:
 .pedal-mini-preview .mini-dial i{width:5px!important;height:5px!important}
 .studio-pedal-strip[open]>summary .pedal-mini-preview{display:none}
 .studio-pedal-strip[open]>summary:before{content:'Pedalboard'}
+
+/* Professional steel equipment cabinet, independent of desk wood finish. */
+.studio-home .rack-fold{background:#151819;border:1px solid #51575a;border-radius:7px;box-shadow:0 5px 12px #0009,inset 0 1px #ffffff18;overflow:hidden}
+.studio-home .rack-fold>summary{background:repeating-linear-gradient(0deg,#ffffff03 0 1px,transparent 1px 3px),linear-gradient(#393e40,#242829);color:#c6cac8;border-radius:0;padding:7px 10px;border-bottom:1px solid #080a0a;gap:8px}
+.studio-home .rack-fold[open]>summary:before{content:'EQUIPMENT RACK';font:600 10px/1.3 system-ui;letter-spacing:.15em}
+html[data-wood] .studio-home .rack-fold .oak-rack,.studio-home .rack-fold .oak-rack{background:linear-gradient(90deg,#111415 0 4px,#4b5051 4px 6px,#202425 6px 13px,#080b0c 13px calc(100% - 13px),#202425 calc(100% - 13px) calc(100% - 6px),#4b5051 calc(100% - 6px) calc(100% - 4px),#111415 calc(100% - 4px))!important;background-blend-mode:normal!important;border:0!important;border-radius:0!important;padding:5px 12px!important;gap:2px!important;box-shadow:inset 0 3px 7px #000!important;isolation:isolate}
+html[data-temperature] .studio-home .rack-fold .oak-rack{box-shadow:inset 0 3px 7px #000!important}
+.studio-home .rack-fold .oak-rack:after{display:none!important}
+.studio-home .rack-fold .oak-rack>*{position:relative;border-radius:2px!important}
+.studio-home .rack-fold .oak-rack>*:before,.studio-home .rack-fold .oak-rack>*:after{content:'';position:absolute;top:9px;width:6px;height:6px;border-radius:50%;background:linear-gradient(135deg,transparent 43%,#111 44% 56%,transparent 57%),radial-gradient(circle at 35% 25%,#929899,#363b3c 65%,#101213);box-shadow:0 1px 1px #000;pointer-events:none;z-index:2}
+.studio-home .rack-fold .oak-rack>*:before{left:-9px}.studio-home .rack-fold .oak-rack>*:after{right:-9px}
+.studio-home .rack-fold .rack-mini-stack{background:#0d1011;border-left:5px solid #44494a;border-right:5px solid #44494a;padding:2px;gap:1px}
+.studio-home .rack-fold .rack-mini-unit{border-color:#414647;border-radius:1px;background:linear-gradient(#303536,#141819);min-height:18px}
+.studio-home .rack-fold .rack-brand b,.studio-home .rack-fold .patch-brand b{color:#e0e1d8!important}
+.studio-home .rack-fold .rack-mini-controls.meters i{box-shadow:inset 0 0 5px #ffe0a255,0 0 4px #d7a14a33}
