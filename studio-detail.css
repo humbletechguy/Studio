@@ -220,3 +220,35 @@
 .mix-console #layer-status:empty{display:none}
 .mix-console .mix-hint{display:block;font:500 10px/1.25 system-ui,sans-serif;color:#aab3a1;margin:3px 0 0}
 @media(max-width:350px){.mix-console .mix-channel-controls{gap:4px}.mix-console .mix-track-switches button{width:27px}.mix-console .mix-transport button{font-size:10px}.recorder-console .mix-console{padding:5px}}
+
+
+/* Overdubbing is a first-class action from either recording view. */
+.recorder-console .take-actions{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);gap:6px;margin-top:7px}
+.recorder-console .take-new-action,.recorder-console .take-layer-action{
+ min-width:0;min-height:42px;padding:6px 5px;margin:0;border-radius:4px;border:1px solid #7e8b73;
+ font:700 11px/1.15 system-ui,sans-serif;color:#f0e4cb;box-shadow:inset 0 1px #ffffff24,0 2px 4px #0007
+}
+.recorder-console .take-new-action{background:linear-gradient(#3f4740,#29332b)}
+.recorder-console .take-layer-action{background:linear-gradient(#694137,#402a26);border-color:#b7846c;color:#ffead8}
+.recorder-console .take-new-action>span,.recorder-console .take-layer-action>span{color:#e68b75;margin-right:2px}
+.recorder-console .take-new-action.recording{background:linear-gradient(#7d4436,#552921);border-color:#d58b70;color:#fff4de}
+.recorder-console .recorder-empty .take-new-action{width:100%;min-height:48px;font-size:13px}
+.recorder-console .recorder-empty #inline-time:empty{display:none}
+.mix-console .mix-transport{padding:2px 0 5px}
+.mix-console .mix-time-display{
+ display:flex;align-items:center;gap:8px;padding:6px 7px;border:1px solid #4a5a46;
+ background:#111b15;border-radius:4px;box-shadow:inset 0 2px 4px #0009;color:#d9bf83
+}
+.mix-console .mix-time-display output{color:inherit;font:600 11px/1.2 ui-monospace,monospace;min-width:28px}
+.mix-console .mix-timeline{flex:1;height:5px;border-radius:3px;background:#29352b;overflow:hidden}
+.mix-console .mix-timeline i{display:block;width:0;height:100%;background:#c5b173;box-shadow:0 0 5px #dbc17d80}
+.mix-console .mix-hint{margin:5px 0 8px}
+.recorder-console .mix-console[data-mix-phase=recording] .mix-transport{grid-template-columns:1fr}
+.recorder-console .mix-console[data-mix-phase=recording] #layer-play,
+.recorder-console .mix-console[data-mix-phase=recording] #layer-overdub{display:none}
+.recorder-console .mix-console[data-mix-phase=recording] #layer-stop{
+ grid-column:1/-1;background:linear-gradient(#8b4d3c,#572f29);border-color:#da9779;min-height:44px;font-size:13px;color:#fff1d9
+}
+.mix-console[data-mix-phase=recording] .mix-timeline i{background:#d97c63}
+.mix-console[data-mix-phase=recording] #layer-status{color:#f0b59c}
+@media(max-width:350px){.recorder-console .take-new-action,.recorder-console .take-layer-action{font-size:10px}}
