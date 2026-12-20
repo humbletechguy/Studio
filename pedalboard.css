@@ -517,3 +517,162 @@
 .studio-pedal-strip .real-pedal.expansion-mini.finish-silver-red{flex-basis:118px}
 .studio-pedal-strip .real-pedal.expansion-mini.finish-sansamp{flex-basis:166px}
 .studio-pedal-strip .real-pedal.expansion-mini.finish-gold .pedal-dials{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+
+/* Original pedalboard: individual graphic treatments on the physical recall panels.
+   The artwork stays behind controls and never acts as a hardware switch. */
+.virtual-device.clean-stomp.pedal-29,.studio-pedal-strip .real-pedal.spatial{
+ background:linear-gradient(135deg,#f3af4c,#de842e 55%,#aa4f17)!important;color:#fff2d5!important
+}
+.virtual-device.clean-stomp.pedal-29 .stomp-controls{
+ background:#f7dfad!important;border:1px solid #a75e23;--face-ink:#482e1a
+}
+.virtual-device.clean-stomp.pedal-29 .stomp-title{
+ font:900 italic clamp(20px,6vw,30px)/.98 Georgia,serif!important;letter-spacing:-.065em;
+ color:#592a16;background:#ffdba3!important;box-shadow:inset 0 0 0 1px #9f5b2a;
+ border-radius:3px
+}
+.virtual-device.clean-stomp.pedal-29 .stomp-art,.studio-pedal-strip .real-pedal.spatial .pedal-art{
+ background:repeating-radial-gradient(ellipse at 50% 105%,transparent 0 8px,#fff0bb88 9px 11px,transparent 12px 15px),
+ repeating-linear-gradient(55deg,transparent 0 15px,#8a3f2440 16px 17px,transparent 18px 22px);
+ opacity:1;inset:0
+}
+.studio-pedal-strip .real-pedal.spatial strong{
+ font:900 italic 16px/.96 Georgia,serif;color:#572b16;background:#ffdba3;padding:3px 2px;border-radius:2px;width:100%
+}
+.virtual-device.clean-stomp.pedal-30,.studio-pedal-strip .real-pedal.monument{
+ background:linear-gradient(145deg,#3e8492,#1e566a 60%,#163743)!important;color:#fae7c5!important
+}
+.virtual-device.clean-stomp.pedal-30 .stomp-controls{background:#153e4d9c;border:1px solid #82a9a0;border-radius:4px}
+.virtual-device.clean-stomp.pedal-30 .stomp-title{
+ background:#ebdcb7!important;color:#214d5a!important;font:900 25px/.98 Georgia,serif!important;
+ text-transform:uppercase;letter-spacing:-.05em
+}
+.studio-pedal-strip .real-pedal.monument strong{
+ font:900 13px/1 Georgia,serif;text-transform:uppercase;letter-spacing:-.045em;color:#1b4b5e;
+ background:#eadab6;padding:4px 2px;width:100%;border-radius:2px
+}
+.virtual-device.clean-stomp.pedal-30 .stomp-art,.studio-pedal-strip .real-pedal.monument .pedal-art{
+ inset:auto 0 0;width:100%;height:42%;opacity:.94;background:linear-gradient(152deg,#e9d6ac,#ba9772);
+ clip-path:polygon(0 100%,0 77%,15% 55%,22% 64%,38% 28%,46% 40%,54% 0,64% 32%,70% 26%,79% 59%,90% 45%,100% 72%,100% 100%)
+}
+.virtual-device.clean-stomp.pedal-31,.studio-pedal-strip .real-pedal.dl4{
+ background:repeating-linear-gradient(120deg,#fff1 0 1px,transparent 1px 4px),linear-gradient(145deg,#69b69d,#408f78 60%,#225747)!important
+}
+.virtual-device.clean-stomp.pedal-31 .stomp-brand{
+ font:900 10px/1 Arial,sans-serif;letter-spacing:.15em;border-radius:2px;background:#1e2b28
+}
+.virtual-device.clean-stomp.pedal-31 .stomp-controls{
+ background:repeating-linear-gradient(0deg,#ffffff24 0 1px,#00000008 1px 2px),linear-gradient(115deg,#e2e3d7,#a2a9a0,#d5d8d0);
+ border:2px solid #1c5746;box-shadow:inset 0 2px 4px #0007,0 1px 1px #9ce3cb
+}
+.virtual-device.clean-stomp.pedal-31 .stomp-title{
+ font:900 italic 34px/.95 Arial,sans-serif!important;letter-spacing:-.1em;color:#eef4e4!important
+}
+.studio-pedal-strip .real-pedal.dl4 strong{font:900 italic 21px/.95 Arial,sans-serif;letter-spacing:-.085em}
+.virtual-device.clean-stomp.pedal-32,.studio-pedal-strip .real-pedal.afterneath{
+ background:linear-gradient(155deg,#e8dfc9,#c5baa1)!important;color:#171c1a!important
+}
+.virtual-device.clean-stomp.pedal-32 .stomp-controls{background:#e9dfc9f4;border:1px solid #555648;box-shadow:none}
+.virtual-device.clean-stomp.pedal-32 .stomp-title{
+ color:#f4e9d0!important;background:#17201d!important;font:italic 900 clamp(22px,7vw,31px)/1 Georgia,serif!important;
+ letter-spacing:-.075em
+}
+.studio-pedal-strip .real-pedal.afterneath strong{
+ color:#f6e9d1;font:900 italic 15px/1 Georgia,serif;letter-spacing:-.06em;background:#17201d;padding:4px 2px;width:100%
+}
+.virtual-device.clean-stomp.pedal-32 .stomp-art,.studio-pedal-strip .real-pedal.afterneath .pedal-art{
+ inset:auto 0 0;width:100%;height:43%;opacity:1;background:#18221e;
+ clip-path:polygon(0 0,9% 19%,13% 3%,25% 42%,30% 5%,42% 55%,49% 13%,57% 39%,65% 0,76% 48%,83% 12%,93% 28%,100% 0,100% 100%,0 100%)
+}
+.virtual-device.clean-stomp.pedal-dirt-transmitter,.studio-pedal-strip .real-pedal.dirt{
+ background:linear-gradient(150deg,#71c5bf,#3a9b99 65%,#33817f)!important;color:#163934!important
+}
+.virtual-device.clean-stomp.pedal-dirt-transmitter .stomp-controls{background:#76c3b9dd;border:1px solid #286d66;--face-ink:#143b35}
+.virtual-device.clean-stomp.pedal-dirt-transmitter .stomp-title{
+ background:#182321!important;color:#b6e7df!important;font:900 italic clamp(21px,6vw,29px)/1 "Courier New",monospace!important;
+ letter-spacing:-.095em
+}
+.studio-pedal-strip .real-pedal.dirt strong{
+ font:900 italic 13px/1 "Courier New",monospace;letter-spacing:-.07em;color:#c5ebe3;
+ background:#182321;padding:4px 2px;width:100%;border-radius:2px
+}
+.virtual-device.clean-stomp.pedal-dirt-transmitter .stomp-art,.studio-pedal-strip .real-pedal.dirt .pedal-art{
+ inset:0;width:100%;height:100%;opacity:.8;
+ background:repeating-radial-gradient(ellipse at 10% 90%,transparent 0 8px,#143e3859 9px 10px,transparent 11px 17px)
+}
+/* Stronger identity on the small home-board faces, sized for thumb browsing. */
+.studio-pedal-strip .real-pedal:not(.preview-pedal){height:128px;padding:8px 6px!important}
+.studio-pedal-strip .real-pedal:not(.preview-pedal) .pedal-dials{min-height:38px}
+.studio-pedal-strip .real-pedal:not(.preview-pedal) strong{box-sizing:border-box;max-width:100%;position:relative;z-index:1}
+.studio-pedal-strip .real-pedal:not(.preview-pedal).boss.drive .pedal-dials,
+.studio-pedal-strip .real-pedal:not(.preview-pedal).finish-yellow .pedal-dials{
+ background:#141918;border:1px solid #111;border-radius:3px;padding:4px 2px;box-shadow:inset 0 1px 3px #0008
+}
+.studio-pedal-strip .real-pedal:not(.preview-pedal).boss.drive strong{
+ font:900 italic 15px/.98 Arial,sans-serif!important;letter-spacing:-.06em!important;text-align:left;
+ padding:2px 3px;width:100%
+}
+.studio-pedal-strip .real-pedal:not(.preview-pedal).boss.drive strong:after{
+ content:'BD-2';display:block;font:900 10px/1.1 Arial,sans-serif;letter-spacing:0;margin-top:3px
+}
+.studio-pedal-strip .real-pedal:not(.preview-pedal).finish-yellow strong{
+ font:900 italic 13px/.98 Arial,sans-serif!important;letter-spacing:-.06em!important;text-align:left;
+ padding:2px 3px;width:100%
+}
+.studio-pedal-strip .real-pedal:not(.preview-pedal).finish-cream .pedal-dials{
+ grid-template-columns:repeat(6,minmax(0,1fr))!important
+}
+.studio-pedal-strip .real-pedal:not(.preview-pedal).finish-cream .mini-dial{grid-column:span 2}
+.studio-pedal-strip .real-pedal:not(.preview-pedal).finish-cream .mini-dial:last-child{grid-column:3/span 2}
+.studio-pedal-strip .real-pedal:not(.preview-pedal).finish-cream .mini-dial:last-child i{
+ width:10px!important;height:13px!important;border-radius:2px!important;
+ background:linear-gradient(90deg,#555,#ddd,#777)!important
+}
+.studio-pedal-strip .real-pedal:not(.preview-pedal).finish-silver-red strong{
+ background:#171b19!important;color:#f06b60!important;
+ font:900 15px/.95 "Arial Black",Arial,sans-serif!important;letter-spacing:-.06em!important;
+ border:1px solid #71312e
+}
+.studio-pedal-strip .real-pedal:not(.preview-pedal).finish-silver-red .pedal-art{
+ background:linear-gradient(0deg,#222623 0 32%,#751e1d 32% 35%,transparent 35%)
+}
+.studio-pedal-strip .real-pedal:not(.preview-pedal).finish-lime .pedal-art{
+ background:linear-gradient(0deg,#24351f 0 28%,#dce5b9 28% 30%,transparent 30%),
+ repeating-linear-gradient(125deg,transparent 0 9px,#21361b2e 10px 11px,transparent 12px 17px)
+}
+.studio-pedal-strip .real-pedal:not(.preview-pedal).finish-ocean .pedal-art{
+ background:repeating-radial-gradient(ellipse at 16% 92%,transparent 0 6px,#77d2c86b 7px 8px,transparent 9px 13px)
+}
+.studio-pedal-strip .real-pedal:not(.preview-pedal).finish-ocean strong,
+.studio-pedal-strip .real-pedal:not(.preview-pedal).finish-aqua strong{
+ font:900 italic 17px/1 Georgia,serif!important;letter-spacing:-.07em!important;text-shadow:1px 1px #153f48!important
+}
+.studio-pedal-strip .real-pedal:not(.preview-pedal).finish-purple .pedal-art{
+ background:linear-gradient(0deg,#3e245e 0 38%,#aa91ca 38% 40%,transparent 40%),
+ repeating-linear-gradient(120deg,transparent 0 13px,#a88bd833 14px 15px,transparent 16px 20px)
+}
+.studio-pedal-strip .real-pedal:not(.preview-pedal).finish-purple .mini-dial:last-child i{
+ width:10px!important;height:13px!important;border-radius:2px!important;background:linear-gradient(90deg,#53534a,#d9d6c6,#77766c)!important
+}
+.studio-pedal-strip .real-pedal:not(.preview-pedal).finish-pulsar .pedal-art{
+ background:repeating-radial-gradient(ellipse at 50% 100%,transparent 0 5px,#7bd0ca70 6px 7px,transparent 8px 13px)
+}
+.studio-pedal-strip .real-pedal:not(.preview-pedal).finish-silver strong{
+ font:900 14px/.96 "Courier New",monospace!important;letter-spacing:-.055em!important
+}
+.studio-pedal-strip .real-pedal:not(.preview-pedal).finish-silver .pedal-art{
+ background:repeating-linear-gradient(90deg,transparent 0 13px,#485e504a 14px 15px,transparent 16px 21px)
+}
+.studio-pedal-strip .real-pedal:not(.preview-pedal).finish-gold .pedal-art{
+ background:repeating-radial-gradient(ellipse at 25% 90%,transparent 0 4px,#574b2380 5px 6px,transparent 7px 12px)
+}
+.studio-pedal-strip .real-pedal:not(.preview-pedal).finish-sansamp .pedal-art{
+ background:linear-gradient(0deg,transparent 0 6px,#bd9e405f 6px 8px,transparent 8px 13px,#bd9e405f 13px 15px,transparent 15px)
+}
+.studio-pedal-strip .real-pedal:not(.preview-pedal).finish-aqua .pedal-art{
+ background:repeating-radial-gradient(ellipse at 10% 90%,transparent 0 8px,#f5e2b56a 9px 10px,transparent 11px 15px)
+}
+.studio-pedal-strip .real-pedal:not(.preview-pedal).finish-black-eq .pedal-dials,
+.studio-pedal-strip .real-pedal:not(.preview-pedal).finish-beige-eq .pedal-dials{
+ min-height:43px;padding:5px 2px;background:#141a17;border:1px solid #8a8c80
+}
