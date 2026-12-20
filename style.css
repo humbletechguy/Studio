@@ -586,3 +586,32 @@ html[data-temperature]:not([data-temperature=""]) .shell .main{background-image:
 
 /* Distinct writing styles: one short category at a time, no nested font scroll. */
 .pen-font-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0 0 9px}.pen-font-tabs button{padding:7px 3px;min-height:39px;font-size:11px;line-height:1.15;border-radius:5px;color:#d7d4c4;background:#202a23;text-align:center;white-space:normal}.pen-font-tabs button[aria-pressed="true"]{background:#d5b87c;color:#20251c;border-color:#d5b87c;font-weight:700}.pen-font-grid{max-height:none;overflow:visible;padding:2px;gap:7px}.pen-font-grid[hidden],.pen-font-status[hidden]{display:none!important}.pen-font-sample{font-weight:400;line-height:1.25;font-size:22px;letter-spacing:normal}.pen-font-tile{min-height:63px}.pen-font-status{font-size:12px;color:#c6c1aa;margin:5px 0 0}.pen-font-choice input:disabled+.pen-font-tile{opacity:.5}.desk-pen-form .pen-preview{min-height:86px;padding:10px 12px 10px 18px}.desk-pen-form{gap:10px}
+
+/* AC30 Custom-inspired amp settings panel: original compact studio hardware design. */
+.ac30-module{border:1px solid #9b794d;border-radius:6px;overflow:hidden;background:#181918;box-shadow:inset 0 1px #fff2,0 7px 20px #0007,0 0 22px rgba(222,164,73,calc(var(--lodge-light,.65)*.15));color:#ead9b1}
+.ac30-module>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:50px;padding:8px 12px;background:linear-gradient(180deg,#242726,#171a18);cursor:pointer;border-bottom:1px solid #7f6743}
+.ac30-module>summary::-webkit-details-marker{display:none}
+.ac30-cabinet-label{display:flex;align-items:baseline;gap:8px;flex:1;min-width:0}
+.ac30-model{font:700 24px/1 Georgia,serif;letter-spacing:.015em;color:#f0d5a1;text-shadow:0 1px #000}
+.ac30-subtitle{font-size:9px;letter-spacing:.1em;color:#b7ab90;white-space:nowrap}
+.ac30-summary-channel{font-size:9px;color:#ceb27a;white-space:nowrap}
+.ac30-chevron{font-size:24px;line-height:1;color:#c4ab78;transition:transform .15s}.ac30-module[open] .ac30-chevron{transform:rotate(90deg)}
+.ac30-panel{padding:8px;background:linear-gradient(180deg,#b79e71,#aa8d5f 45%,#987b4d);color:#231f18;border-top:1px solid #e5c88b;box-shadow:inset 0 0 12px #0003}
+.ac30-control-header{display:flex;align-items:center;gap:10px;padding:4px 5px 9px;border-bottom:1px solid #67543770}.ac30-input{display:flex;flex:1;min-width:0;align-items:center;gap:6px}.ac30-input>span,.ac30-input-level{font:700 9px/1.2 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.ac30-channel{display:flex;gap:3px;flex:1}.ac30-channel button,.ac30-input-level select{border:1px solid #4c422e;background:#d0b783;color:#2a261d;padding:6px;min-height:33px;border-radius:3px;font-size:11px;line-height:1.1;font-weight:650;box-shadow:inset 0 1px #fff4;white-space:nowrap}
+.ac30-channel button{flex:1}.ac30-channel button[aria-pressed="true"]{background:#2c2b25;color:#f4db9e;border-color:#2c2b25;box-shadow:0 0 7px #f3d3827a,inset 0 1px #fff2}
+.ac30-input-level{display:flex;flex-direction:column;gap:3px;min-width:66px}.ac30-input-level select{padding:4px 6px}
+.ac30-groups{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin:6px 0 0}.ac30-group{padding:4px 3px 5px;border:1px solid #77613f7a;border-radius:4px;background:#e9d5a51b;min-width:0;grid-column:span 4}.ac30-group[data-amp-group="Normal"]{grid-column:span 3}.ac30-group[data-amp-group="Top boost"]{grid-column:span 9}
+.ac30-group h3{margin:0 0 3px;text-align:center;font:750 9px/1.2 system-ui,sans-serif;letter-spacing:.075em;text-transform:uppercase;color:#2e271c}.ac30-knobs{display:flex;justify-content:space-evenly;gap:2px}
+.ac30-dial{display:flex;flex:1;min-width:0;flex-direction:column;align-items:center;gap:1px;text-align:center;color:#29251e}.ac30-dial>span{font:650 10px/1.2 system-ui,sans-serif;white-space:nowrap}.ac30-dial output{font:600 10px/1.15 ui-monospace,monospace;color:#3e3323;letter-spacing:.03em}
+.ac30-knob{position:relative;display:grid;place-items:center;width:44px;height:44px;min-width:44px;min-height:44px;border:0;background:none;box-shadow:none;padding:3px;cursor:ns-resize;touch-action:none;border-radius:50%}
+.ac30-knob:before{content:'';position:absolute;inset:1px;border:2px dotted #5d4d33;border-bottom-color:transparent;border-radius:50%;pointer-events:none}
+.ac30-knob i{display:block;position:relative;width:31px;height:31px;border-radius:50%;background:repeating-conic-gradient(#292b28 0deg 8deg,#1b1e1c 8deg 16deg);border:2px solid #242623;box-shadow:0 2px 4px #0008,inset 0 1px #ffffff28;transform:rotate(var(--amp-angle,-135deg));pointer-events:none}
+.ac30-knob i:before{content:'';position:absolute;border-radius:50%;inset:4px;background:radial-gradient(circle at 35% 25%,#51534f,#262922 70%);box-shadow:inset 0 1px #fff2}
+.ac30-knob i:after{content:'';position:absolute;left:calc(50% - 1.5px);top:1px;width:3px;height:11px;background:#e9d5a1;border-radius:1px;box-shadow:0 0 2px #000}
+.ac30-knob:focus-visible{outline:2px solid #27281f;outline-offset:0}
+.ac30-footer{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 4px 1px;font-size:10px;color:#332b1f}.ac30-footer button{background:#bda77d;color:#342d21;border:1px solid #6f5d3e;border-radius:3px;font-size:10px;padding:4px 8px;min-height:28px}
+.ac30-grille{height:20px;border-top:2px solid #e0c18b;background:repeating-linear-gradient(50deg,#b28d5233 0 2px,transparent 2px 6px),repeating-linear-gradient(-50deg,#b28d5233 0 2px,transparent 2px 6px),#302a23;box-shadow:inset 0 2px 4px #0007}
+.designer-amp-visibility{display:flex!important;align-items:center;gap:7px;flex-direction:row!important;margin:5px 0 8px}
+@media(min-width:700px){.ac30-panel{padding:13px}.ac30-groups{gap:6px}.ac30-group{padding:7px}.ac30-knob{width:50px;height:50px}.ac30-knob i{width:36px;height:36px}.ac30-grille{height:27px}}
+@media(max-width:350px){.ac30-subtitle{display:none}.ac30-group{padding-left:1px;padding-right:1px}.ac30-knob{width:40px;height:44px;min-width:40px}.ac30-dial>span{font-size:9px}.ac30-input{gap:3px}.ac30-channel button{font-size:10px;padding:5px 3px}}
