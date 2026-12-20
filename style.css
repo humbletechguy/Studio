@@ -867,3 +867,26 @@ html[data-temperature]:not([data-temperature=""]) .shell .main{background-image:
 .amp-finish-vox:has(.vox-pilot-light) .ac30-knob i:after{top:0;left:calc(50% - 1px);width:2px;height:7px;border-radius:1px;background:linear-gradient(#f6edcf,#bcb49b);box-shadow:none}
 
 .studio-fold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;padding:12px 14px;color:#e8d4a4;font:20px/1.2 Georgia,serif}.studio-fold>summary::-webkit-details-marker{display:none}.studio-fold>summary:after{content:'›';font:20px system-ui}.studio-fold[open]>summary:after{transform:rotate(90deg)}.rack-fold{background:#242b25;border:1px solid #626655;border-radius:7px}.standalone-drums{border-radius:7px;overflow:hidden;box-shadow:0 4px 9px #0005}.studio-fold .pedalboard-heading{font:12px system-ui;padding:4px 8px;text-align:right;justify-content:flex-end;gap:8px}.studio-fold:not([open]){padding-bottom:0!important}.studio-fold .recorder-heading{display:none}
+
+/* Rhythm hardware: powder-coated chassis, rubber pads and recessed display. */
+.standalone-drums .drum-machine{background:linear-gradient(155deg,#555750,#282c28 18%,#191d1b 80%,#353933);border:2px solid #55594f;border-radius:9px;box-shadow:inset 0 1px #ffffff35,inset 0 -4px #080b09,0 5px 9px #0006;padding:0}
+.drum-machine>summary{display:flex;align-items:center;gap:10px;padding:12px 14px;list-style:none;border-bottom:1px solid #0c100e}
+.drum-machine>summary::-webkit-details-marker{display:none}
+.drum-brand{flex:1;font:600 17px/1.1 system-ui;letter-spacing:.02em;color:#e5d9bc}
+.drum-brand small{display:block!important;font:9px monospace;letter-spacing:.13em;color:#aaa999;margin-top:4px}
+.drum-mini-pads{display:grid;grid-template-columns:repeat(6,8px);gap:3px}
+.drum-mini-pads i{height:8px;border-radius:2px;background:linear-gradient(#66685e,#343832);box-shadow:0 1px 1px #000}
+.drum-beat-lamp{width:7px;height:7px;border-radius:50%;background:#78633b;box-shadow:0 0 0 2px #111}
+.drum-beat-lamp.lit{background:#ffc36b;box-shadow:0 0 9px #ffb94e}
+.drum-machine>summary:after{content:'›';color:#c5c1ac}.drum-machine[open]>summary:after{transform:rotate(90deg)}
+.drum-machine .drum-face{padding:10px 12px 14px;background:repeating-linear-gradient(0deg,#ffffff02 0 1px,transparent 1px 3px);position:relative}
+.drum-machine .drum-lcd{background:linear-gradient(145deg,#282c14,#131a0d);border:3px solid #11150f;box-shadow:inset 0 3px 8px #000b,0 1px #77796a;border-radius:4px;padding:6px 8px;min-height:42px}
+.drum-machine .drum-pads{gap:7px;margin:8px 0}
+.drum-machine .drum-pads button{min-height:48px;border:1px solid #65665d;border-radius:5px;background:repeating-linear-gradient(135deg,#ffffff03 0 1px,transparent 1px 3px),linear-gradient(150deg,#4a4d46,#292d29);box-shadow:inset 0 2px 2px #ffffff20,inset 0 -3px #181b18,0 3px 0 #0b0d0b;font-size:11px;font-weight:600;color:#e0dfd5}
+.drum-machine .drum-pads button.fired,.drum-machine .drum-pads button:active{background:linear-gradient(#b28a45,#65512c);box-shadow:inset 0 2px 5px #0008,0 0 8px #e9a94c55;transform:translateY(2px)}
+.drum-machine .drum-transport button,.drum-machine .drum-controls button{min-height:32px;padding:5px 3px;font-size:11px;border-radius:3px;background:linear-gradient(#62665c,#33372f 45%,#252922);box-shadow:inset 0 1px #ffffff30,0 2px #0b0e0b}
+.drum-machine .drum-transport button[data-drum=record][aria-pressed=true]{color:#ff8269;box-shadow:inset 0 0 8px #a63225}
+.drum-machine .drum-volume-knob{appearance:none;width:46px;height:30px;background:transparent;cursor:ew-resize;margin:0}
+.drum-volume-knob::-webkit-slider-runnable-track{height:4px;background:#626144;border-radius:3px}
+.drum-volume-knob::-webkit-slider-thumb{appearance:none;width:24px;height:24px;margin-top:-10px;border-radius:50%;border:1px solid #88897e;background:conic-gradient(from 20deg,#333,#aaa,#343630,#777,#333);box-shadow:0 2px 3px #000}
+.drum-machine .drum-editors{gap:5px}.drum-machine .drum-editor>summary{font-size:11px}.drum-machine [data-drum-status]{font-size:9px;opacity:.7}
