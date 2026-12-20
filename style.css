@@ -890,3 +890,30 @@ html[data-temperature]:not([data-temperature=""]) .shell .main{background-image:
 .drum-volume-knob::-webkit-slider-runnable-track{height:4px;background:#626144;border-radius:3px}
 .drum-volume-knob::-webkit-slider-thumb{appearance:none;width:24px;height:24px;margin-top:-10px;border-radius:50%;border:1px solid #88897e;background:conic-gradient(from 20deg,#333,#aaa,#343630,#777,#333);box-shadow:0 2px 3px #000}
 .drum-machine .drum-editors{gap:5px}.drum-machine .drum-editor>summary{font-size:11px}.drum-machine [data-drum-status]{font-size:9px;opacity:.7}
+
+.recorder-fold{background:linear-gradient(150deg,#444943,#171d19 45%);border:2px solid #62665b;border-radius:8px;box-shadow:inset 0 1px #ffffff30,0 4px 8px #0005}
+.recorder-fold>summary{gap:9px;font:12px system-ui;min-height:48px}
+.recorder-mini-display{display:flex;align-items:center;justify-content:space-evenly;flex:1;max-width:130px;height:24px;background:#101911;border:2px solid #111;border-radius:3px;box-shadow:inset 0 2px 5px #000}
+.recorder-mini-display i{width:2px;background:#a7b58b}
+.recorder-mini-lamp{width:9px;height:9px;border-radius:50%;background:#8b342b;box-shadow:0 0 0 2px #181817}
+.rack-fold>summary{background:#aa8252;padding:5px;gap:5px;border-radius:6px}
+.rack-mini-stack{display:grid;gap:2px;flex:1;min-width:0}
+.rack-mini-unit{display:flex;align-items:center;gap:8px;background:linear-gradient(#353a38,#121716);border:1px solid #545953;border-radius:3px;padding:4px 6px;color:#deddd0;font:9px system-ui;min-height:19px}
+.rack-mini-unit b{width:95px;flex-shrink:0;font-size:9px}
+.rack-mini-controls{display:flex;align-items:center;justify-content:space-around;flex:1;gap:2px}
+.rack-mini-controls i{width:6px;height:6px;border:1px solid #83877c;border-radius:50%;background:#242a27}
+.rack-mini-controls.meters i{width:42px;height:14px;border-radius:2px;background:linear-gradient(30deg,transparent 47%,#4c3923 49% 51%,transparent 53%),#c7a568;border:2px solid #514a39}
+.rack-mini-light{width:5px;height:5px;border-radius:50%;background:#a4bf80;box-shadow:0 0 4px #a4bf80}
+.rack-fold[open]>summary .rack-mini-stack{display:none}
+.rack-fold[open]>summary:before{content:'Equipment rack';font:15px system-ui}
+.studio-pedal-strip>summary{padding:5px 8px;gap:5px;min-width:0}
+.pedal-mini-preview{display:block;flex:1;min-width:0;overflow:hidden}
+.pedal-mini-preview .mini-pedals{display:flex;gap:4px;padding:2px;overflow:hidden}
+.pedal-mini-preview .preview-pedal{flex:0 0 39px!important;width:39px!important;min-width:0!important;height:47px!important;min-height:0!important;padding:2px!important;gap:1px!important;border-width:1px!important;pointer-events:none}
+.pedal-mini-preview .preview-pedal.dl4{flex-basis:62px!important;width:62px!important}
+.pedal-mini-preview .pedal-brand,.pedal-mini-preview strong{font-size:5px!important;line-height:1!important;letter-spacing:0!important}
+.pedal-mini-preview .pedal-dials{gap:1px!important;padding:0!important}
+.pedal-mini-preview .mini-dial{height:7px!important}
+.pedal-mini-preview .mini-dial i{width:5px!important;height:5px!important}
+.studio-pedal-strip[open]>summary .pedal-mini-preview{display:none}
+.studio-pedal-strip[open]>summary:before{content:'Pedalboard'}
