@@ -609,3 +609,9 @@ document.addEventListener('studio-tempo',ev=>{deskBpm=ev.detail;savePreference('
 
 
 
+
+/* Remember equipment disclosure state per studio user. */
+function studioFoldKey(el){const block=el.closest('[data-design-room-block]');if(!block)return null;const unit=el.closest('[data-design-unit]');if(unit)return block.dataset.designRoomBlock+':'+unit.dataset.designUnit;if(el===block||el.matches('.drum-machine'))return block.dataset.designRoomBlock;return null}
+function restoreStudioFolds(){document.querySelectorAll('.studio-home details').forEach(el=>{const key=studioFoldKey(el);if(!key||el.dataset.foldRestored)return;el.dataset.foldRestored='1';try{const v=localStorage.getItem('studio-fold:'+auth?.user?.id+':'+key);if(v!==null)el.open=v==='1'}catch{}})}
+document.addEventListener('toggle',ev=>{const el=ev.target;if(!(el instanceof HTMLDetailsElement)||!el.dataset.foldRestored)return;const key=studioFoldKey(el);if(key&&auth?.user?.id)try{localStorage.setItem('studio-fold:'+auth.user.id+':'+key,el.open?'1':'0')}catch{}},true);
+new MutationObserver(restoreStudioFolds).observe(document.body,{childList:true,subtree:true});
