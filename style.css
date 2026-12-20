@@ -478,3 +478,38 @@ dialog:has(.desk-menu-sheet)::backdrop,dialog:has(.desk-picker-sheet)::backdrop{
 .desk-person-check{flex:0 0 20px;text-align:center;color:#e7ce8b;font:500 17px/1 system-ui}
 .desk-collaborate-chevron{transition:transform .15s ease}
 .desk-collaborate-toggle[aria-expanded="true"] .desk-collaborate-chevron{transform:rotate(90deg)}
+
+/* Personal handwriting settings and attributed paper. */
+.desk-menu-header:has(.desk-pen-button) h2{flex:0 1 auto}
+.desk-menu-header:has(.desk-pen-button) .desk-menu-close{margin-left:auto}
+.desk-menu-header .desk-pen-button{color:#d8c08d;flex-basis:44px}
+.desk-pen-form{display:grid;gap:13px;padding:16px;overflow:auto;color:#eddfba}
+.desk-pen-form select{width:100%;font-size:16px;min-height:44px}
+.pen-ink-field{display:flex;align-items:center;justify-content:space-between}
+.pen-ink-field input[type=color]{width:64px;height:44px;min-height:44px;padding:4px;border-radius:6px;background:#1e271e;border:1px solid #74765e}
+.pen-weight-field{border:0;margin:0;padding:0}
+.pen-weight-field legend{margin-bottom:7px}
+.pen-weight-field>div{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.pen-weight-field label{position:relative;margin:0}
+.pen-weight-field input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pen-weight-field span{display:grid;place-items:center;min-height:42px;border:1px solid #68705b;border-radius:6px;color:#e9dbb3}
+.pen-weight-field input:checked+span{border-color:#cba76b;background:#cba76b23;color:#f3d79e}
+.pen-weight-field input:focus-visible+span{outline:2px solid #d3bf88}
+.pen-preview{padding:15px 13px 13px 22px;border-radius:4px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 29px,#89979b44 29px,#89979b44 30px),#f5e39b;box-shadow:0 3px 12px #0003;min-height:100px}
+.pen-preview span,.home-lyric-paper .pen-written-line{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--pen-font)!important;color:var(--pen-ink)!important;-webkit-text-fill-color:var(--pen-ink)!important;font-weight:var(--pen-weight)!important;-webkit-text-stroke-width:var(--pen-stroke);-webkit-text-stroke-color:var(--pen-ink);font-size:20px;line-height:32px;-webkit-line-clamp:unset;overflow:visible}
+.pen-writing-preview{min-height:128px;cursor:text;outline-offset:3px}
+.pen-writing-preview:focus-visible{outline:1px dashed #796a3f}
+.home-lyric-paper .pen-writing-wrap:not(.is-editing) textarea{display:none!important}
+.pen-writing-wrap.is-editing .pen-writing-preview{display:none}
+.home-lyric-paper.paper-with-picker textarea.pen-edit-text{font-family:var(--pen-font)!important;color:var(--pen-ink)!important;-webkit-text-fill-color:var(--pen-ink)!important;font-weight:var(--pen-weight)!important;-webkit-text-stroke-width:var(--pen-stroke);-webkit-text-stroke-color:var(--pen-ink)}
+.desk-history-results{padding-top:10px}
+.desk-history-entry{border-bottom:1px solid #65705977;padding:10px 0}
+.desk-history-entry>summary{display:grid;grid-template-columns:1fr auto;gap:3px 10px;cursor:pointer;padding:5px 0}
+.desk-history-entry>summary small{grid-row:2;color:#b7bea6;font-size:12px}
+.desk-history-entry>summary span{grid-row:1;grid-column:2;color:#e4cb8d;font-size:12px}
+.desk-history-diff{margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+.history-added{color:#c7e3b1;background:#56884930;padding:5px}
+.history-removed{color:#e6b8a9;background:#8c443830;padding:5px}
+.desk-history-before{margin:9px 0}
+.desk-history-before pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 system-ui;color:#e8dbb8;max-height:230px;overflow:auto}
+.desk-history-entry>button{min-height:40px;font-size:13px}
