@@ -469,3 +469,12 @@ dialog:has(.desk-menu-sheet)::backdrop,dialog:has(.desk-picker-sheet)::backdrop{
 .desk-new-song-form{padding:16px;display:grid;gap:12px}
 .desk-new-song-form input{font-size:16px;min-height:44px}
 .desk-new-song-form button{min-height:44px}
+
+/* Collaborate expands the action menu instead of changing sharing on entry. */
+.desk-collaborator-list[hidden]{display:none!important}
+.desk-collaborator-list{padding:0 4px 5px 34px;margin:0;border-left:1px solid #68705b55}
+.desk-menu-actions .desk-person-row,.desk-person-readonly{display:flex;align-items:center;gap:10px;min-height:51px;width:100%;padding:9px 7px;border-bottom:0;background:#d8bc7010;border-radius:6px;color:#f2e3b9;text-align:left}
+.desk-person-avatar{width:29px;height:29px;flex:0 0 29px;display:grid;place-items:center;border:1px solid #a39057;border-radius:50%;font:600 13px/1 system-ui;color:#e6d6a6}
+.desk-person-check{flex:0 0 20px;text-align:center;color:#e7ce8b;font:500 17px/1 system-ui}
+.desk-collaborate-chevron{transition:transform .15s ease}
+.desk-collaborate-toggle[aria-expanded="true"] .desk-collaborate-chevron{transform:rotate(90deg)}
