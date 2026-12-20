@@ -207,7 +207,7 @@ function openDeskSongMenu(expanded=false){
  if(inlineCapture||inlineSaving||inlineTake){notify('Finish your recording first');return}
  const song=activeHomeSong();
  const toggle='<button type="button" class="desk-menu-row desk-collaborate-toggle" data-action="desk-collaborate" aria-controls="desk-collaborator-list" aria-expanded="'+String(!!expanded)+'" '+(!song?'disabled':'')+'><span class="desk-menu-symbol" aria-hidden="true">↔</span><span class="desk-menu-copy"><strong>Collaborate</strong></span><span class="desk-menu-chevron desk-collaborate-chevron" aria-hidden="true">›</span></button>';
- deskMenuDialog('<section class="desk-menu-sheet">'+deskMenuHeader(song?.title||'Songs')+'<div class="desk-menu-actions">'+deskMenuRow('New song','desk-new','+')+deskMenuRow('Select song','desk-select','≡')+toggle+'<div id="desk-collaborator-list" class="desk-collaborator-list" '+(!expanded?'hidden':'')+'>'+deskCollaboratorRows(song)+'</div></div></section>');
+ deskMenuDialog('<section class="desk-menu-sheet">'+deskMenuHeader(song?.title||'Songs')+'<div class="desk-menu-actions">'+toggle+'<div id="desk-collaborator-list" class="desk-collaborator-list" '+(!expanded?'hidden':'')+'>'+deskCollaboratorRows(song)+'</div>'+deskMenuRow('New song','desk-new','+')+deskMenuRow('Select song','desk-select','≡')+'</div></section>');
 }
 function deskPickerRows(search=''){
  const active=activeHomeSong(),groups=deskSongGroups(records,recentDeskSongs(),active?.id,auth?.user?.id,songShares,search);
