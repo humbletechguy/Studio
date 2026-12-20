@@ -78,3 +78,52 @@
 .studio-pedal-strip .real-pedal:not(.preview-pedal).finish-red .mini-fader i,
 .studio-pedal-strip .real-pedal:not(.preview-pedal).finish-black-tread .mini-fader i{display:none}
 @media(prefers-reduced-motion:reduce){.patch-panel .patch-cord{transition:none}}
+
+/* TubeMeister: dark silk-screened strips frame an uninterrupted brushed alloy knob bank. */
+.amp-finish-tubemeister .ac30-panel{
+ padding:3px 3px 4px;column-gap:5px;
+ color:#d5e3ee;background:repeating-linear-gradient(0deg,#ffffff03 0 1px,transparent 1px 3px),linear-gradient(180deg,#172536,#0d1824 57%,#152839);
+ border:1px solid #5b8db8;border-top:2px solid #a0d4ff;
+ box-shadow:inset 0 1px #91c1e675,inset 0 -1px #385a73,0 0 5px #469eff48
+}
+.amp-finish-tubemeister .ac30-panel>.ac30-control-header{
+ padding:3px 3px 5px;border-bottom:0;min-width:0
+}
+.amp-finish-tubemeister .ac30-input>span,
+.amp-finish-tubemeister .ac30-input-level{color:#d0e2ef;font-weight:750}
+.amp-finish-tubemeister .ac30-channel button,
+.amp-finish-tubemeister .ac30-input-level select,
+.amp-finish-tubemeister .ac30-footer button{
+ background:linear-gradient(#263d52,#172a3c);color:#dcebf4;border:1px solid #587c9c;
+ box-shadow:inset 0 1px #a6d2ef27;border-radius:3px
+}
+.amp-finish-tubemeister .ac30-channel button[aria-pressed=true]{
+ background:linear-gradient(#376b9d,#1d426a);border-color:#6eafe4;color:#f1faff;
+ box-shadow:inset 0 1px #b1e0ff62,0 0 5px #65b6ff6e
+}
+.amp-finish-tubemeister .ac30-panel>.ac30-groups{
+ margin:0;padding:3px 1px 4px;border:1px solid #a3bacb;border-radius:2px;
+ background:repeating-linear-gradient(0deg,#ffffff22 0 1px,#00000006 1px 2px),linear-gradient(115deg,#cdd4d8,#aab8c3 32%,#e1e6e9 68%,#a7b1bb);
+ box-shadow:inset 0 1px #ffffffb0,inset 0 -1px #718ba0
+}
+.amp-finish-tubemeister .ac30-panel>.amp-extra-controls{padding:5px 0 0 3px;gap:5px}
+.amp-finish-tubemeister .ac30-panel>.ac30-footer{padding-right:3px;padding-bottom:0}
+.amp-finish-tubemeister .ac30-footer button{color:#c5d8e8}
+.amp-finish-tubemeister .tm-glass-window{
+ height:60px;border-left-color:#4085c1;border-right-color:#4085c1;
+ background:radial-gradient(ellipse at 50% 110%,#174f82 0,transparent 64%),linear-gradient(180deg,#060b16,#0a1325 60%,#102c49)
+}
+.amp-finish-tubemeister .tm-glass-reflection::before{
+ content:'Hughes & Kettner';position:absolute;left:50%;top:50%;transform:translate(-50%,-57%);
+ color:#99e3ff;font:400 clamp(23px,7vw,35px)/1 "Studio Pen Dancing","Snell Roundhand","Segoe Script",cursive;
+ letter-spacing:-.055em;white-space:nowrap;text-shadow:0 0 2px #b7eaff,0 0 5px #2f9cff,0 1px 2px #05101b;
+ opacity:.96
+}
+.amp-finish-tubemeister .tm-glass-reflection::after{
+ content:'TubeMeister 18';position:absolute;right:7px;bottom:3px;
+ color:#8bcdf5;font:400 13px/1 "Studio Pen Dancing","Snell Roundhand",cursive;
+ white-space:nowrap;text-shadow:0 0 4px #408de8
+}
+.amp-finish-tubemeister .ac30-grille{
+ background:linear-gradient(180deg,#18232d,#090e14);height:7px
+}
