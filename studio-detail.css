@@ -252,3 +252,50 @@
 .mix-console[data-mix-phase=recording] .mix-timeline i{background:#d97c63}
 .mix-console[data-mix-phase=recording] #layer-status{color:#f0b59c}
 @media(max-width:350px){.recorder-console .take-new-action,.recorder-console .take-layer-action{font-size:10px}}
+
+/* AC30: shared top control row, grouped controls and shallow cabinet trim. */
+.amp-module[data-amp-card="ac30"]{padding:4px}
+.amp-module[data-amp-card="ac30"]>summary{min-height:32px;padding:4px 7px;gap:4px}
+.amp-module[data-amp-card="ac30"] .ac30-panel{
+ padding:5px 3px 4px;box-sizing:border-box;
+ background:repeating-linear-gradient(0deg,#ffffff05 0 1px,#00000007 1px 2px),linear-gradient(145deg,#802641,#652036 65%,#4e172b)
+}
+.amp-module[data-amp-card="ac30"] .ac30-control-header{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(59px,.40fr) auto;gap:5px;
+ padding:3px 2px 6px;align-items:end;border-bottom:1px solid #e8c2a950
+}
+.amp-module[data-amp-card="ac30"] .ac30-input{display:grid;gap:2px;align-items:stretch}
+.amp-module[data-amp-card="ac30"] .ac30-input>span,
+.amp-module[data-amp-card="ac30"] .ac30-input-level{font:700 8px/1.2 system-ui,sans-serif;letter-spacing:.06em;margin:0;min-width:0;gap:2px}
+.amp-module[data-amp-card="ac30"] .ac30-channel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+.amp-module[data-amp-card="ac30"] .ac30-channel button,
+.amp-module[data-amp-card="ac30"] .ac30-input-level select,
+.amp-module[data-amp-card="ac30"] .vox-reset{
+ box-sizing:border-box;height:34px;min-height:34px;min-width:0;max-width:100%;margin:0;
+ padding:3px 4px;border:1px solid #c69485;border-radius:3px;font:650 10px/1.1 system-ui,sans-serif;
+ letter-spacing:0;white-space:nowrap
+}
+.amp-module[data-amp-card="ac30"] .ac30-input-level select{width:100%}
+.amp-module[data-amp-card="ac30"] .vox-reset{
+ background:linear-gradient(#7b3446,#542337);color:#f6e0cd;padding-inline:7px;box-shadow:inset 0 1px #fff2
+}
+.amp-module[data-amp-card="ac30"] .ac30-groups{gap:0;margin:0;grid-template-columns:repeat(12,minmax(0,1fr))}
+.amp-module[data-amp-card="ac30"] .ac30-group{padding:5px 0 4px;border-radius:0;background:none}
+.amp-module[data-amp-card="ac30"] .ac30-group[data-amp-group="Top boost"],
+.amp-module[data-amp-card="ac30"] .ac30-group[data-amp-group="Tremolo"],
+.amp-module[data-amp-card="ac30"] .ac30-group[data-amp-group="Master"]{box-shadow:inset 1px 0 #edc4ad37}
+.amp-module[data-amp-card="ac30"] .ac30-group[data-amp-group="Reverb"],
+.amp-module[data-amp-card="ac30"] .ac30-group[data-amp-group="Tremolo"],
+.amp-module[data-amp-card="ac30"] .ac30-group[data-amp-group="Master"]{border-top:1px solid #e8c2a950!important}
+.amp-module[data-amp-card="ac30"] .ac30-group h3{margin:0;color:#f3d9be;font-size:8px;letter-spacing:.08em}
+.amp-module[data-amp-card="ac30"] .ac30-knobs{gap:0}
+.amp-module[data-amp-card="ac30"] .ac30-knob{width:44px;height:44px;min-width:0;max-width:100%;min-height:44px}
+.amp-module[data-amp-card="ac30"] .ac30-knob:before{inset:6px;border-color:#edc4ad85;border-bottom-color:transparent}
+.amp-module[data-amp-card="ac30"] .ac30-dial>span,.amp-module[data-amp-card="ac30"] .ac30-dial output{font-size:9px;line-height:1.05}
+.amp-module[data-amp-card="ac30"] .ac30-grille{height:22px}
+.studio-home .drum-face>[data-drum-status]:empty{display:none;min-height:0;margin:0}
+@media(max-width:350px){
+ .amp-module[data-amp-card="ac30"] .ac30-control-header{gap:3px;grid-template-columns:minmax(0,1fr) 61px auto}
+ .amp-module[data-amp-card="ac30"] .ac30-channel button,.amp-module[data-amp-card="ac30"] .vox-reset{font-size:9px;padding-inline:4px}
+ .amp-module[data-amp-card="ac30"] .ac30-dial>span{font-size:8px}
+}
