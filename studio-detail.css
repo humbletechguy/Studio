@@ -1,0 +1,80 @@
+/* Studio hardware polish: visual effects are decorative, not hardware telemetry. */
+.studio-home .rack-power,.studio-home .rack-mini-light{
+ background:radial-gradient(circle at 40% 30%,#d8e7ae,#91b66e 48%,#4c703c 90%);
+ box-shadow:0 0 3px #a4cc7d,0 0 7px #9bc97765;
+ animation:studio-indicator-glow 7.4s ease-in-out infinite alternate
+}
+.studio-home .rack-mini-unit:nth-child(2n) .rack-mini-light{animation-delay:-2.1s}
+.studio-home .rack-mini-unit:nth-child(3n) .rack-mini-light{animation-delay:-4.8s}
+@keyframes studio-indicator-glow{0%,100%{filter:brightness(.94)}48%{filter:brightness(1.08)}76%{filter:brightness(1.01)}}
+.studio-home .mpa-face .lodge-meter svg{
+ background:linear-gradient(126deg,#ffffff18 0 24%,transparent 25% 78%,#fff1 79%);
+ box-shadow:inset 0 1px 5px #130e0a8a,0 0 6px #e5ad5c42
+}
+.mpa-leds i:not(.signal-lit){background:#27382a;box-shadow:inset 0 1px 2px #0005}
+.mpa-leds i.signal-lit{background:#98d17b;box-shadow:0 0 5px #99d17b8a}
+.mpa-leds i:nth-child(-n+2).signal-lit{background:#e6bc62;box-shadow:0 0 5px #e6bc628a}
+.mpa-leds i:first-child.signal-lit{background:#e99570;box-shadow:0 0 5px #e995708a}
+.studio-home .mpa-leds i{transition:background .1s,box-shadow .1s}
+.studio-home .bulb.recording{animation:studio-record-glow 2.8s ease-in-out infinite alternate}
+@keyframes studio-record-glow{0%,100%{filter:brightness(.98)}50%{filter:brightness(1.11)}}
+.amp-finish-tubemeister .tm-vacuum-tube:nth-child(2) .tm-tube-filament{animation-delay:-1.7s}
+.amp-finish-tubemeister .tm-vacuum-tube:nth-child(3) .tm-tube-filament{animation-delay:-3.1s}
+.amp-finish-tubemeister .tm-vacuum-tube:nth-child(4) .tm-tube-filament{animation-delay:-4.4s}
+.vox-pilot-light i{animation:studio-indicator-glow 8.2s ease-in-out infinite alternate}
+@media(prefers-reduced-motion:reduce){
+ .studio-home .rack-power,.studio-home .rack-mini-light,.studio-home .bulb.recording,.vox-pilot-light i{animation:none!important}
+ .studio-home .mpa-leds i{transition:none}
+}
+/* Cable jackets are curved, traceable and color-matched to the two plugs. */
+.patch-panel .cable-overlay{z-index:2;pointer-events:none;filter:none;overflow:visible}
+.patch-panel .cable-overlay .patch-cord{transition:opacity .12s}
+.patch-panel .cable-overlay .cord-shadow,.patch-panel .cable-overlay .cord-jacket,.patch-panel .cable-overlay .cord-highlight{filter:none;pointer-events:none}
+.patch-panel .cable-overlay .cord-hit{pointer-events:stroke;cursor:pointer}
+.patch-panel .cable-overlay .patch-cord.muted{opacity:.23}
+.patch-panel .jack.connected{background:radial-gradient(circle,#171b19 0 25%,var(--cable-color) 28% 54%,#333936 57% 69%,#a6aaa0 71% 79%,#1a201d 82%);border-color:var(--cable-color)}
+.patch-panel .jack.cable-traced{outline:2px solid var(--cable-color);outline-offset:3px;box-shadow:0 0 10px var(--cable-color)}
+.patch-cables .listitem{gap:6px;border:1px solid transparent;border-radius:4px;padding:3px 4px}
+.patch-cables .listitem.cable-focused{border-color:#d8c18a;background:#303a2d}
+.patch-cables .cable-trace{flex:1;min-width:0;display:flex;align-items:center;gap:7px;justify-content:flex-start;text-align:left;border:0;background:transparent;color:#e9debe;padding:5px 3px;font:600 12px/1.2 system-ui,sans-serif;min-height:35px}
+.patch-cables .cable-trace:before{content:'';width:13px;height:5px;border:1px solid #171b17;border-radius:4px;background:var(--cable-color);box-shadow:0 1px 2px #0009}
+.patch-cables .cable-trace[aria-pressed=true]{color:#f5dfae}
+.patch-cables .cable-trace:focus-visible{outline:2px solid #d8c18a;outline-offset:2px}
+/* Unread activity is private to the current viewer and doesn't change song permissions. */
+.shared-new-dot{display:inline-block;vertical-align:middle;width:8px;height:8px;margin-inline-start:7px;border-radius:50%;background:#c58c2d;box-shadow:0 0 0 2px #c58c2d35;flex:none}
+.desk-picker-row .shared-new-dot{background:#c78e2b;border:1px solid #98651a}
+.song-sleeve .shared-new-dot{background:#e3b24e}
+/* Thumb-sized hardware, with different casts and knob families rather than one common shell. */
+.studio-pedal-strip .real-pedal:not(.preview-pedal){--mini-knob:16px;position:relative;border-radius:6px;box-shadow:inset 1px 1px 1px #fff8,inset -2px -4px 4px #0007,0 3px 0 #121714,0 6px 6px #0008!important}
+.studio-pedal-strip .real-pedal:not(.preview-pedal) .mini-dial i{
+ width:var(--mini-knob)!important;height:var(--mini-knob)!important;
+ box-shadow:0 2px 2px #000a,inset 0 1px 1px #ffffff38
+}
+.studio-pedal-strip .real-pedal:not(.preview-pedal) .mini-dial i:after{left:calc(50% - .5px);top:2px;height:5px}
+.studio-pedal-strip .real-pedal:not(.preview-pedal).finish-purple{flex-basis:86px;--mini-knob:21px}
+.studio-pedal-strip .real-pedal:not(.preview-pedal).finish-pulsar{flex-basis:125px;--mini-knob:17px}
+.studio-pedal-strip .real-pedal:not(.preview-pedal).finish-silver-red{flex-basis:146px;--mini-knob:21px}
+.studio-pedal-strip .real-pedal:not(.preview-pedal).finish-lime{flex-basis:116px;--mini-knob:18px}
+.studio-pedal-strip .real-pedal:not(.preview-pedal).finish-ocean{flex-basis:130px;--mini-knob:15px}
+.studio-pedal-strip .real-pedal:not(.preview-pedal).finish-aqua{flex-basis:106px;--mini-knob:20px}
+.studio-pedal-strip .real-pedal:not(.preview-pedal).finish-cream{flex-basis:91px;--mini-knob:17px}
+.studio-pedal-strip .real-pedal:not(.preview-pedal).finish-yellow,.studio-pedal-strip .real-pedal:not(.preview-pedal).boss.drive{flex-basis:91px;--mini-knob:16px;border-radius:8px}
+.studio-pedal-strip .real-pedal:not(.preview-pedal).finish-sansamp{flex-basis:166px;--mini-knob:17px}
+.studio-pedal-strip .real-pedal:not(.preview-pedal).dl4{flex-basis:174px;--mini-knob:18px;border-radius:11px}
+.studio-pedal-strip .real-pedal:not(.preview-pedal).monument{flex-basis:119px;--mini-knob:17px}
+.studio-pedal-strip .real-pedal:not(.preview-pedal).afterneath{flex-basis:110px;--mini-knob:15px}
+.studio-pedal-strip .real-pedal:not(.preview-pedal).dirt{--mini-knob:20px}
+.studio-pedal-strip .real-pedal:not(.preview-pedal) .mini-toggle i{width:8px!important;height:14px!important;border-radius:3px!important;background:linear-gradient(90deg,#6d6c61,#e0ded0 45%,#64665e)!important}
+.studio-pedal-strip .real-pedal:not(.preview-pedal) .mini-toggle i:after{display:none}
+.studio-pedal-strip .real-pedal:not(.preview-pedal) .mini-fader{
+ height:34px;position:relative;background:linear-gradient(90deg,transparent 45%,#777d75 46% 54%,transparent 55%);border-radius:2px
+}
+.studio-pedal-strip .real-pedal:not(.preview-pedal) .mini-fader i{
+ position:absolute;top:calc((100% - var(--fader-pos,50%)) * .72);width:10px!important;height:5px!important;border-radius:1px!important;transform:none!important;background:linear-gradient(#e3e3d7,#8f958b)!important
+}
+.studio-pedal-strip .real-pedal:not(.preview-pedal) .mini-fader i:after{display:none}
+.studio-pedal-strip .real-pedal:not(.preview-pedal).finish-red .mini-fader,
+.studio-pedal-strip .real-pedal:not(.preview-pedal).finish-black-tread .mini-fader{background:none}
+.studio-pedal-strip .real-pedal:not(.preview-pedal).finish-red .mini-fader i,
+.studio-pedal-strip .real-pedal:not(.preview-pedal).finish-black-tread .mini-fader i{display:none}
+@media(prefers-reduced-motion:reduce){.patch-panel .patch-cord{transition:none}}
