@@ -172,3 +172,51 @@
  opacity:1
 }
 .amp-finish-tubemeister .tm-glass-reflection::after{color:#83c6ed;text-shadow:0 0 3px #317dec80}
+
+/* Recorder: two distinct work surfaces. The mixer is a compact channel desk,
+   not a second tape transport stacked under the individual recording. */
+.recorder-console .tape-mode{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;margin:0 0 8px;background:#141a17;border:1px solid #586256;border-radius:5px;box-shadow:inset 0 2px 4px #0009}
+.recorder-console .tape-mode button{min-width:0;min-height:36px;margin:0;padding:5px 8px;border:1px solid transparent;background:transparent;color:#a6b09f;border-radius:3px;font:700 12px/1.1 system-ui,sans-serif;letter-spacing:.03em}
+.recorder-console .tape-mode button[aria-pressed=true]{background:linear-gradient(#4c5549,#2d392f);color:#f6e3b2;border-color:#859073;box-shadow:inset 0 1px #ffffff24,0 2px 3px #0007}
+.recorder-console .tape-mode small{margin-left:3px;color:inherit;font:600 10px ui-monospace,monospace;opacity:.7}
+.recorder-console .mix-console{padding:8px;background:linear-gradient(160deg,#343a35,#1a211d 60%);border:1px solid #697165;border-radius:6px;box-shadow:inset 0 1px #ffffff28,0 3px 6px #0006;color:#e7ddc6;min-width:0}
+.mix-console .mix-heading{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:3px 2px 8px;font:600 13px/1.2 system-ui,sans-serif}
+.mix-console .mix-heading>span{font:600 10px/1 ui-monospace,monospace;color:#cdb783;background:#111b15;border:1px solid #58614b;border-radius:3px;padding:5px 6px}
+.mix-console .mix-tracks{display:grid;gap:5px}
+.mix-console .mix-track{position:relative;display:grid;gap:6px;padding:7px 7px 5px 9px;border:1px solid #535d50;border-left:3px solid #59645b;border-radius:4px;background:linear-gradient(145deg,#394039,#252d27);box-shadow:inset 0 1px #ffffff12;min-width:0}
+.mix-console .mix-track.in-mix{border-left-color:var(--track-accent)}
+.mix-console .mix-track.is-muted{opacity:.75}
+.mix-console .mix-track-header{display:flex;align-items:center;gap:7px;min-width:0}
+.mix-console .mix-track-number{font:700 12px/1 ui-monospace,monospace;color:var(--track-accent);border:1px solid #697164;border-radius:3px;padding:6px 4px;background:#172019}
+.mix-console .mix-track-name{display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;padding:2px 0;margin:0;text-align:left;background:none;border:0;color:#e9e5d7;box-shadow:none}
+.mix-console .mix-track-name strong{font:700 13px/1.15 system-ui,sans-serif;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mix-console .mix-track-name small{font:500 10px/1.1 system-ui,sans-serif;color:#aab3a3;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mix-console .mix-track-name strong:after{content:' ✎';font-size:10px;color:#b0b8a5}
+.mix-console .mix-include{min-width:65px;min-height:32px;margin:0;padding:4px 6px;border:1px solid #687467;border-radius:3px;background:#242d27;color:#c5cdbb;font:650 10px/1.1 system-ui,sans-serif;white-space:nowrap}
+.mix-console .mix-include[aria-pressed=true]{color:#d6ebcd;background:linear-gradient(#3a5741,#263e2d);border-color:#84a181}
+.mix-console .mix-channel-controls{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;align-items:end;gap:7px;min-width:0}
+.mix-console .mix-channel-controls label{display:grid;grid-template-columns:1fr auto;align-items:center;gap:1px;margin:0;padding:0;min-width:0;color:#c4c9bc;font:650 10px/1.2 system-ui,sans-serif}
+.mix-console .mix-channel-controls output{font:600 10px/1.2 ui-monospace,monospace;color:#d7c48c}
+.mix-console .mix-channel-controls input[type=range]{grid-column:1/-1;appearance:none;-webkit-appearance:none;width:100%;min-width:0;height:27px;min-height:27px;padding:0;margin:0;background:none;box-shadow:none;border:0;cursor:ew-resize;touch-action:pan-y}
+.mix-console .mix-channel-controls input::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:#0c1610;box-shadow:inset 0 1px 2px #000;border:1px solid #666f5d}
+.mix-console .mix-channel-controls input::-moz-range-track{height:5px;border-radius:3px;background:#0c1610;border:1px solid #666f5d}
+.mix-console .mix-level input::-webkit-slider-thumb,.mix-console .mix-pan input::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:18px;height:20px;margin-top:-8px;border-radius:3px;border:1px solid #8e9484;background:linear-gradient(90deg,#444a43,#b9c1b4 45%,#717b6e);box-shadow:1px 2px 3px #0009}
+.mix-console .mix-level input::-moz-range-thumb,.mix-console .mix-pan input::-moz-range-thumb{width:18px;height:20px;border-radius:3px;border:1px solid #8e9484;background:linear-gradient(90deg,#444a43,#b9c1b4 45%,#717b6e)}
+.mix-console .mix-pan input::-webkit-slider-thumb{border-radius:50%;width:19px;height:19px;background:conic-gradient(from 35deg,#a3ab9a,#414943,#c3c9b9,#3d443d,#a3ab9a)}
+.mix-console .mix-track-switches{display:flex;gap:3px}
+.mix-console .mix-track-switches button{width:31px;height:31px;min-height:31px;padding:0;margin:0;border:1px solid #687466;border-radius:3px;color:#d0d5c8;background:linear-gradient(#414941,#232d25);font:800 11px/1 system-ui,sans-serif;box-shadow:inset 0 1px #ffffff20,0 2px 2px #0007}
+.mix-console [data-layer-mute][aria-pressed=true]{background:#713b32;border-color:#bc7a63;color:#ffdecb}
+.mix-console [data-layer-solo][aria-pressed=true]{background:#7c672c;border-color:#c4a955;color:#fff2b0}
+.mix-console .mix-signal{height:4px;background:#101713;border-radius:2px;overflow:hidden;border:1px solid #41493e}
+.mix-console .mix-signal i{display:block;width:0;height:100%;background:linear-gradient(90deg,#6caa68,#b7c66d 70%,#db9a59);box-shadow:0 0 4px #a4d06f80}
+.mix-console button:disabled,.mix-console input:disabled{opacity:.42;cursor:default}
+.mix-console .mix-transport{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.15fr);gap:5px;padding:7px 0 3px}
+.mix-console .mix-transport button{min-height:40px;padding:5px 5px;margin:0;border:1px solid #75806e;border-radius:4px;background:linear-gradient(#4b554a,#2a352b);box-shadow:inset 0 1px #ffffff25,0 3px 3px #0007;font:700 11px/1.1 system-ui,sans-serif;color:#f3e6c3;white-space:nowrap}
+.mix-console #layer-play{background:linear-gradient(#4d6b51,#293c2d);border-color:#8caa83}
+.mix-console #layer-overdub{background:linear-gradient(#643e37,#3b2824);border-color:#b47d68;color:#fbe4d5}
+.mix-console #layer-overdub span{color:#ed8c74}
+.mix-console[data-mix-phase=recording] #layer-overdub span{color:#ff775f;text-shadow:0 0 7px #f76a50}
+.mix-console #layer-status{font:600 11px/1.25 system-ui,sans-serif;color:#e2cb94;margin:5px 0 2px;min-height:0}
+.mix-console #layer-status:empty{display:none}
+.mix-console .mix-hint{display:block;font:500 10px/1.25 system-ui,sans-serif;color:#aab3a1;margin:3px 0 0}
+@media(max-width:350px){.mix-console .mix-channel-controls{gap:4px}.mix-console .mix-track-switches button{width:27px}.mix-console .mix-transport button{font-size:10px}.recorder-console .mix-console{padding:5px}}
