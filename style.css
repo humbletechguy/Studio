@@ -860,3 +860,8 @@ html[data-temperature]:not([data-temperature=""]) .shell .main{background-image:
 .amp-finish-tubemeister .amp-extra-controls{padding:2px 0 0;gap:4px}
 .amp-finish-tubemeister .amp-extra-controls select{min-height:27px}
 @media(min-width:390px){.amp-finish-tubemeister .amp-flex-groups{grid-template-columns:3fr 2fr 2fr}.amp-finish-tubemeister .ac30-group[data-amp-group="EQ"]{grid-column:1;grid-row:1;border:0}.amp-finish-tubemeister .ac30-group[data-amp-group="Lead"]{grid-column:2;grid-row:1;border-left:1px solid #647a9270}.amp-finish-tubemeister .ac30-group[data-amp-group="Clean"]{grid-column:3;grid-row:1}}
+
+/* VOX molded chicken-head knobs, rotating with the existing control value. */
+.amp-finish-vox:has(.vox-pilot-light) .ac30-knob i{width:29px;height:29px;border:0;border-radius:0;background:none;box-shadow:none;filter:drop-shadow(1px 2px 1px #160811b0);overflow:visible}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-knob i:before{inset:0;clip-path:polygon(45% 0,55% 0,61% 24%,76% 32%,86% 46%,87% 65%,76% 83%,61% 91%,39% 91%,24% 83%,13% 65%,14% 46%,24% 32%,39% 24%);border-radius:0;background:linear-gradient(115deg,#55564f 0%,#242520 25%,#10110f 50%,#34352e 73%,#10110f 100%);box-shadow:none}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-knob i:after{top:0;left:calc(50% - 1px);width:2px;height:7px;border-radius:1px;background:linear-gradient(#f6edcf,#bcb49b);box-shadow:none}
