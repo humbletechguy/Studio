@@ -757,3 +757,75 @@ html[data-temperature]:not([data-temperature=""]) .shell .main{background-image:
 @keyframes tm-ambient-drift{0%,100%{transform:translate3d(0,0,0);opacity:.78}33%{transform:translate3d(2%,1%,0);opacity:.9}66%{transform:translate3d(-1.5%,0,0);opacity:.73}}
 @keyframes tm-reflection-drift{0%,100%{opacity:.8}34%{opacity:.93}69%{opacity:.74}}
 @media(prefers-reduced-motion:reduce){.tm-glass-window:after,.tm-tube-filament,.tm-vacuum-tube:after,.tm-glass-reflection{animation:none!important;transform:none!important}}
+
+/* Home amp selection lives directly beside the faceplate name. Native select
+   opens the platform picker; the separate far-right chevron still folds the amp. */
+.amp-module .ac30-cabinet-label{min-width:0}
+.amp-model-picker{display:inline-flex;position:relative;align-items:center;gap:5px;min-width:0;max-width:100%;cursor:pointer;vertical-align:middle;isolation:isolate}
+.amp-model-picker .ac30-model{min-width:0;overflow-wrap:anywhere}
+.amp-picker-caret{flex:none;display:grid;place-items:center;width:17px;height:25px;font:700 15px/1 system-ui,sans-serif;color:currentColor;opacity:.8}
+.amp-model-picker select[data-home-amp-select]{position:absolute!important;inset:0;z-index:3;width:100%!important;height:100%!important;min-width:0!important;min-height:30px;padding:0!important;margin:0!important;opacity:0!important;cursor:pointer;font-size:16px}
+.amp-model-picker:focus-within{outline:1px solid currentColor;outline-offset:3px;border-radius:3px}
+.amp-module .ac30-chevron{flex:none}
+.amp-finish-tubemeister .amp-picker-caret{color:#afdfff}
+.amp-finish-vox .amp-picker-caret{color:#edce8e}
+/* TubeMeister: sculpted black frame, smoked acrylic tube chamber, brushed
+   silver hardware strip with blue backlit rings. One control plate, not cards. */
+.amp-finish-tubemeister{border:1px solid #41484c;border-radius:10px;padding:4px 5px 5px;background:linear-gradient(115deg,#464c50 0,#242a2e 3%,#161a1d 8%,#30363b 50%,#171c20 94%,#4d555b 100%)!important;box-shadow:inset 0 1px 1px #c6cbd343,0 5px 12px #0008}
+.amp-finish-tubemeister>summary{gap:5px;padding:7px 7px 0;border:0;border-radius:5px 5px 0 0;background:linear-gradient(180deg,#252c33,#101921)}
+.amp-finish-tubemeister .ac30-cabinet-label{display:block}
+.amp-finish-tubemeister .ac30-model{font:650 clamp(13px,4.1vw,17px)/1.18 system-ui,sans-serif;color:#d8f0ff;text-shadow:0 0 7px #38aaff99}
+.amp-finish-tubemeister .ac30-subtitle{display:none}
+.amp-finish-tubemeister .ac30-summary-channel{font-size:8px;border-color:#5c94b0;padding:3px 4px;color:#b9eaff}
+.tm-glass-window{height:84px;margin:0;border:1px solid #152738;border-left:2px solid #2673c8;border-right:2px solid #2673c8;border-radius:3px 3px 0 0;background:radial-gradient(ellipse at 50% 110%,#1c5c9b 0,transparent 69%),linear-gradient(180deg,#070a0e,#0e1725 55%,#102c49);box-shadow:inset 0 0 9px #000,0 0 3px #4e9ee855}
+.tm-glass-window:before{inset:0;background:linear-gradient(90deg,transparent 0 3%,#6489b85a 4% 6%,#263748 6% 17%,#536c8a75 17% 20%,transparent 20% 80%,#536c8a75 80% 83%,#263748 83% 94%,#6489b85a 94% 96%,transparent 97%);opacity:.65}
+.tm-tube-bank{gap:clamp(10px,4.7vw,34px);padding:5px 9px 3px;filter:drop-shadow(0 0 6px #328dfc80)}
+.tm-vacuum-tube{width:31px;height:67px;background:linear-gradient(90deg,#5f8bb147,#0713244a 22%,#102c3d11 43%,#c3e8ff2e 76%,#2574bd4d);border-color:#8ab5d56e;border-top-left-radius:40% 18%;border-top-right-radius:40% 18%}
+.tm-vacuum-tube.small{width:22px;height:52px}
+.tm-tube-plate{background:repeating-linear-gradient(0deg,transparent 0 4px,#c4daea40 4px 5px),linear-gradient(90deg,#162027,#667982 30%,#252d35 42%,#55616a 68%,#101a22)}
+.tm-glass-reflection{border-top-color:#a1d2fb33;box-shadow:inset 0 2px 4px #add7fb29}
+.amp-finish-tubemeister .ac30-panel{border:1px solid #5785aa;border-top:2px solid #abd9ff;border-radius:0 0 3px 3px;padding:6px 6px 5px;color:#172d40;background:repeating-linear-gradient(0deg,#ffffff12 0 1px,#00000004 1px 2px),linear-gradient(135deg,#e2e5e6,#aebbc7 46%,#d5dce1 72%,#a2aab4);box-shadow:inset 0 1px 2px #fff7,inset 0 -2px 4px #405c7b55,0 0 5px #469eff48}
+.amp-finish-tubemeister .ac30-control-header{padding:2px 2px 5px;border-bottom:1px solid #526c8560}
+.amp-finish-tubemeister .ac30-input>span,.amp-finish-tubemeister .ac30-input-level{color:#273f55;font-weight:750}
+.amp-finish-tubemeister .ac30-channel button,.amp-finish-tubemeister .ac30-input-level select{background:linear-gradient(#d7dce0,#adbac5);color:#233c53;border:1px solid #6b8398;border-radius:4px;box-shadow:inset 0 1px #ffffffa8}
+.amp-finish-tubemeister .ac30-channel button[aria-pressed=true]{background:linear-gradient(#315a83,#183c65);color:#e4f8ff;border-color:#4b89c5;box-shadow:0 0 6px #328fff9c,inset 0 1px #7cc1ff70}
+.amp-finish-tubemeister .amp-flex-groups{grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:2px}
+.amp-finish-tubemeister .ac30-group{border:0;border-radius:0;padding:4px 3px 5px;background:none}
+.amp-finish-tubemeister .ac30-group[data-amp-group="EQ"]{grid-column:1/-1;grid-row:1;border-bottom:1px solid #647a9270}
+.amp-finish-tubemeister .ac30-group[data-amp-group="Lead"]{grid-column:1;grid-row:2}
+.amp-finish-tubemeister .ac30-group[data-amp-group="Clean"]{grid-column:2;grid-row:2;border-left:1px solid #647a9270}
+.amp-finish-tubemeister .ac30-group h3{color:#28445d;font-weight:800}
+.amp-finish-tubemeister .ac30-dial,.amp-finish-tubemeister .ac30-dial output{color:#253d51}
+.amp-finish-tubemeister .ac30-knob:before{inset:4px;border:2px solid #287ec5;border-bottom-color:#79b5df;box-shadow:0 0 5px #2999ff9c,inset 0 0 3px #c3e9ffb0}
+.amp-finish-tubemeister .ac30-knob i{border-color:#e0e7ec;background:repeating-conic-gradient(#343c44 0deg 10deg,#17202b 10deg 20deg);box-shadow:0 2px 3px #0008,0 0 4px #c9efff}
+.amp-finish-tubemeister .ac30-knob i:before{background:conic-gradient(from 30deg,#f3f5f6,#919ba5,#dbe1e4,#788390,#e2e7ea)}
+.amp-finish-tubemeister .amp-extra-controls{border-top:1px solid #647a9255;padding:5px 0 0}
+.amp-finish-tubemeister .ac30-footer{color:#3d5365;padding:4px 1px 0}
+.amp-finish-tubemeister .ac30-footer button{background:linear-gradient(#d9dfe3,#b2bec9);border-color:#8296a8;color:#29435a}
+.amp-finish-tubemeister .ac30-grille{height:8px;background:linear-gradient(180deg,#282e33,#0d1419);border:0}
+@media(min-width:650px){.amp-finish-tubemeister .amp-flex-groups{grid-template-columns:3fr 2fr 2fr}.amp-finish-tubemeister .ac30-group[data-amp-group="EQ"]{grid-column:1;grid-row:1;border:0}.amp-finish-tubemeister .ac30-group[data-amp-group="Lead"]{grid-column:2;grid-row:1;border-left:1px solid #647a9270}.amp-finish-tubemeister .ac30-group[data-amp-group="Clean"]{grid-column:3;grid-row:1}.tm-glass-window{height:96px}.tm-vacuum-tube{height:78px}.tm-vacuum-tube.small{height:60px}}
+/* AC30 Custom: wine-red silk-screened control plate in black tolex with the
+   cream piping, dark brown diamond speaker cloth and familiar pointer knobs. */
+.amp-finish-vox:has(.vox-pilot-light){border:2px solid #383632;padding:5px;background:repeating-linear-gradient(45deg,#171715 0 1px,#242320 1px 2px,#1e1d1a 2px 4px)!important;box-shadow:inset 0 1px #e6e3d42a,0 5px 12px #0008}
+.amp-finish-vox:has(.vox-pilot-light)>summary{border:1px solid #6f6657;border-bottom:1px solid #bfa777;border-radius:5px 5px 0 0;min-height:46px;gap:6px;padding:7px 8px;background:repeating-linear-gradient(0deg,#ffffff08 0 1px,#00000009 1px 2px),linear-gradient(160deg,#292924,#161715)}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-model{font:800 clamp(18px,5.4vw,23px)/1 Georgia,serif;color:#e9c783;letter-spacing:.025em}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-panel{padding:7px 6px 5px;border:2px solid #292320;border-top:1px solid #b58d73;border-radius:2px 2px 0 0;background:repeating-linear-gradient(0deg,#fff5 0,.75px,transparent .75px,2px),linear-gradient(140deg,#8d2549 0,#73223d 51%,#4a192e 100%);box-shadow:inset 0 1px #f6b1b3a0,inset 0 -2px 5px #270a1c88;color:#fff0df}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-panel{background:repeating-linear-gradient(0deg,#ffffff07 0 1px,#00000006 1px 2px),linear-gradient(140deg,#8d2549 0,#73223d 51%,#4a192e 100%)}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-panel:before,.amp-finish-vox:has(.vox-pilot-light) .ac30-panel:after{background:linear-gradient(45deg,#564a42 0 42%,#f2e5d9 43% 58%,#86776e 59%);box-shadow:0 1px #32101c}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-control-header{padding:1px 4px 5px;border-color:#f4d2c459}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-input>span,.amp-finish-vox:has(.vox-pilot-light) .ac30-input-level{color:#f3dacc}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-channel button,.amp-finish-vox:has(.vox-pilot-light) .ac30-input-level select{background:linear-gradient(#77213f,#5e1832);color:#ffe9d8;border:1px solid #e0b5b2;box-shadow:inset 0 1px #f2c5c72b}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-channel button[aria-pressed=true]{background:linear-gradient(#252321,#121311);color:#fff0d8;border-color:#d9b99d;box-shadow:inset 0 1px #ffffff29,0 1px 2px #200a13a0}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-groups{gap:3px;margin-top:4px}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-group{padding:4px 2px 5px;border:1px solid #efd2c588!important;border-radius:4px;background:#2c0b1c17}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-group h3{color:#f5dfcb;font-size:8px}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-dial,.amp-finish-vox:has(.vox-pilot-light) .ac30-dial output{color:#fff0df}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-knob:before{inset:3px;border-color:#f0ddc579;border-bottom-color:transparent}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-knob i{background:#191a16;border-color:#0a0b09;box-shadow:0 2px 4px #10060ca0,inset 0 1px #a19a7455}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-knob i:before{inset:3px 4px 2px;background:linear-gradient(135deg,#47463e,#191a15 72%);clip-path:polygon(50% 0,76% 34%,95% 78%,75% 98%,22% 98%,5% 77%,24% 34%)}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-knob i:after{height:9px;width:2px;background:#f4e4bd;box-shadow:0 1px #302b24}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-footer{color:#f4d7cc}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-footer button{background:#631c35;border-color:#d5a7a3;color:#f5dfcf}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-grille{height:80px;border:1px solid #d1c0a3;border-top:2px solid #cba75e;border-radius:0 0 5px 5px;background:repeating-linear-gradient(54deg,transparent 0 7px,#bd967260 8px 9px,transparent 10px 15px),repeating-linear-gradient(-54deg,transparent 0 7px,#bd967260 8px 9px,transparent 10px 15px),repeating-linear-gradient(0deg,#ffffff07 0 1px,#00000019 1px 2px),radial-gradient(ellipse at 25% 85%,#18120d60 0 12%,transparent 35%),radial-gradient(ellipse at 75% 85%,#18120d60 0 12%,transparent 35%),#422d22;box-shadow:inset 0 2px 8px #0007}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-grille:before{border:1px solid #3d2b20}
+@media(max-width:350px){.amp-finish-vox:has(.vox-pilot-light) .ac30-group{padding-inline:0}.amp-finish-vox:has(.vox-pilot-light) .ac30-groups{gap:2px}.amp-finish-vox:has(.vox-pilot-light) .ac30-dial>span{font-size:9px}.amp-model-picker{gap:2px}.amp-picker-caret{width:13px}}
