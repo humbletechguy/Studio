@@ -700,3 +700,22 @@ html[data-temperature]:not([data-temperature=""]) .shell .main{background-image:
 .amp-finish-sansamp .ac30-footer button,.amp-finish-sansamp-programmable .ac30-footer button{background:#25271e;color:#e2c46c;border-color:#8e753b}
 .amp-finish-sansamp .ac30-grille,.amp-finish-sansamp-programmable .ac30-grille{height:7px;border:0;background:repeating-linear-gradient(0deg,#141510 0 2px,#31322a 2px 3px)}
 @media(max-width:375px){.amp-finish-sansamp .amp-flex-groups,.amp-finish-sansamp-programmable .amp-flex-groups{grid-template-columns:minmax(0,1fr)}}
+
+/* TubeMeister live illumination. Hardware stays still; only emitted light and
+   glass reflections drift. Low-contrast, asynchronous cycles avoid strobing. */
+.tm-glass-window{background:radial-gradient(ellipse at 50% 105%,#174c78 0,transparent 72%),linear-gradient(180deg,#070b10,#10202c 80%,#06090d)}
+.tm-glass-window:after{content:'';position:absolute;inset:-9% -8%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 39% 91%,#4095d92c 0,transparent 45%),radial-gradient(ellipse at 63% 76%,#62b9ff22 0,transparent 49%);opacity:.78;animation:tm-ambient-drift 13.7s ease-in-out -4.1s infinite}
+.tm-vacuum-tube{--heater-cycle:7.9s;--heater-phase:-1.1s;--halo-cycle:12.9s;--halo-phase:-7.4s}
+.tm-vacuum-tube:nth-child(2){--heater-cycle:9.7s;--heater-phase:-5.3s;--halo-cycle:15.3s;--halo-phase:-2.2s}
+.tm-vacuum-tube:nth-child(3){--heater-cycle:8.6s;--heater-phase:-3.2s;--halo-cycle:11.7s;--halo-phase:-8.6s}
+.tm-vacuum-tube:nth-child(4){--heater-cycle:11.1s;--heater-phase:-7.6s;--halo-cycle:14.4s;--halo-phase:-4.7s}
+.tm-tube-filament{width:9%;left:45%;opacity:.94;background:linear-gradient(180deg,transparent 0%,#b44413 30%,#eb8028 61%,#ffc477 84%,#fff1c0 100%);box-shadow:0 0 4px #ff9d49c9,0 0 9px #ff752e75;animation:tm-heater-life var(--heater-cycle) linear var(--heater-phase) infinite}
+.tm-vacuum-tube:after{content:'';position:absolute;pointer-events:none;inset:3% 8% 10%;border-radius:inherit;background:radial-gradient(ellipse at 51% 82%,#ef8c2c28 0,transparent 49%),linear-gradient(90deg,#77bbef16,transparent 23%,transparent 70%,#bde6ff26);opacity:.72;animation:tm-tube-glow var(--halo-cycle) ease-in-out var(--halo-phase) infinite}
+.tm-glass-reflection{opacity:.8;animation:tm-reflection-drift 17.3s ease-in-out -6s infinite}
+.tm-tube-bank{filter:drop-shadow(0 0 5px #369dff66)}
+.amp-finish-tubemeister .ac30-channel button[aria-pressed=true]{box-shadow:inset 0 0 8px #64b8ee24,0 0 7px #4baaff65}
+@keyframes tm-heater-life{0%,100%{opacity:.94}10%{opacity:.91}23%{opacity:.97}37%{opacity:.93}43%{opacity:.96}51%{opacity:.9}67%{opacity:.95}78%{opacity:.92}89%{opacity:.96}}
+@keyframes tm-tube-glow{0%,100%{opacity:.72}28%{opacity:.88}53%{opacity:.76}72%{opacity:.83}}
+@keyframes tm-ambient-drift{0%,100%{transform:translate3d(0,0,0);opacity:.78}33%{transform:translate3d(2%,1%,0);opacity:.9}66%{transform:translate3d(-1.5%,0,0);opacity:.73}}
+@keyframes tm-reflection-drift{0%,100%{opacity:.8}34%{opacity:.93}69%{opacity:.74}}
+@media(prefers-reduced-motion:reduce){.tm-glass-window:after,.tm-tube-filament,.tm-vacuum-tube:after,.tm-glass-reflection{animation:none!important;transform:none!important}}
