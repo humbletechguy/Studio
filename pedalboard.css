@@ -288,3 +288,24 @@
 .studio-pedal-strip .expansion-mini.finish-black-eq .mini-dial i,.studio-pedal-strip .expansion-mini.finish-beige-eq .mini-dial i{width:9px!important;height:5px!important;border-radius:1px;background:#d8d9cf!important;transform:none!important}
 .expansion-stomp.graphic-eq .stomp-controls{grid-template-columns:repeat(4,minmax(0,1fr))!important;background:#151817;--face-ink:#eee}
 .expansion-stomp.finish-sansamp .stomp-controls{border:1px solid #bca44d;background:#171a18}
+
+/* Batch 1: distinct BD-2, SD-1 and OCD faceplates. */
+.virtual-device.clean-stomp.pedal-28,.studio-pedal-strip .real-pedal.boss.drive{background:repeating-linear-gradient(115deg,#ffffff05 0 1px,transparent 1px 4px),linear-gradient(145deg,#477fa9,#20517f 50%,#153b62)!important;color:#f4ce77!important;--face-ink:#f4ce77;--pointer:#fff3ce}
+.virtual-device.clean-stomp.pedal-28 .stomp-controls,.virtual-device.expansion-stomp.finish-yellow .stomp-controls{background:linear-gradient(#171a1b,#292b2b)!important;border:1px solid #090b0c;border-radius:5px;box-shadow:inset 0 2px 5px #0009;--face-ink:#f4eee0;padding:8px 5px!important}
+.virtual-device.clean-stomp.pedal-28 .stomp-title,.virtual-device.expansion-stomp.finish-yellow .stomp-title{font:900 23px/1.04 "Arial Narrow",Arial,sans-serif!important;letter-spacing:-.065em!important;text-align:left;padding:6px 8px!important}
+.virtual-device.clean-stomp.pedal-28 .stomp-title:after,.virtual-device.expansion-stomp.finish-yellow .stomp-title:after{display:block;font:900 13px/1.2 Arial,sans-serif;letter-spacing:-.04em;margin-top:3px}
+.virtual-device.clean-stomp.pedal-28 .stomp-title:after{content:"BD-2"}
+.virtual-device.expansion-stomp.finish-yellow .stomp-title:after{content:"SD-1"}
+.virtual-device.expansion-stomp.finish-yellow,.studio-pedal-strip .real-pedal.expansion-mini.finish-yellow{background:repeating-linear-gradient(120deg,#ffffff08 0 1px,transparent 1px 4px),linear-gradient(145deg,#f5d749,#d5a91e 65%,#ac8012)!important;color:#171a17!important;--face-ink:#171a17;--pointer:#fff3ce}
+.virtual-device.expansion-stomp.finish-yellow .stomp-title,.studio-pedal-strip .expansion-mini.finish-yellow strong{color:#171a17!important}
+.virtual-device.clean-stomp.pedal-28 .eq-knob:before,.virtual-device.expansion-stomp.finish-yellow .eq-knob:before{inset:6px;background:radial-gradient(circle at 35% 25%,#454746,#171919 70%)!important;box-shadow:0 1px 2px #000}
+.virtual-device.expansion-stomp.finish-yellow .eq-knob{background:repeating-conic-gradient(#101212 0 14deg,#424544 15deg 22deg)!important}
+.studio-pedal-strip .real-pedal.boss.drive strong,.studio-pedal-strip .expansion-mini.finish-yellow strong{font:900 11px/1 Arial,sans-serif!important;letter-spacing:-.06em!important}
+.virtual-device.expansion-stomp.finish-cream,.studio-pedal-strip .real-pedal.expansion-mini.finish-cream{background:repeating-linear-gradient(125deg,#ffffff12 0 1px,transparent 1px 4px),linear-gradient(145deg,#fff9e8,#e5dcc5 70%,#c3b69b)!important;color:#161815!important;--face-ink:#161815;--pointer:#f5eee0;border:1px solid #aaa18c!important}
+.virtual-device.expansion-stomp.finish-cream .stomp-controls{background:none!important;border:0;box-shadow:none;padding:5px!important}
+.virtual-device.expansion-stomp.finish-cream .stomp-title{font:900 italic 32px/.95 Arial,sans-serif!important;letter-spacing:-.12em!important;color:#181916!important;text-shadow:1px 1px #fff}
+.virtual-device.expansion-stomp.finish-cream .stomp-title:after{content:"Obsessive Compulsive Drive";display:block;font:600 9px/1.3 Georgia,serif;letter-spacing:0;color:#96382e;margin-top:5px}
+.studio-pedal-strip .expansion-mini.finish-cream strong{font:900 italic 17px/1 Arial,sans-serif!important;letter-spacing:-.12em!important}
+.virtual-device.expansion-stomp.finish-cream .eq-knob{background:repeating-conic-gradient(#171918 0 20deg,#444640 21deg 30deg)!important}
+.virtual-device.expansion-stomp.finish-cream .eq-knob:before{background:radial-gradient(circle at 30% 25%,#444640,#101211 75%)!important}
+.virtual-device.expansion-stomp.finish-cream .stomp-art{height:3px!important;background:#a33d31!important;opacity:.85}
