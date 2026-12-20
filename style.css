@@ -623,3 +623,80 @@ html[data-temperature]:not([data-temperature=""]) .shell .main{background-image:
 .amp-finish-tubemeister{border:1px solid #586b7d;background:linear-gradient(160deg,#17232f,#080f19)!important;box-shadow:inset 0 1px 1px #ffffff20,0 4px 7px #0006}.amp-finish-tubemeister>summary{background:linear-gradient(115deg,#111c2a,#203c56 65%,#142739);color:#c7e8ff}.amp-finish-tubemeister .ac30-model{color:#e0f2ff;text-shadow:0 0 11px #69c5ff80}.amp-finish-tubemeister .ac30-subtitle,.amp-finish-tubemeister .ac30-summary-channel{color:#95d3ff}.amp-finish-tubemeister .ac30-panel{background:linear-gradient(160deg,#d3d8db,#929ea6);color:#18252d}.amp-finish-tubemeister .ac30-group{border-color:#697781;background:#e4edf12b}.amp-finish-tubemeister .ac30-channel button[aria-pressed=true]{background:#174f7c;color:#e1f5ff;box-shadow:0 0 5px #2b9be682}.amp-finish-tubemeister .ac30-grille{height:24px;background:repeating-linear-gradient(90deg,#101921 0 5px,#284863 6px 7px);box-shadow:inset 0 0 8px #58b9ff66}.amp-extra-controls{display:flex;flex-wrap:wrap;gap:8px;padding:7px 0}.amp-extra-controls label{flex:1 1 110px;min-width:0}.amp-extra-controls select{width:100%;min-height:34px}.amp-finish-tubemeister .amp-flex-groups .ac30-group{flex:1 1 95px}.amp-finish-tubemeister .ac30-footer{color:#1a3546}
 
 .amp-finish-tubemeister>summary{padding-block:13px;background:radial-gradient(ellipse at 65% 50%,#58b4ff42,transparent 35%),repeating-linear-gradient(90deg,transparent 0 16%,#0005 17% 20%),linear-gradient(180deg,#121c27,#071119 70%,#172c41);border-bottom:1px solid #42698c}.amp-finish-tubemeister .ac30-panel{background:linear-gradient(160deg,#1c242c,#090e14);color:#d9e9f3}.amp-finish-tubemeister .ac30-group{background:#101c27;border-color:#38546b}.amp-finish-tubemeister .ac30-group h3,.amp-finish-tubemeister .ac30-dial,.amp-finish-tubemeister .ac30-dial output,.amp-finish-tubemeister .ac30-footer{color:#b8d7ea}.amp-finish-tubemeister .ac30-knob:before{border-color:#3f8cc3;border-bottom-color:transparent}.amp-finish-tubemeister .ac30-knob i{background:repeating-conic-gradient(#39434c 0deg 8deg,#181e25 8deg 16deg);border-color:#52697c}.amp-finish-tubemeister .ac30-knob i:before{background:conic-gradient(from 40deg,#f3f1e8,#8c969a,#d0d4d3,#6d7b83,#f3f1e8)}.amp-finish-tubemeister .ac30-knob i:after{background:#101518;box-shadow:0 0 1px #fff}.amp-finish-tubemeister .ac30-knob:focus-visible{outline-color:#83cbff}.amp-finish-tubemeister .ac30-channel button,.amp-finish-tubemeister .ac30-input-level select{background:#202e3a;border-color:#49647a;color:#c8dfea}.amp-finish-tubemeister .ac30-channel button[aria-pressed=true]{background:#206294;border-color:#75c5ff;color:#fff;box-shadow:0 0 7px #4baaff70}.amp-finish-tubemeister .ac30-input-level{color:#b8d7ea}
+
+/* Original hardware-inspired amp cabinet treatments. */
+.amp-finish-tubemeister,.amp-finish-vox:has(.vox-cabinet-cloth),.amp-finish-sansamp,.amp-finish-sansamp-programmable{border-radius:9px;overflow:hidden}
+.amp-finish-tubemeister{border:3px solid #26323d;border-left-color:#45515b;border-right-color:#151c22;background:#11171d!important;box-shadow:inset 0 1px #8e9aa34d,0 6px 12px #0008}
+.amp-finish-tubemeister>summary,.amp-finish-vox:has(.vox-cabinet-cloth)>summary{display:grid;grid-template-columns:minmax(0,1fr) auto 16px;gap:6px 8px;padding:9px 10px 0;min-height:0;align-items:center;position:relative}
+.amp-finish-tubemeister .ac30-cabinet-label,.amp-finish-vox:has(.vox-cabinet-cloth) .ac30-cabinet-label{display:block;min-width:0}
+.amp-finish-tubemeister .ac30-model{display:block;font:650 16px/1.17 system-ui,sans-serif;letter-spacing:-.035em;color:#d2eaff;text-shadow:0 0 8px #80c6ff6b}
+.amp-finish-tubemeister .ac30-subtitle{display:block;color:#8bc5e9;font:600 8px/1.2 system-ui,sans-serif;letter-spacing:.13em;margin-top:2px}
+.amp-finish-tubemeister .ac30-summary-channel{border:1px solid #315875;border-radius:3px;padding:3px 5px;color:#b9e4ff;font-size:9px}
+.amp-finish-tubemeister .ac30-chevron{color:#89bdde}
+.tm-glass-window{grid-column:1/-1;display:block;position:relative;height:73px;overflow:hidden;margin:0 3px 5px;border:2px solid #202934;border-radius:4px;background:radial-gradient(ellipse at 50% 100%,#154c83 0,transparent 70%),linear-gradient(180deg,#060a0e,#112432 80%,#06090d);box-shadow:inset 0 0 11px #000,0 1px #394a56;isolation:isolate}
+.tm-glass-window:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,#0004 0 10%,transparent 10% 21%);pointer-events:none}
+.tm-tube-bank{display:flex;height:100%;justify-content:center;align-items:flex-end;gap:clamp(12px,5vw,38px);padding:4px 12px 2px;box-sizing:border-box;filter:drop-shadow(0 0 6px #369dff75)}
+.tm-vacuum-tube{display:block;position:relative;isolation:isolate;width:29px;height:63px;border:1px solid #b6cadd88;border-top-left-radius:48% 20%;border-top-right-radius:48% 20%;border-bottom-left-radius:5px;border-bottom-right-radius:5px;background:linear-gradient(90deg,#809eb140,#09152320 21%,#7eb4d311 45%,#ebfaff30 73%,#2c81c240 95%);box-shadow:inset 2px 0 3px #dfecff30,inset -2px 0 3px #8ac9ff42,0 0 9px #5db8fb18}
+.tm-vacuum-tube.small{height:48px;width:21px}
+.tm-vacuum-tube:before{content:'';position:absolute;top:5%;left:16%;width:65%;height:12%;border-radius:50%;background:linear-gradient(90deg,#c8d5d058,#677b7b46,#b8c7ca85);box-shadow:0 4px 6px #01090b80}
+.tm-tube-plate{position:absolute;left:26%;right:26%;top:23%;bottom:20%;border-radius:3px 3px 2px 2px;background:repeating-linear-gradient(0deg,transparent 0 5px,#b9c4cc44 5px 6px),linear-gradient(90deg,#181f23,#7e8585 28%,#2a3439 40%,#52595a 64%,#1b2427);border-top:1px solid #a5b2ba7d;box-shadow:1px 0 #010609}
+.tm-tube-filament{position:absolute;left:44%;width:10%;height:51%;bottom:13%;background:linear-gradient(180deg,transparent 0%,#d15413 30%,#ff9d38 70%,#fff0b3 94%);border-radius:50%;box-shadow:0 0 5px #fb9339,0 0 13px #ff751b90}
+.tm-tube-base{position:absolute;bottom:0;left:0;right:0;height:12%;background:linear-gradient(180deg,#535957,#1a2021);border-top:1px solid #839198}
+.tm-glass-reflection{position:absolute;inset:0;background:linear-gradient(120deg,transparent 0 38%,#d6eaff0c 38% 44%,transparent 45% 76%,#d6eaff08 76% 82%,transparent);pointer-events:none;border-top:1px solid #d5eaff24;box-shadow:inset 0 2px 3px #9fc5e31b}
+.amp-finish-tubemeister .ac30-panel{padding:7px 8px;border-top-color:#3d5364}
+.amp-finish-tubemeister .ac30-control-header{padding:0 0 5px;border-bottom-color:#526b803b}
+.amp-finish-tubemeister .amp-flex-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;align-items:start}
+.amp-finish-tubemeister .ac30-group{grid-column:span 1;padding:4px 4px 5px;border-color:#2f4353;background:linear-gradient(180deg,#18252f,#101920)}
+.amp-finish-tubemeister .ac30-group[data-amp-group="EQ"]{grid-column:1/-1}
+.amp-finish-tubemeister .ac30-knobs{flex-wrap:nowrap;justify-content:space-evenly}
+.amp-finish-tubemeister .ac30-dial{flex:1 1 0;min-width:0}
+.amp-finish-tubemeister .ac30-group h3{color:#c4daea;letter-spacing:.1em;font-size:9px}
+.amp-finish-tubemeister .ac30-knob:before{border-width:1px;border-style:solid;border-color:#5285ab73;border-bottom-color:transparent}
+.amp-finish-tubemeister .ac30-knob i{border:1px solid #436e8a;box-shadow:0 2px 3px #0008,0 0 5px #5eaee14f}
+.amp-finish-tubemeister .amp-extra-controls{padding:5px 0 0;gap:6px}
+.amp-finish-tubemeister .ac30-footer{padding:3px 0 0;color:#8fa4b2}
+.amp-finish-tubemeister .ac30-footer button{background:#202c36;border-color:#456175;color:#c8dfec}
+.amp-finish-tubemeister .ac30-grille{height:7px;border:0;background:linear-gradient(180deg,#080c11,#18232c)}
+@media(min-width:650px){.amp-finish-tubemeister .amp-flex-groups{grid-template-columns:2fr 2fr 3fr}.amp-finish-tubemeister .ac30-group[data-amp-group="EQ"]{grid-column:span 1}.tm-glass-window{height:86px}.tm-vacuum-tube{height:73px}.tm-vacuum-tube.small{height:56px}}
+/* VOX: brushed brass chassis, textured black cabinet, woven diamond cloth. */
+.amp-finish-vox:has(.vox-cabinet-cloth){border:4px solid #272722;background:#1e1c18!important;box-shadow:inset 0 0 1px #dec59c,0 6px 14px #0008}
+.amp-finish-vox:has(.vox-cabinet-cloth)>summary{background:repeating-linear-gradient(130deg,#1c1a17 0 2px,#24221e 3px 4px);padding:8px 8px 0;border-bottom:1px solid #d6b46e}
+.amp-finish-vox:has(.vox-cabinet-cloth) .ac30-model{color:#eac775;font:800 23px/1 Georgia,serif;letter-spacing:.02em;text-shadow:0 1px #000,1px 2px #000}
+.amp-finish-vox:has(.vox-cabinet-cloth) .ac30-subtitle{display:block;color:#c4af84;font:650 8px/1.2 system-ui,sans-serif;letter-spacing:.12em;margin-top:3px}
+.amp-finish-vox:has(.vox-cabinet-cloth) .ac30-summary-channel{color:#e6c582;font-size:9px;border:1px solid #80643b;padding:3px 5px;border-radius:3px}
+.vox-cabinet-cloth{grid-column:1/-1;display:block;position:relative;height:27px;overflow:hidden;border:1px solid #b39458;border-radius:3px 3px 0 0;background:repeating-linear-gradient(55deg,transparent 0 6px,#c6a36e70 7px 8px,transparent 9px 15px),repeating-linear-gradient(-55deg,transparent 0 6px,#c6a36e70 7px 8px,transparent 9px 15px),repeating-linear-gradient(90deg,#33261f 0 1px,#442f25 1px 2px);box-shadow:inset 0 2px 6px #0008}
+.vox-cabinet-cloth i{position:absolute;top:0;bottom:0;width:2px;background:#c39b50;box-shadow:1px 0 #0c0a09}
+.vox-cabinet-cloth i:first-child{left:8%}.vox-cabinet-cloth i:last-child{right:8%}
+.amp-finish-vox:has(.vox-cabinet-cloth) .ac30-panel{padding:6px 7px;background:repeating-linear-gradient(0deg,#ffffff0b 0 1px,#00000005 1px 2px),linear-gradient(135deg,#dbc496,#b89c65 48%,#c7ac77 72%,#a2864f);box-shadow:inset 0 1px #ffe6b9,inset 0 -2px 7px #59441c55;border-top:2px solid #f3d293}
+.amp-finish-vox:has(.vox-cabinet-cloth) .ac30-control-header{padding:1px 1px 5px;gap:7px;border-color:#7c633e75}
+.amp-finish-vox:has(.vox-cabinet-cloth) .ac30-group{border:0;border-left:1px solid #7b643a52;border-radius:0;background:transparent;padding:4px 2px}
+.amp-finish-vox:has(.vox-cabinet-cloth) .ac30-groups{row-gap:3px;column-gap:2px;margin:3px 0 0}
+.amp-finish-vox:has(.vox-cabinet-cloth) .ac30-group h3{color:#49381c;border-bottom:1px solid #886a385e;padding-bottom:2px;font-size:9px;letter-spacing:.08em}
+.amp-finish-vox:has(.vox-cabinet-cloth) .ac30-knob:before{border-width:1px;border-style:solid;border-color:#56472b96;border-bottom-color:transparent}
+.amp-finish-vox:has(.vox-cabinet-cloth) .ac30-knob i{background:repeating-conic-gradient(#2a2821 0deg 9deg,#0d0e0c 9deg 18deg);border-color:#28241a;box-shadow:0 2px 3px #3d2f1d8c,inset 1px 1px #b8ae8e55}
+.amp-finish-vox:has(.vox-cabinet-cloth) .ac30-knob i:before{background:radial-gradient(circle at 35% 25%,#514c3a,#201f18 70%);box-shadow:inset 0 1px #fff3}
+.amp-finish-vox:has(.vox-cabinet-cloth) .ac30-input-level{color:#48391f}
+.amp-finish-vox:has(.vox-cabinet-cloth) .ac30-footer{padding:3px 1px 0}
+.amp-finish-vox:has(.vox-cabinet-cloth) .ac30-grille{height:31px;border-top:2px solid #c8a45b;background:repeating-linear-gradient(55deg,transparent 0 6px,#c6a36e70 7px 8px,transparent 9px 15px),repeating-linear-gradient(-55deg,transparent 0 6px,#c6a36e70 7px 8px,transparent 9px 15px),repeating-linear-gradient(90deg,#33261f 0 1px,#442f25 1px 2px);box-shadow:inset 0 2px 8px #0007}
+/* Bass Driver and programmable version: black and gold, compact control bank. */
+.amp-finish-sansamp,.amp-finish-sansamp-programmable{border:2px solid #a78a42;background:#151715;box-shadow:0 4px 8px #0008,inset 0 1px #f4db9a25}
+.amp-finish-sansamp>summary,.amp-finish-sansamp-programmable>summary{display:grid;grid-template-columns:minmax(0,1fr) auto 16px;gap:5px 8px;padding:8px 10px 0;background:linear-gradient(150deg,#272926,#11130f);border-bottom:none}
+.amp-finish-sansamp .ac30-cabinet-label,.amp-finish-sansamp-programmable .ac30-cabinet-label{display:block}
+.amp-finish-sansamp .ac30-model,.amp-finish-sansamp-programmable .ac30-model{display:block;color:#f4d673;font:800 15px/1.12 system-ui,sans-serif;letter-spacing:-.025em}
+.amp-finish-sansamp .ac30-subtitle,.amp-finish-sansamp-programmable .ac30-subtitle{display:block;color:#c5ad63;font:650 8px/1.2 system-ui,sans-serif;letter-spacing:.1em;margin-top:3px}
+.sansamp-face-stripe{display:block;grid-column:1/-1;height:2px;background:linear-gradient(90deg,#e7bd4e 0 80%,transparent 80% 81%,#e7bd4e 81% 88%,transparent 88% 90%,#e7bd4e 90%)}
+.amp-finish-sansamp .ac30-panel,.amp-finish-sansamp-programmable .ac30-panel{padding:8px;background:linear-gradient(145deg,#21221d,#111310);color:#e8cb73;border-top:0}
+.amp-finish-sansamp .amp-flex-groups,.amp-finish-sansamp-programmable .amp-flex-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.amp-finish-sansamp .ac30-group,.amp-finish-sansamp-programmable .ac30-group{grid-column:span 1;padding:4px 2px;border-color:#8e753c88;background:#1a1b17}
+.amp-finish-sansamp .ac30-knobs,.amp-finish-sansamp-programmable .ac30-knobs{flex-wrap:nowrap;justify-content:space-evenly}
+.amp-finish-sansamp .ac30-dial,.amp-finish-sansamp-programmable .ac30-dial{flex:1 1 0;min-width:0;color:#ebcd74}
+.amp-finish-sansamp .ac30-group h3,.amp-finish-sansamp-programmable .ac30-group h3,.amp-finish-sansamp .ac30-dial output,.amp-finish-sansamp-programmable .ac30-dial output{color:#d9b75f}
+.amp-finish-sansamp .ac30-knob:before,.amp-finish-sansamp-programmable .ac30-knob:before{border:1px solid #b29248;border-bottom-color:transparent}
+.amp-finish-sansamp-programmable .ac30-channel button{position:relative;background:#24261f;color:#e2c36c;border-color:#9c8041}
+.amp-finish-sansamp-programmable .ac30-channel button[aria-pressed=true]{background:#292820;color:#fff1ab;box-shadow:inset 0 0 0 1px #f4d36c,0 0 7px #e9bb453a}
+.amp-finish-sansamp-programmable .ac30-channel button:before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:#55382a;margin-right:6px}
+.amp-finish-sansamp-programmable .ac30-channel button[aria-pressed=true]:before{background:#ed5142;box-shadow:0 0 5px #ed5142}
+.amp-finish-sansamp .ac30-footer,.amp-finish-sansamp-programmable .ac30-footer{color:#b8a974;padding:3px 0 0}
+.amp-finish-sansamp .ac30-footer button,.amp-finish-sansamp-programmable .ac30-footer button{background:#25271e;color:#e2c46c;border-color:#8e753b}
+.amp-finish-sansamp .ac30-grille,.amp-finish-sansamp-programmable .ac30-grille{height:7px;border:0;background:repeating-linear-gradient(0deg,#141510 0 2px,#31322a 2px 3px)}
+@media(max-width:375px){.amp-finish-sansamp .amp-flex-groups,.amp-finish-sansamp-programmable .amp-flex-groups{grid-template-columns:minmax(0,1fr)}}
