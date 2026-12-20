@@ -658,26 +658,64 @@ html[data-temperature]:not([data-temperature=""]) .shell .main{background-image:
 .amp-finish-tubemeister .ac30-footer button{background:#202c36;border-color:#456175;color:#c8dfec}
 .amp-finish-tubemeister .ac30-grille{height:7px;border:0;background:linear-gradient(180deg,#080c11,#18232c)}
 @media(min-width:650px){.amp-finish-tubemeister .amp-flex-groups{grid-template-columns:2fr 2fr 3fr}.amp-finish-tubemeister .ac30-group[data-amp-group="EQ"]{grid-column:span 1}.tm-glass-window{height:86px}.tm-vacuum-tube{height:73px}.tm-vacuum-tube.small{height:56px}}
-/* VOX: brushed brass chassis, textured black cabinet, woven diamond cloth. */
-.amp-finish-vox:has(.vox-cabinet-cloth){border:4px solid #272722;background:#1e1c18!important;box-shadow:inset 0 0 1px #dec59c,0 6px 14px #0008}
-.amp-finish-vox:has(.vox-cabinet-cloth)>summary{background:repeating-linear-gradient(130deg,#1c1a17 0 2px,#24221e 3px 4px);padding:8px 8px 0;border-bottom:1px solid #d6b46e}
-.amp-finish-vox:has(.vox-cabinet-cloth) .ac30-model{color:#eac775;font:800 23px/1 Georgia,serif;letter-spacing:.02em;text-shadow:0 1px #000,1px 2px #000}
-.amp-finish-vox:has(.vox-cabinet-cloth) .ac30-subtitle{display:block;color:#c4af84;font:650 8px/1.2 system-ui,sans-serif;letter-spacing:.12em;margin-top:3px}
-.amp-finish-vox:has(.vox-cabinet-cloth) .ac30-summary-channel{color:#e6c582;font-size:9px;border:1px solid #80643b;padding:3px 5px;border-radius:3px}
-.vox-cabinet-cloth{grid-column:1/-1;display:block;position:relative;height:27px;overflow:hidden;border:1px solid #b39458;border-radius:3px 3px 0 0;background:repeating-linear-gradient(55deg,transparent 0 6px,#c6a36e70 7px 8px,transparent 9px 15px),repeating-linear-gradient(-55deg,transparent 0 6px,#c6a36e70 7px 8px,transparent 9px 15px),repeating-linear-gradient(90deg,#33261f 0 1px,#442f25 1px 2px);box-shadow:inset 0 2px 6px #0008}
-.vox-cabinet-cloth i{position:absolute;top:0;bottom:0;width:2px;background:#c39b50;box-shadow:1px 0 #0c0a09}
-.vox-cabinet-cloth i:first-child{left:8%}.vox-cabinet-cloth i:last-child{right:8%}
-.amp-finish-vox:has(.vox-cabinet-cloth) .ac30-panel{padding:6px 7px;background:repeating-linear-gradient(0deg,#ffffff0b 0 1px,#00000005 1px 2px),linear-gradient(135deg,#dbc496,#b89c65 48%,#c7ac77 72%,#a2864f);box-shadow:inset 0 1px #ffe6b9,inset 0 -2px 7px #59441c55;border-top:2px solid #f3d293}
-.amp-finish-vox:has(.vox-cabinet-cloth) .ac30-control-header{padding:1px 1px 5px;gap:7px;border-color:#7c633e75}
-.amp-finish-vox:has(.vox-cabinet-cloth) .ac30-group{border:0;border-left:1px solid #7b643a52;border-radius:0;background:transparent;padding:4px 2px}
-.amp-finish-vox:has(.vox-cabinet-cloth) .ac30-groups{row-gap:3px;column-gap:2px;margin:3px 0 0}
-.amp-finish-vox:has(.vox-cabinet-cloth) .ac30-group h3{color:#49381c;border-bottom:1px solid #886a385e;padding-bottom:2px;font-size:9px;letter-spacing:.08em}
-.amp-finish-vox:has(.vox-cabinet-cloth) .ac30-knob:before{border-width:1px;border-style:solid;border-color:#56472b96;border-bottom-color:transparent}
-.amp-finish-vox:has(.vox-cabinet-cloth) .ac30-knob i{background:repeating-conic-gradient(#2a2821 0deg 9deg,#0d0e0c 9deg 18deg);border-color:#28241a;box-shadow:0 2px 3px #3d2f1d8c,inset 1px 1px #b8ae8e55}
-.amp-finish-vox:has(.vox-cabinet-cloth) .ac30-knob i:before{background:radial-gradient(circle at 35% 25%,#514c3a,#201f18 70%);box-shadow:inset 0 1px #fff3}
-.amp-finish-vox:has(.vox-cabinet-cloth) .ac30-input-level{color:#48391f}
-.amp-finish-vox:has(.vox-cabinet-cloth) .ac30-footer{padding:3px 1px 0}
-.amp-finish-vox:has(.vox-cabinet-cloth) .ac30-grille{height:31px;border-top:2px solid #c8a45b;background:repeating-linear-gradient(55deg,transparent 0 6px,#c6a36e70 7px 8px,transparent 9px 15px),repeating-linear-gradient(-55deg,transparent 0 6px,#c6a36e70 7px 8px,transparent 9px 15px),repeating-linear-gradient(90deg,#33261f 0 1px,#442f25 1px 2px);box-shadow:inset 0 2px 8px #0007}
+/* VOX: a single cabinet with an inset brass chassis and continuous speaker cloth. */
+.amp-finish-vox:has(.vox-pilot-light){
+ --vox-brass:#c6a56a;--vox-ink:#332b1d;--vox-piping:#af8b4b;
+ border:1px solid #504539;border-radius:12px;padding:5px 5px 6px;overflow:hidden;
+ background:repeating-linear-gradient(125deg,#201d19 0 1px,#27241e 1px 2px,#24211c 2px 4px)!important;
+ box-shadow:inset 0 1px 1px #ffffff12,inset 0 -2px 3px #0008,0 6px 15px #0007
+}
+.amp-finish-vox:has(.vox-pilot-light)>summary{
+ display:grid;grid-template-columns:minmax(0,1fr) auto auto 16px;align-items:center;gap:8px;
+ min-height:47px;padding:9px 9px 10px;border:none;background:linear-gradient(180deg,#26231d,#1a1815);
+ border-radius:6px 6px 0 0;box-shadow:inset 0 1px #ffffff09
+}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-cabinet-label{display:block;grid-column:1;grid-row:1;min-width:0}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-model{display:block;color:#edce8e;font:800 clamp(18px,5vw,23px)/1 Georgia,serif;letter-spacing:.015em;text-shadow:0 1px #000,1px 2px #17110a}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-subtitle{display:none}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-summary-channel{grid-column:3;grid-row:1;color:#d8b97a;font:650 8px/1.1 system-ui,sans-serif;letter-spacing:.06em;border:0;padding:0;white-space:nowrap}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-chevron{grid-column:4;grid-row:1;color:#c9a86c}
+.vox-pilot-light{display:grid;place-items:center;grid-column:2;grid-row:1;width:13px;height:13px;border-radius:50%;border:1px solid #5a4931;background:conic-gradient(#e5bb70,#5d421d,#9e793f,#e5bb70);box-shadow:0 0 3px #0008}
+.vox-pilot-light i{display:block;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#ffe3a1,#f4a845 42%,#a75514 76%);box-shadow:0 0 6px #ff9c4266,0 0 10px #ffae3433;animation:vox-jewel-life 11.3s ease-in-out infinite}
+@keyframes vox-jewel-life{0%,100%{opacity:1}33%{opacity:.92}68%{opacity:.98}}
+@media(prefers-reduced-motion:reduce){.vox-pilot-light i{animation:none}}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-panel{
+ position:relative;margin:0;padding:8px 7px 5px;border:1px solid #836331;border-top-color:#f6dba6;border-radius:3px 3px 0 0;
+ color:var(--vox-ink);background:linear-gradient(110deg,#fff5be1c,transparent 36%,#72512311 81%),repeating-linear-gradient(0deg,#ffffff0b 0 1px,#00000003 1px 2px),linear-gradient(180deg,#dfc697 0,#cbb17c 35%,#b69a63 100%);
+ box-shadow:inset 0 1px #ffeac5,inset 0 -2px 5px #664e273b
+}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-panel:before,.amp-finish-vox:has(.vox-pilot-light) .ac30-panel:after{content:'';position:absolute;top:4px;width:5px;height:5px;border-radius:50%;background:linear-gradient(45deg,#56462d 0 42%,#f5deb0 43% 58%,#8e7448 59%);box-shadow:0 1px #6c5328;pointer-events:none}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-panel:before{left:4px}.amp-finish-vox:has(.vox-pilot-light) .ac30-panel:after{right:4px}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-control-header{padding:2px 5px 6px;gap:6px;border:0;border-bottom:1px solid #725b3c65;align-items:end}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-input{display:grid;gap:3px;min-width:0}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-input>span,.amp-finish-vox:has(.vox-pilot-light) .ac30-input-level{color:#4d3d23;font:750 9px/1.2 system-ui,sans-serif;letter-spacing:.06em}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-channel{gap:3px}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-channel button,.amp-finish-vox:has(.vox-pilot-light) .ac30-input-level select{min-height:32px;padding:4px 6px;border-radius:3px;border:1px solid #6e5635;background:linear-gradient(#cfb786,#c1a371);color:#342817;box-shadow:inset 0 1px #f1dbae}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-channel button[aria-pressed=true]{background:linear-gradient(#34322a,#212019);border-color:#423725;color:#f2d69b;box-shadow:inset 0 1px #736242,0 1px 2px #49391e4f}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-input-level{min-width:62px}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-groups{grid-template-columns:repeat(12,minmax(0,1fr));margin:3px 0 0;gap:0}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-group{border:0;border-radius:0;background:none;padding:4px 2px 5px;min-width:0;position:relative}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-group[data-amp-group="Top boost"],.amp-finish-vox:has(.vox-pilot-light) .ac30-group[data-amp-group="Reverb"],.amp-finish-vox:has(.vox-pilot-light) .ac30-group[data-amp-group="Tremolo"]{border-left:1px solid #70572d35}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-group[data-amp-group="Master"],.amp-finish-vox:has(.vox-pilot-light) .ac30-group[data-amp-group="Reverb"],.amp-finish-vox:has(.vox-pilot-light) .ac30-group[data-amp-group="Tremolo"]{border-top:1px solid #8b6e3b55}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-group h3{color:#4e3a1f;font:750 9px/1.2 system-ui,sans-serif;letter-spacing:.085em;text-align:center;margin:0 0 1px;border:0;padding:0}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-knobs{gap:0;justify-content:space-evenly}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-dial{gap:1px;color:#392e1c}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-dial>span{font-size:10px;font-weight:650;letter-spacing:-.015em}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-dial output{font-size:10px;color:#674d29;letter-spacing:0}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-knob:before{inset:3px;border:1px solid #6953328c;border-bottom-color:transparent}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-knob i{background:repeating-conic-gradient(#2b2922 0deg 10deg,#12130f 10deg 20deg);border:1px solid #1f1c16;box-shadow:0 2px 4px #392a188c,inset 0 1px #a19a7455}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-knob i:before{inset:4px 5px;background:linear-gradient(130deg,#5a5544,#302d23 45%,#151611);clip-path:polygon(50% 0,87% 38%,98% 74%,79% 96%,22% 96%,3% 72%,13% 38%);border-radius:4px;box-shadow:none}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-knob i:after{top:2px;width:3px;height:10px;background:#e6cb90;box-shadow:0 1px #b19157}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-footer{padding:4px 4px 0;color:#5d4a2b;font-size:9px}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-footer button{min-height:28px;background:#c7ad7d;border-color:#8a6d40;color:#45351e}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-grille{
+ position:relative;height:61px;margin:0;border:1px solid #9b7740;border-top:2px solid #d1ad6e;border-radius:0 0 5px 5px;overflow:hidden;
+ background:repeating-linear-gradient(53deg,transparent 0 7px,#b2946a55 8px 9px,transparent 10px 15px),repeating-linear-gradient(-53deg,transparent 0 7px,#b2946a55 8px 9px,transparent 10px 15px),repeating-linear-gradient(0deg,#ffffff05 0 1px,#00000018 1px 2px),radial-gradient(ellipse at 26% 80%,#19161199 0 13%,transparent 35%),radial-gradient(ellipse at 74% 80%,#19161199 0 13%,transparent 35%),#3e3027;
+ box-shadow:inset 0 3px 7px #0009,inset 0 -1px 2px #0004
+}
+.amp-finish-vox:has(.vox-pilot-light) .ac30-grille:before{content:'';position:absolute;inset:0;border:1px solid #6c4e2d;pointer-events:none;box-shadow:inset 0 0 12px #0004}
+@media(max-width:350px){.amp-finish-vox:has(.vox-pilot-light) .ac30-panel{padding-inline:4px}.amp-finish-vox:has(.vox-pilot-light) .ac30-group{padding-inline:0}.amp-finish-vox:has(.vox-pilot-light) .ac30-knob{min-width:40px;width:40px}.amp-finish-vox:has(.vox-pilot-light) .ac30-dial>span{font-size:9px}.amp-finish-vox:has(.vox-pilot-light)>summary{gap:5px;padding-inline:6px}}
+@media(min-width:700px){.amp-finish-vox:has(.vox-pilot-light) .ac30-grille{height:78px}}
 /* Bass Driver and programmable version: black and gold, compact control bank. */
 .amp-finish-sansamp,.amp-finish-sansamp-programmable{border:2px solid #a78a42;background:#151715;box-shadow:0 4px 8px #0008,inset 0 1px #f4db9a25}
 .amp-finish-sansamp>summary,.amp-finish-sansamp-programmable>summary{display:grid;grid-template-columns:minmax(0,1fr) auto 16px;gap:5px 8px;padding:8px 10px 0;background:linear-gradient(150deg,#272926,#11130f);border-bottom:none}
