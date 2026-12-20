@@ -127,3 +127,48 @@
 .amp-finish-tubemeister .ac30-grille{
  background:linear-gradient(180deg,#18232d,#090e14);height:7px
 }
+
+/* Smoked-glass TubeMeister: the lettering is the brightest feature. */
+.amp-finish-tubemeister .tm-glass-window{
+ background:radial-gradient(ellipse at 50% 110%,#0b2851 0,transparent 60%),linear-gradient(180deg,#040711,#080d1b 70%,#0a1729);
+ box-shadow:inset 0 0 13px #010307,0 0 3px #266db744
+}
+.amp-finish-tubemeister .tm-glass-window:before{opacity:.3}
+.amp-finish-tubemeister .tm-glass-window:after{
+ background:radial-gradient(ellipse at 38% 94%,#216fbc17 0,transparent 45%),radial-gradient(ellipse at 63% 86%,#369afa12 0,transparent 49%)
+}
+.amp-finish-tubemeister .tm-tube-bank{filter:drop-shadow(0 0 3px #2d89e847)}
+.amp-finish-tubemeister .tm-vacuum-tube{
+ background:linear-gradient(90deg,#16354b88,#050a13ed 22%,#08111b 62%,#19395799 90%,#0c2036);
+ border-color:#287cb28c;
+ box-shadow:inset 1px 0 2px #74baff3b,inset -1px 0 3px #299dff62,0 0 4px #147ce342
+}
+.amp-finish-tubemeister .tm-vacuum-tube:before{
+ background:linear-gradient(90deg,#31516b7a,#101b2a,#25415c);
+ box-shadow:0 1px 3px #01040a
+}
+.amp-finish-tubemeister .tm-tube-plate{
+ background:repeating-linear-gradient(0deg,transparent 0 4px,#4a6c891f 4px 5px),linear-gradient(90deg,#07101c,#233344 34%,#0e1825 58%,#1a2a3d);
+ border-top-color:#36729d45
+}
+.amp-finish-tubemeister .tm-tube-filament{
+ height:37%;bottom:14%;width:7%;left:46%;
+ background:linear-gradient(180deg,transparent,#6a290c 40%,#d48636 85%,#edb269);
+ box-shadow:0 0 2px #f79c45a0,0 0 4px #cf5f2355
+}
+.amp-finish-tubemeister .tm-tube-base{
+ background:linear-gradient(180deg,#25333d,#0d1520);border-top-color:#3a627a
+}
+.amp-finish-tubemeister .tm-vacuum-tube:after{
+ background:linear-gradient(90deg,#176bce32,transparent 24%,transparent 74%,#409bff35),radial-gradient(ellipse at 51% 87%,#2f94ff26 0,transparent 57%);
+ box-shadow:inset -1px 0 3px #338cf63b
+}
+.amp-finish-tubemeister .tm-glass-reflection{
+ opacity:1;animation:none;
+ background:linear-gradient(120deg,transparent 0 38%,#9acaff05 38% 44%,transparent 45% 76%,#a7d5ff06 76% 82%,transparent)
+}
+.amp-finish-tubemeister .tm-glass-reflection::before{
+ color:#cbf4ff;text-shadow:0 0 1px #f0fbff,0 0 4px #55c8ff,0 0 9px #258affb8,0 1px 2px #020811;
+ opacity:1
+}
+.amp-finish-tubemeister .tm-glass-reflection::after{color:#83c6ed;text-shadow:0 0 3px #317dec80}
