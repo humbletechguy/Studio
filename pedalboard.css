@@ -212,3 +212,42 @@
 .song-pedals .pedal-carousel-nav{padding-top:0}
 .song-pedals .pedal-carousel{overflow:visible}
 .song-pedals .pedal-grid:empty{min-height:45px}
+
+/* Expanded pedal family: photo-inspired finishes on the existing recall controls. */
+.virtual-device.expansion-stomp.finish-cream,.real-pedal.expansion-mini.finish-cream{--face-ink:#202420;--pointer:#141818;background:linear-gradient(150deg,#f3e8cb,#bfb29a)!important;color:#202420!important;}
+.virtual-device.expansion-stomp.finish-silver-red,.real-pedal.expansion-mini.finish-silver-red{--face-ink:#792a25;--pointer:#f5eee2;background:linear-gradient(150deg,#e3e0d8,#8f9695)!important;color:#792a25!important;}
+.virtual-device.expansion-stomp.finish-ocean,.real-pedal.expansion-mini.finish-ocean{--face-ink:#a3dfd7;--pointer:#182020;background:linear-gradient(150deg,#182a2c,#101819)!important;color:#a3dfd7!important;}
+.virtual-device.expansion-stomp.finish-purple,.real-pedal.expansion-mini.finish-purple{--face-ink:#f3ebef;--pointer:#f3ebef;background:linear-gradient(150deg,#4d306d,#211627)!important;color:#f3ebef!important;}
+.virtual-device.expansion-stomp.finish-pulsar,.real-pedal.expansion-mini.finish-pulsar{--face-ink:#a8e2db;--pointer:#e3ffff;background:linear-gradient(150deg,#303b3a,#171b1b)!important;color:#a8e2db!important;}
+.virtual-device.expansion-stomp.finish-yellow,.real-pedal.expansion-mini.finish-yellow{--face-ink:#222013;--pointer:#f9eed8;background:linear-gradient(150deg,#f5d335,#c1930f)!important;color:#222013!important;}
+.virtual-device.expansion-stomp.finish-silver,.real-pedal.expansion-mini.finish-silver{--face-ink:#282d2d;--pointer:#202020;background:linear-gradient(150deg,#d9d9d3,#8a9090)!important;color:#282d2d!important;}
+.virtual-device.expansion-stomp.finish-black-eq,.real-pedal.expansion-mini.finish-black-eq{--face-ink:#f1eee4;--pointer:#f1eee4;background:linear-gradient(150deg,#343535,#171919)!important;color:#f1eee4!important;}
+.virtual-device.expansion-stomp.finish-red,.real-pedal.expansion-mini.finish-red{--face-ink:#fff7df;--pointer:#fff6e8;background:linear-gradient(150deg,#ec4842,#8b181a)!important;color:#fff7df!important;}
+.virtual-device.expansion-stomp.finish-aqua,.real-pedal.expansion-mini.finish-aqua{--face-ink:#f4e9cf;--pointer:#f4e9cf;background:linear-gradient(150deg,#3d9ba6,#1b657a)!important;color:#f4e9cf!important;}
+.virtual-device.expansion-stomp.finish-gold,.real-pedal.expansion-mini.finish-gold{--face-ink:#272817;--pointer:#25251a;background:linear-gradient(150deg,#f5df39,#bca229)!important;color:#272817!important;}
+.virtual-device.expansion-stomp.finish-lime,.real-pedal.expansion-mini.finish-lime{--face-ink:#24291c;--pointer:#20231a;background:linear-gradient(150deg,#adc86a,#728d3c)!important;color:#24291c!important;}
+.virtual-device.expansion-stomp.finish-sansamp,.real-pedal.expansion-mini.finish-sansamp{--face-ink:#e4c965;--pointer:#f9e5a0;background:linear-gradient(150deg,#242725,#0c1010)!important;color:#e4c965!important;}
+.virtual-device.expansion-stomp.finish-beige-eq,.real-pedal.expansion-mini.finish-beige-eq{--face-ink:#252623;--pointer:#272823;background:linear-gradient(150deg,#dfdbcf,#a39d8b)!important;color:#252623!important;}
+.virtual-device.expansion-stomp.finish-black-tread,.real-pedal.expansion-mini.finish-black-tread{--face-ink:#f6f2e5;--pointer:#f1e9d5;background:linear-gradient(150deg,#3a3b38,#181a19)!important;color:#f6f2e5!important;}
+.virtual-device.expansion-stomp .stomp-controls{grid-template-columns:repeat(3,minmax(0,1fr));padding:9px 5px;background:#ffffff18;border:1px solid #0003;border-radius:5px;box-shadow:inset 0 1px 5px #0002}
+.virtual-device.expansion-stomp .stomp-title{font:800 19px/1.1 system-ui,sans-serif;letter-spacing:-.025em}
+.virtual-device.expansion-stomp.finish-silver-red .stomp-title{color:#8d2925}
+.virtual-device.expansion-stomp.finish-ocean .stomp-title,.virtual-device.expansion-stomp.finish-pulsar .stomp-title{color:#b0eee5}
+.virtual-device.expansion-stomp.finish-purple .stomp-title{color:#fff4fb}
+.virtual-device.expansion-stomp.finish-gold .stomp-art{background:repeating-radial-gradient(circle at 20% 90%,transparent 0 7px,#403c2045 8px 9px,transparent 10px 15px);opacity:.55}
+.virtual-device.expansion-stomp.finish-ocean .stomp-art{background:repeating-radial-gradient(ellipse at 10% 100%,transparent 0 6px,#8bd4c930 7px 8px,transparent 9px 15px)}
+.virtual-device.expansion-stomp.finish-sansamp .stomp-controls{border-color:#b99e42}
+.virtual-device.expansion-stomp.finish-yellow .stomp-controls,.virtual-device.expansion-stomp.finish-beige-eq .stomp-controls{background:#1b1c1a;--face-ink:#f5e9c8}
+.virtual-device.expansion-stomp.finish-silver .eq-knob:before,.virtual-device.expansion-stomp.finish-ocean .eq-knob:before{background:linear-gradient(135deg,#fff,#bbb7a8)}
+.virtual-device.expansion-stomp.finish-silver .eq-knob i,.virtual-device.expansion-stomp.finish-ocean .eq-knob i{background:#1e2725!important}
+.virtual-device.expansion-stomp.graphic-eq .stomp-controls{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 2px}
+.virtual-device.expansion-stomp .eq-fader input[type=range]{appearance:auto;writing-mode:vertical-lr;direction:rtl;width:24px;height:74px;min-height:74px;accent-color:#d5d1bc;position:static;margin:0;opacity:1}
+.virtual-device.expansion-stomp .eq-fader output{font-size:10px}
+.virtual-device.expansion-stomp.treadle-stomp .eq-fader{grid-column:1/-1}
+.virtual-device.expansion-stomp.treadle-stomp .eq-fader input[type=range]{writing-mode:horizontal-tb;direction:ltr;width:90%;height:36px;min-height:36px;accent-color:#d6d4c7;background:repeating-linear-gradient(90deg,#151718 0 3px,#333 4px 7px);border-radius:5px}
+.virtual-device.expansion-stomp.pedal-small-clone .stomp-controls,.virtual-device.expansion-stomp.treadle-stomp .stomp-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+.studio-pedal-strip .real-pedal.expansion-mini{border-radius:6px;border:1px solid #ffffff60!important;box-shadow:inset 1px 1px 1px #fff5,inset -2px -4px 4px #0005,0 3px 6px #0008}
+.studio-pedal-strip .real-pedal.expansion-mini .pedal-brand{color:inherit}
+.studio-pedal-strip .real-pedal.expansion-mini strong{color:inherit}
+.song-pedals .song-pedal-options{max-height:min(55vh,420px);overflow-y:auto}
+@media(min-width:540px){.virtual-device.expansion-stomp.graphic-eq .stomp-controls{grid-template-columns:repeat(6,minmax(0,1fr))}}
