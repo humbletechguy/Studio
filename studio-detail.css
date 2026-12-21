@@ -463,3 +463,14 @@ html[data-hardware]:not([data-hardware=""]) .studio-home .rack-fold .mpa-face{ba
 
 .session-console button.session-track-title{align-items:start;text-align:left;border:0;background:none;box-shadow:none;padding:2px 0;margin:0;border-radius:0;min-height:30px;min-width:0}
 .session-console button.session-track-title:focus-visible{outline:1px solid #d6bd82;outline-offset:2px}
+
+/* Keep the session transport in view; expand the mixer only when needed. */
+.session-console .session-mixer-fold{min-width:0;margin:0;padding:0;border:0}
+.session-console .session-mixer-fold>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:38px;padding:7px 10px;box-sizing:border-box;list-style:none;cursor:pointer;border:1px solid #586353;border-radius:4px;background:linear-gradient(#343e34,#222c24);color:#d9c99f;font:600 12px/1.2 system-ui,sans-serif;box-shadow:inset 0 1px #ffffff16}
+.session-console .session-mixer-fold>summary::-webkit-details-marker{display:none}
+.session-console .session-mixer-fold>summary:focus-visible{outline:2px solid #d6bd82;outline-offset:2px}
+.session-console .session-mixer-chevron{font:700 17px/1 system-ui,sans-serif;display:inline-block;transition:transform .15s ease}
+.session-console .session-mixer-fold[open]>summary{margin-bottom:6px}
+.session-console .session-mixer-fold[open] .session-mixer-chevron{transform:rotate(180deg)}
+.session-console .session-mixer-fold:not([open])>.mix-tracks{display:none!important}
+@media(prefers-reduced-motion:reduce){.session-console .session-mixer-chevron{transition:none}}
