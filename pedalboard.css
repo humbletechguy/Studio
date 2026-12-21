@@ -676,3 +676,94 @@
 .studio-pedal-strip .real-pedal:not(.preview-pedal).finish-beige-eq .pedal-dials{
  min-height:43px;padding:5px 2px;background:#141a17;border:1px solid #8a8c80
 }
+
+/* Screen-printed model names: maintain the individual artwork, not a label sticker.
+   Colour changes are part of the full enclosure, never a box surrounding the type. */
+.studio-pedal-strip .real-pedal strong,
+.studio-pedal-strip .real-pedal:not(.preview-pedal) strong,
+.virtual-device.pedal-face.clean-stomp .stomp-title,
+.virtual-device.pedal-face.clean-stomp.expansion-stomp .stomp-title{
+ background:transparent!important;border:0!important;border-radius:0!important;
+ box-shadow:none!important;white-space:normal;overflow-wrap:normal
+}
+.studio-pedal-strip .real-pedal:not(.preview-pedal) strong{
+ padding:3px 1px 4px!important;text-wrap:balance;
+ text-shadow:0 1px 0 #0002
+}
+.virtual-device.pedal-face.clean-stomp .stomp-title{
+ padding:12px 4px 7px!important;text-wrap:balance
+}
+/* Spatial Delivery: ink on warm powder coat. Let its linework fade behind the name. */
+.studio-pedal-strip .real-pedal.spatial strong,
+.virtual-device.pedal-face.clean-stomp.pedal-29 .stomp-title{
+ color:#472510!important;text-shadow:0 1px 0 #ffd69b55!important
+}
+.studio-pedal-strip .real-pedal.spatial .pedal-art,
+.virtual-device.pedal-face.clean-stomp.pedal-29 .stomp-art{
+ mask-image:linear-gradient(to bottom,#000 45%,#000b 62%,#0003 94%)
+}
+/* Monument: the mountain artwork runs down into the printed wordmark. */
+.studio-pedal-strip .real-pedal.monument strong,
+.virtual-device.pedal-face.clean-stomp.pedal-30 .stomp-title{
+ color:#163f4c!important;text-shadow:0 1px 0 #f8e4b555!important
+}
+.studio-pedal-strip .real-pedal.monument .pedal-art,
+.virtual-device.pedal-face.clean-stomp.pedal-30 .stomp-art{
+ height:48%;clip-path:polygon(0 100%,0 50%,15% 33%,23% 40%,38% 15%,46% 26%,54% 0,64% 23%,70% 19%,79% 35%,90% 28%,100% 49%,100% 100%)
+}
+/* Dark ink on the yellow Blumes finish. */
+.studio-pedal-strip .real-pedal.finish-gold strong,
+.virtual-device.pedal-face.clean-stomp.finish-gold .stomp-title{
+ color:#272616!important;text-shadow:0 1px 0 #f4e68166!important
+}
+.studio-pedal-strip .real-pedal.finish-gold .pedal-art,
+.virtual-device.pedal-face.clean-stomp.finish-gold .stomp-art{
+ mask-image:linear-gradient(to bottom,#000 40%,#000a 65%,#0003 100%)
+}
+/* The Muff families and Small Clone use full-width painted lower panels. */
+.studio-pedal-strip .real-pedal:not(.preview-pedal).finish-silver-red .pedal-art{
+ background:linear-gradient(0deg,#202220 0 35%,#8a2622 35% 38%,transparent 38%)!important
+}
+.studio-pedal-strip .real-pedal:not(.preview-pedal).finish-lime .pedal-art{
+ background:linear-gradient(0deg,#24351f 0 37%,#dce5b9 37% 39%,transparent 39%),
+ repeating-linear-gradient(125deg,transparent 0 9px,#21361b2e 10px 11px,transparent 12px 17px)!important
+}
+.studio-pedal-strip .real-pedal:not(.preview-pedal).finish-purple .pedal-art{
+ background:linear-gradient(0deg,#49316a 0 39%,#8e75b3 39% 41%,transparent 41%),
+ repeating-linear-gradient(120deg,transparent 0 13px,#a88bd833 14px 15px,transparent 16px 20px)!important
+}
+.virtual-device.pedal-face.clean-stomp.finish-silver-red{
+ --enclosure:linear-gradient(0deg,#202220 0 23%,#8a2622 23% 25%,transparent 25%),repeating-linear-gradient(0deg,#ffffff0e 0 1px,#00000008 1px 2px),linear-gradient(135deg,#dadbd4,#a2a5a0)
+}
+.virtual-device.pedal-face.clean-stomp.finish-lime{
+ --enclosure:linear-gradient(0deg,#24351f 0 20%,#dce5b9 20% 21%,transparent 21%),linear-gradient(110deg,#c0c4b8 0 3%,#799c4a 3% 97%,#a6aa9e 97%)
+}
+.virtual-device.pedal-face.clean-stomp.finish-purple{
+ --enclosure:linear-gradient(0deg,#49316a 0 32%,#8e75b3 32% 33%,transparent 33%),linear-gradient(135deg,#242727,#131616)
+}
+.studio-pedal-strip .real-pedal:not(.preview-pedal).finish-lime strong{font-size:12px!important}
+.studio-pedal-strip .real-pedal:not(.preview-pedal).finish-silver-red strong{font-size:15px!important;color:#ef766a!important}
+/* Dirt Transmitter's black painted lower section is integrated with the turquoise artwork. */
+.studio-pedal-strip .real-pedal.dirt .pedal-art,
+.virtual-device.pedal-face.clean-stomp.pedal-dirt-transmitter .stomp-art{
+ opacity:1;background:linear-gradient(0deg,#142425 0 34%,#244b48 34% 35%,transparent 35%),
+ repeating-radial-gradient(ellipse at 10% 90%,transparent 0 8px,#143e3859 9px 10px,transparent 11px 17px)
+}
+.virtual-device.pedal-face.clean-stomp.pedal-dirt-transmitter .stomp-art{
+ background:linear-gradient(0deg,#142425 0 24%,#244b48 24% 25%,transparent 25%),
+ repeating-radial-gradient(ellipse at 10% 90%,transparent 0 8px,#143e3859 9px 10px,transparent 11px 17px)
+}
+.studio-pedal-strip .real-pedal.dirt strong,
+.virtual-device.pedal-face.clean-stomp.pedal-dirt-transmitter .stomp-title{
+ color:#bee9df!important;text-shadow:none!important
+}
+/* Keep Afterneath's dark illustrated base under the whole printed model name. */
+.studio-pedal-strip .real-pedal.afterneath .pedal-art,
+.virtual-device.pedal-face.clean-stomp.pedal-32 .stomp-art{
+ height:43%;clip-path:polygon(0 0,9% 19%,13% 3%,25% 33%,30% 5%,42% 39%,49% 13%,57% 29%,65% 0,76% 34%,83% 12%,93% 28%,100% 0,100% 100%,0 100%)
+}
+
+/* This earlier silver/red override had higher specificity than the common title styling. */
+.studio-pedal-strip .real-pedal:not(.preview-pedal).finish-silver-red strong{
+ background:transparent!important;border:0!important;box-shadow:none!important
+}
