@@ -407,3 +407,59 @@ html[data-hardware]:not([data-hardware=""]) .studio-home .rack-fold .rack-expand
 }
 html[data-hardware]:not([data-hardware=""]) .studio-home .rack-fold .mpa-home>summary{background:#121415!important;border:0!important}
 html[data-hardware]:not([data-hardware=""]) .studio-home .rack-fold .mpa-face{background:repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 3px),linear-gradient(#333436,#191a1b 22%,#151617)!important;border-color:#616365!important;color:#dfdfd9!important}
+
+/* One Portastudio-inspired eight-track session surface. */
+.recorder-fold>summary .console-format{display:block;color:#b8ae8b;font:700 8px/1.1 ui-monospace,monospace;letter-spacing:.14em;margin-top:2px}
+.recorder-console .session-console{padding:9px;display:grid;gap:8px;min-width:0}
+.session-console .session-top,.session-console .session-screen-label,.session-console .session-clock{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.session-console .session-top{font:700 11px/1.1 system-ui,sans-serif;letter-spacing:.13em;color:#d9c99f}
+.session-console .session-top>span{font:700 11px/1 ui-monospace,monospace;letter-spacing:0;color:#e0c68c;background:#111b15;border:1px solid #59644e;border-radius:3px;padding:5px 6px}
+.session-console .session-screen{min-width:0;display:grid;gap:5px;padding:8px;background:linear-gradient(180deg,#101811,#151f17);border:1px solid #657158;border-radius:5px;box-shadow:inset 0 2px 5px #000b}
+.session-console .session-screen-label{font:600 9px/1 ui-monospace,monospace;letter-spacing:.11em;color:#9eac91}
+.session-console [data-session-mode]{color:#d9bf83}
+.session-console[data-mix-phase=recording] [data-session-mode]{color:#ee806c;text-shadow:0 0 6px #ee806c88}
+.session-console canvas.session-master-wave,.session-console canvas.session-track-wave{display:block;width:100%;height:70px;border-radius:3px;cursor:pointer;background:#101b15;border:1px solid #354438}
+.session-console canvas.session-track-wave{height:28px}
+.session-console .session-clock output{font:700 13px/1.2 ui-monospace,monospace;letter-spacing:.04em;color:#ddc087}
+.session-console .session-seek{display:block;width:100%;min-height:16px;height:16px;padding:0;margin:0;accent-color:#c3a96c}
+.session-console .session-markers{display:flex;gap:4px;flex-wrap:wrap}
+.session-console .session-markers:empty{display:none}
+.session-console .session-markers button{padding:3px 5px;min-height:25px;margin:0;background:#2d382b;border:1px solid #667254;border-radius:3px;color:#e2c791;font:600 10px/1.1 system-ui,sans-serif}
+.session-console .session-transport{grid-template-columns:minmax(0,1.7fr) repeat(4,minmax(0,1fr));gap:4px;padding:0}
+.session-console .session-transport button{min-width:0;min-height:42px;padding:4px 2px;font-size:13px}
+.session-console #layer-overdub{font:700 11px/1.1 system-ui,sans-serif;white-space:nowrap}
+.session-console #layer-overdub b{font:inherit}
+.recorder-console .session-console[data-mix-phase=recording] .session-transport{grid-template-columns:1fr}
+.recorder-console .session-console[data-mix-phase=recording] .session-transport [data-session-skip]{display:none}
+.session-console .session-utility{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;align-items:center}
+.session-console .session-utility .lodge-controls{display:contents!important}
+.session-console .session-utility .lodge-controls>div{margin:0;padding:0;min-width:0}
+.recorder-console .session-console .session-utility button{box-sizing:border-box;width:100%;min-width:0;height:36px;min-height:36px;margin:0;padding:2px;border:1px solid #697565;border-radius:4px;background:linear-gradient(#414b3e,#293329);box-shadow:inset 0 1px #ffffff1f,0 2px 2px #0006;color:#e2d3aa;font:600 10px/1.1 system-ui,sans-serif}
+.session-console .session-utility [aria-pressed=true]{background:#646035!important;color:#ffe5a4!important}
+.session-console .mix-hint{margin:0;font:500 10px/1.3 system-ui,sans-serif;text-transform:none;letter-spacing:0}
+.session-console .mix-tracks{gap:5px}
+.session-console .mix-track{padding:6px 7px;gap:5px;border-left-color:var(--track-accent);min-width:0}
+.session-console .mix-track.is-armed{border-color:#b47767;box-shadow:inset 0 0 7px #b45c3320}
+.session-console .mix-track.is-muted{opacity:1}
+.session-console .mix-track.is-muted .session-track-wave{opacity:.45}
+.session-console .mix-track-header{gap:5px}
+.session-console .session-track-title{min-width:0;flex:1;display:grid;gap:2px}
+.session-console .session-track-title strong{font:700 13px/1.15 system-ui,sans-serif;color:#eee6d6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.session-console .session-track-title small{font:500 10px/1.1 system-ui,sans-serif;color:#aeb8a5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.session-console .session-rename,.session-console .session-arm{min-width:30px;min-height:30px;padding:4px 6px;margin:0;border:1px solid #687465;border-radius:3px;color:#cbd1c3;background:linear-gradient(#414941,#25302a);font:700 10px/1 system-ui,sans-serif}
+.session-console .session-arm{color:#cb9589;white-space:nowrap}
+.session-console .session-arm[aria-pressed=true]{background:linear-gradient(#7d4438,#4c2724);color:#ffe2ce;border-color:#d28b75;box-shadow:0 0 8px #b86c4b55}
+.session-console .empty-track{background:#202923;border-left-color:#566056;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+.session-console .empty-track .mix-track-header{grid-column:1/-1}
+.session-console .empty-track .session-track-title strong{color:#a8b0a0;font-weight:500}
+.session-console .session-assignment{display:block;min-width:0;margin:0;padding:0}
+.session-console .empty-track .session-assignment{grid-column:1/-1}
+.session-console .session-assignment select{display:block;width:100%;min-width:0;min-height:28px;margin:0;padding:3px 6px;background:#18221b;border:1px solid #52614f;border-radius:3px;color:#bdc7b4;font:500 10px/1.1 system-ui,sans-serif}
+.session-console .session-assignment .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.session-console .live-record-wave:not([hidden]){width:100%;height:36px;border:1px solid #824d3d;border-radius:3px;background:#161b17}
+.session-console .live-record-wave[hidden]{display:none!important}
+@media(min-width:650px){.session-console .mix-tracks{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.session-console canvas.session-master-wave{height:95px}.session-console .empty-track{min-height:63px}}
+@media(max-width:350px){.recorder-console .session-console{padding:5px}.session-console #layer-overdub{font-size:10px}.session-console .session-utility button{font-size:9px}}
+
+.session-console button.session-track-title{align-items:start;text-align:left;border:0;background:none;box-shadow:none;padding:2px 0;margin:0;border-radius:0;min-height:30px;min-width:0}
+.session-console button.session-track-title:focus-visible{outline:1px solid #d6bd82;outline-offset:2px}
