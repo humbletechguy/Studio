@@ -299,3 +299,111 @@
  .amp-module[data-amp-card="ac30"] .ac30-channel button,.amp-module[data-amp-card="ac30"] .vox-reset{font-size:9px;padding-inline:4px}
  .amp-module[data-amp-card="ac30"] .ac30-dial>span{font-size:8px}
 }
+
+/* Rack faceplate previews: individual chassis, 1U units and a 2U preamp.
+   Controls in these summaries are visual; the expandable panels retain the settings. */
+.studio-home .rack-fold{border-color:#65696b;border-radius:5px;box-shadow:0 5px 12px #0009}
+.studio-home .rack-fold[open]>summary{min-height:35px;padding:5px 12px;background:linear-gradient(#35393b,#242729);border-bottom:1px solid #08090a}
+html[data-wood] .studio-home .rack-fold .oak-rack,.studio-home .rack-fold .oak-rack{
+ padding:4px 12px!important;gap:1px!important;background:linear-gradient(90deg,#101213 0 3px,#3b3d3e 3px 5px,#181a1b 5px 12px,#080909 12px calc(100% - 12px),#181a1b calc(100% - 12px) calc(100% - 5px),#3b3d3e calc(100% - 5px) calc(100% - 3px),#101213 calc(100% - 3px))!important
+}
+.studio-home .rack-fold .oak-rack>*:before,.studio-home .rack-fold .oak-rack>*:after{
+ top:50%;transform:translateY(-50%);width:7px;height:7px;background:linear-gradient(135deg,transparent 42%,#252728 43% 56%,transparent 57%),radial-gradient(circle at 35% 25%,#a4a6a5,#55595a 65%,#171819);box-shadow:0 1px 1px #000,0 0 0 1px #111
+}
+.studio-home .rack-fold .real-rack-face{
+ box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr);gap:3px;min-height:58px;
+ padding:4px 6px 5px;margin:0;border:1px solid #616365!important;border-radius:1px;
+ background:repeating-linear-gradient(0deg,#ffffff04 0 1px,transparent 1px 3px),linear-gradient(180deg,#303335,#202324 15%,#181a1b 85%,#101112)!important;
+ color:#dfdfd9!important;box-shadow:inset 0 1px #ffffff17,inset 0 -1px #000,0 1px 1px #000;
+ font-family:Arial,system-ui,sans-serif;position:relative;min-width:0
+}
+.studio-home .rack-fold summary.real-rack-face:before,.studio-home .rack-fold summary.real-rack-face:after{display:none}
+.studio-home .rack-fold .rack-face-name{
+ display:flex;align-items:center;gap:5px;min-width:0;height:13px;line-height:1;color:#e5e3dc;letter-spacing:.025em;text-transform:uppercase
+}
+.studio-home .rack-fold .rack-face-name>b{font:700 9px/1 Arial,sans-serif;white-space:nowrap}
+.studio-home .rack-fold .rack-face-name strong{font-size:11px;letter-spacing:.01em}
+.studio-home .rack-fold .rack-face-name>small{font:500 6px/1 Arial,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#b0b0a9;flex:1}
+.studio-home .rack-fold .rack-face-name .rack-open{margin-left:auto;font-size:14px;line-height:1;color:#c4c7c3}
+.studio-home .rack-fold .rack-face-name .art-rack-logo{font:italic 900 13px/.9 Arial,sans-serif;color:#ddd;letter-spacing:-.08em}
+.studio-home .rack-fold .rack-rotary{
+ display:block;position:relative;width:13px;height:13px;min-width:0;border-radius:50%;border:1px solid #777b7b;
+ background:conic-gradient(from 0deg,#5a5d5d,#212425 90deg,#080a0a 180deg,#424748 265deg,#5a5d5d);
+ box-shadow:0 1px 2px #000,inset 0 1px #ffffff26
+}
+.studio-home .rack-fold .rack-rotary:after{content:'';position:absolute;width:1px;height:5px;top:1px;left:calc(50% - .5px);background:#e6e4d7}
+.studio-home .rack-fold .rack-rocker{display:block;width:7px;height:12px;border:1px solid #5d6060;background:linear-gradient(#3c4041,#232526 48%,#0b0d0e 49%);border-radius:1px;box-shadow:0 1px 1px #000}
+.studio-home .rack-fold .rack-power{width:5px;height:5px}
+.studio-home .rack-fold .umc-face-controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:5px;align-items:end}
+.studio-home .rack-fold .umc-inputs{display:flex;gap:3px}
+.studio-home .rack-fold .umc-inputs>span,.studio-home .rack-fold .umc-monitor-bank>span{display:grid;justify-items:center;align-content:center;gap:2px;min-width:0}
+.studio-home .rack-fold .umc-inputs>span>i{
+ width:19px;height:19px;border:1px solid #838787;box-sizing:border-box;border-radius:50%;
+ background:radial-gradient(circle at 35% 38%,#070909 0 7%,transparent 10%),radial-gradient(circle at 65% 38%,#070909 0 7%,transparent 10%),radial-gradient(circle at 50% 67%,#070909 0 7%,transparent 10%),radial-gradient(circle,#151819 0 31%,#515556 33% 38%,#242728 40% 57%,#080a0a 59% 73%,#808485 74% 82%,#282b2b 84%);box-shadow:0 1px 2px #000
+}
+.studio-home .rack-fold .umc-inputs small,.studio-home .rack-fold .umc-monitor-bank small,.studio-home .rack-fold .umc-gains small{font:600 5.5px/1 Arial,sans-serif;letter-spacing:0;color:#d1d3cf;white-space:nowrap}
+.studio-home .rack-fold .umc-gains{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:1px;min-width:0}
+.studio-home .rack-fold .umc-gains>span{display:grid;justify-items:center;gap:2px;min-width:0;border-left:1px solid #a0a4a21b}
+.studio-home .rack-fold .umc-gains .rack-rotary{width:11px;height:11px;max-width:100%}
+.studio-home .rack-fold .rack-signal-pair,.studio-home .rack-fold .rack-switch-pair{display:flex;gap:2px}
+.studio-home .rack-fold .rack-signal-pair i{width:3px;height:3px;border:0;border-radius:50%;background:#2e613e;box-shadow:inset 0 1px #0008}
+.studio-home .rack-fold .rack-signal-pair i:first-child{background:#68352d}
+.studio-home .rack-fold .rack-switch-pair i{width:3px;height:3px;border:0;border-radius:0;background:#b4b6b0;box-shadow:0 1px #000}
+.studio-home .rack-fold .umc-monitor-bank{display:flex;align-items:center;gap:4px;border-left:1px solid #737778;padding-left:4px}
+.studio-home .rack-fold .umc-monitor-bank .rack-rotary{width:12px;height:12px}
+.studio-home .rack-fold .umc-phones{grid-template-columns:repeat(2,1fr)}
+.studio-home .rack-fold .umc-phones i{width:6px;height:6px;border:1px solid #999;border-radius:50%;background:#090b0b}
+.studio-home .rack-fold .umc-phones small{grid-column:1/-1}
+.studio-home .rack-fold .umc-power-block{gap:3px}
+.studio-home .rack-fold .mpa-home>summary{min-height:0!important;background:#121415!important;border:0!important;box-shadow:none;padding:0!important}
+.studio-home .rack-fold .mpa-home>summary:before,.studio-home .rack-fold .mpa-home>summary:after{display:none}
+.studio-home .rack-fold .mpa-face{min-height:111px;padding:4px 7px 5px;gap:3px;background:repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 3px),linear-gradient(#333436,#191a1b 22%,#151617)!important}
+.studio-home .rack-fold .mpa-rack-channels{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:0}
+.studio-home .rack-fold .mpa-rack-channel{display:grid;gap:2px;min-width:0}
+.studio-home .rack-fold .mpa-rack-channel+section{border-left:1px solid #a0a0a054;padding-left:8px}
+.studio-home .rack-fold .mpa-channel-label{text-align:center;font:700 7px/1.05 Arial,sans-serif;letter-spacing:.08em;color:#dbd6c8}
+.studio-home .rack-fold .mpa-rack-meter{display:flex;align-items:center;justify-content:center;gap:4px;min-width:0}
+.studio-home .rack-fold .mpa-rack-meter .lodge-meter{flex:0 1 93px;min-width:0}
+.studio-home .rack-fold .mpa-rack-meter .lodge-meter svg{width:100%;height:auto;max-height:48px;border:1px solid #8a8474;border-radius:2px;box-shadow:inset 0 0 5px #0008,0 0 4px #d2a25145}
+.studio-home .rack-fold .mpa-rack-meter .lodge-meter small{display:block;font:500 6px/1.15 Arial,sans-serif;margin-top:1px;color:#bdb4a2}
+.studio-home .rack-fold .mpa-leds{width:5px;gap:2px;flex:none}
+.studio-home .rack-fold .mpa-leds i{height:3px}
+.studio-home .rack-fold .mpa-mini-controls{display:flex;justify-content:space-evenly;gap:2px}
+.studio-home .rack-fold .mpa-mini-controls>span{display:grid;justify-items:center;gap:2px}
+.studio-home .rack-fold .mpa-mini-controls .rack-rotary{width:15px;height:15px}
+.studio-home .rack-fold .mpa-mini-controls small{font:600 6px/1 Arial,sans-serif;color:#d2c9b6}
+.studio-home .rack-fold .mpa-rack-bottom{display:flex;justify-content:space-between;padding:0 14px 0 0;font:500 5.5px/1 Arial,sans-serif;color:#b9bab4;letter-spacing:.025em}
+.studio-home .rack-fold .mpa-home>summary>.rack-open{right:6px;bottom:3px;font-size:13px}
+.studio-home .rack-fold .eq-rack-face{border-top:2px solid #615b72!important;border-bottom:2px solid #615b72!important}
+.studio-home .rack-fold .eq-rack-banks{display:grid;grid-template-columns:1fr 1fr auto;gap:5px;align-items:center;min-width:0}
+.studio-home .rack-fold .eq-rack-bank{display:grid;grid-template-columns:1fr auto;gap:1px 3px;min-width:0;align-items:center}
+.studio-home .rack-fold .eq-rack-bank+.eq-rack-bank{border-left:1px solid #77758a;padding-left:4px}
+.studio-home .rack-fold .eq-rack-channel{grid-column:1/-1;text-align:center;font:650 6px/1 Arial,sans-serif;color:#d8d8d2}
+.studio-home .rack-fold .eq-rack-sliders{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:1px;min-width:0;height:24px;align-items:center;background:linear-gradient(transparent 46%,#80858b55 47% 52%,transparent 53%)}
+.studio-home .rack-fold .eq-rack-sliders>i{position:relative;width:2px;height:22px;background:#080909;box-shadow:1px 0 #6c6d6d66;margin:auto;border-radius:1px}
+.studio-home .rack-fold .eq-rack-sliders>i:after{content:'';position:absolute;top:9px;left:50%;transform:translateX(-50%);width:5px;height:4px;border-radius:1px;background:linear-gradient(#e3e2d9,#9e9e96);box-shadow:0 1px 1px #000}
+.studio-home .rack-fold .eq-rack-level,.studio-home .rack-fold .eq-rack-power{display:grid;justify-items:center;gap:2px}
+.studio-home .rack-fold .eq-rack-level .rack-rotary{width:10px;height:10px}
+.studio-home .rack-fold .eq-rack-level small{font:500 5px/1 Arial,sans-serif;color:#b9bbb4}
+.studio-home .rack-fold .patch-rack-face{
+ background:repeating-linear-gradient(0deg,#fff4 0 1px,#00000006 1px 2px),linear-gradient(#c5c7c5,#9fa4a3 62%,#8a8e8d)!important;color:#202323!important;border-color:#969a99!important
+}
+.studio-home .rack-fold .patch-rack-face .rack-face-name,.studio-home .rack-fold .patch-rack-face .rack-face-name>small,.studio-home .rack-fold .patch-rack-face .rack-open{color:#252827}
+.studio-home .rack-fold .patch-rack-jacks{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:1px;align-items:center;min-width:0}
+.studio-home .rack-fold .patch-rack-jacks>span{display:grid;justify-items:center;gap:3px;border-left:1px solid #5557;min-width:0}
+.studio-home .rack-fold .patch-rack-jacks small{font:600 6px/1 Arial,sans-serif;color:#252a2a}
+.studio-home .rack-fold .patch-rack-jacks i{width:8px;height:8px;max-width:100%;box-sizing:border-box;border-radius:50%;border:1px solid #484c4c;background:radial-gradient(circle,#090b0b 0 42%,#353737 45% 56%,#c5c6c2 59% 76%,#727677 78%);box-shadow:0 1px #eee8}
+@media(min-width:650px){.studio-home .rack-fold .real-rack-face{min-height:74px;padding:6px 12px}.studio-home .rack-fold .mpa-face{min-height:145px}.studio-home .rack-fold .rack-face-name>b{font-size:12px}.studio-home .rack-fold .rack-face-name strong{font-size:14px}.studio-home .rack-fold .rack-face-name>small{font-size:8px}.studio-home .rack-fold .mpa-rack-meter .lodge-meter{flex-basis:125px}.studio-home .rack-fold .mpa-rack-meter .lodge-meter svg{max-height:63px}.studio-home .rack-fold .patch-rack-jacks i{width:12px;height:12px}.studio-home .rack-fold .eq-rack-sliders>i:after{width:7px}}
+@media(max-width:350px){.studio-home .rack-fold .real-rack-face{padding-inline:4px}.studio-home .rack-fold .umc-face-controls{gap:3px}.studio-home .rack-fold .umc-inputs>span>i{width:16px;height:16px}.studio-home .rack-fold .umc-monitor-bank{gap:2px;padding-left:2px}.studio-home .rack-fold .umc-monitor-bank .rack-rotary{width:10px;height:10px}.studio-home .rack-fold .umc-gains .rack-rotary{width:9px;height:9px}.studio-home .rack-fold .eq-rack-sliders>i:after{width:4px}.studio-home .rack-fold .patch-rack-jacks small{font-size:5px}}
+
+/* Branded rack faces keep their individual finishes with every studio theme. */
+html[data-hardware]:not([data-hardware=""]) .studio-home .rack-fold .rack-expand>summary.real-rack-face{
+ background:repeating-linear-gradient(0deg,#ffffff04 0 1px,transparent 1px 3px),linear-gradient(180deg,#303335,#202324 15%,#181a1b 85%,#101112)!important;
+ border-color:#616365!important;color:#dfdfd9!important
+}
+html[data-hardware]:not([data-hardware=""]) .studio-home .rack-fold .rack-expand>summary.patch-rack-face{
+ background:repeating-linear-gradient(0deg,#ffffff28 0 1px,#00000006 1px 2px),linear-gradient(#c5c7c5,#9fa4a3 62%,#8a8e8d)!important;
+ border-color:#969a99!important;color:#202323!important
+}
+html[data-hardware]:not([data-hardware=""]) .studio-home .rack-fold .mpa-home>summary{background:#121415!important;border:0!important}
+html[data-hardware]:not([data-hardware=""]) .studio-home .rack-fold .mpa-face{background:repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 3px),linear-gradient(#333436,#191a1b 22%,#151617)!important;border-color:#616365!important;color:#dfdfd9!important}
