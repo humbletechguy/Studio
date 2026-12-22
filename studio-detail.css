@@ -621,3 +621,82 @@ html[data-wood=""] .studio-home .unified-console,html:not([data-wood]) .studio-h
 .studio-home .amp-finish-sansamp .ac30-footer button{background:linear-gradient(#323528,#21261c);border-color:#756639;color:#dfc780}
 .studio-home .amp-finish-sansamp .ac30-grille{height:5px;background:linear-gradient(#20251c,#141810);border:0}
 @media(max-width:350px){.studio-home .amp-finish-sansamp .amp-flex-groups{grid-template-columns:1fr}.studio-home .amp-finish-sansamp .ac30-group+.ac30-group{border-left:0;border-top:1px solid #a38b4c55}}
+
+/* Compact manual-recall panels. The rack face remains the hardware overview. */
+.studio-home .rack-detail{padding:7px;background:#202522}
+.rack-detail-tools{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin:0 0 6px}
+.rack-detail-tools button{font:600 11px/1.2 system-ui,sans-serif;min-height:32px;padding:5px 9px}
+.rack-detail-tools .motion-opt-in{margin-right:auto}
+.studio-home .rack-detail .rack-umc-editor,.studio-home .rack-detail .rack-mpa-editor{padding:9px!important;border:1px solid #555d59;border-radius:5px;background:linear-gradient(145deg,#303635,#1c2120 65%,#151918)!important;box-shadow:inset 0 1px #ffffff19}
+.rack-editor-caption{display:flex;align-items:center;justify-content:space-between;gap:5px;color:#dec28b;font:650 11px/1.25 system-ui,sans-serif;padding:0 0 7px}
+.rack-editor-caption span{font:400 10px/1.25 system-ui,sans-serif;color:#b6b8af}
+.umc-channel-bank{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;border:1px solid #111513;background:#151917;padding:4px;border-radius:4px;box-shadow:inset 0 2px 3px #0007}
+.umc-channel-bank button{display:grid;justify-items:center;gap:4px;min-width:0;min-height:42px;padding:4px 0;color:#c0c4b7;background:linear-gradient(#3d443e,#252b26);border:1px solid #555e53;border-radius:3px;box-shadow:inset 0 1px #ffffff13}
+.umc-channel-bank b{font:700 12px/1 ui-monospace,monospace}
+.umc-channel-bank small{font:500 8px/1 system-ui,sans-serif;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;color:#b4b6a8}
+.umc-channel-bank button[aria-pressed=true]{color:#f4d598;border-color:#b49a60;background:linear-gradient(#5b5340,#343024);box-shadow:inset 0 1px #ddc79738}
+.umc-channel-bank button[aria-pressed=true] small{color:#f1d59c}
+.umc-selected-strip{padding:8px 0 4px;border-bottom:1px solid #52564a}
+.umc-selected-strip[hidden]{display:none!important}
+.umc-selected-strip h4,.mpa-compact-channel h4{margin:0 0 5px;color:#d9bf85;font:700 10px/1.3 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.umc-selected-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:7px}
+.rack-umc-editor .eq-control{min-width:0;position:relative;display:grid;justify-items:center;align-content:start;gap:5px;margin:0;font-size:11px;color:#ddd9cd}
+.rack-umc-editor .eq-rotary input[type=range]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.rack-umc-editor .eq-knob{width:40px;height:40px;touch-action:none;cursor:ns-resize}
+.rack-umc-editor .eq-rotary:focus-within .eq-knob{outline:2px solid #d8ba7b}
+.rack-umc-editor .eq-control select{width:100%;min-width:0;min-height:37px;font-size:12px;padding:4px;background:#191e1a}
+.rack-umc-editor .eq-control output{font-size:10px;color:#d4bc8d}
+.rack-umc-editor .umc-monitor summary,.umc-assignments summary,.mpa-matrix summary,.patch-snapshots summary{padding:8px 2px;color:#cbb98d;font:600 11px/1.3 system-ui,sans-serif;cursor:pointer}
+.rack-umc-editor .umc-monitor .device-controls{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.umc-assignments{padding:2px 5px}
+.rack-mpa-editor .mpa-compact-channel{border-top:1px solid #55564c;padding:8px 0 7px}
+.rack-mpa-editor .mpa-compact-knobs,.rack-mpa-editor .mpa-compact-switches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.rack-mpa-editor .mpa-compact-switches{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:8px;align-items:start}
+.rack-mpa-editor .mpa-matrix .mpa-compact-switches{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0}
+.rack-mpa-editor .eq-control{margin:0;gap:4px;text-align:center}
+.rack-mpa-editor .eq-control>span:first-child{min-height:25px;display:grid;align-items:center;font-size:10px;line-height:1.15;overflow-wrap:anywhere}
+.rack-mpa-editor .eq-control .eq-knob{width:37px;height:37px}
+.rack-mpa-editor .mpa-rocker{width:34px;min-height:28px;height:28px}
+.rack-mpa-editor .mpa-switch output{font-size:9px;line-height:1.2;overflow-wrap:anywhere;color:#c7b78f}
+.rack-mpa-editor .mpa-switch:focus-within .mpa-rocker{outline:2px solid #d8ba7b}
+.rack-mpa-editor .mpa-matrix{border-top:1px solid #55564c}
+@media(min-width:650px){.rack-mpa-editor .mpa-compact-channel{display:grid;grid-template-columns:90px 1fr 1.2fr;align-items:center;gap:8px}.rack-mpa-editor .mpa-compact-switches{margin-top:0}}
+
+/* A track and its assigned recording are distinct; only the selected strip opens. */
+.studio-home .session-console .mix-track:not(.is-selected)>:not(.mix-track-header){display:none!important}
+.studio-home .session-console .mix-track:not(.is-selected){display:block;min-height:0;padding:5px 7px}
+.studio-home .session-console .mix-track.is-selected{display:grid;border-color:#9f956e;box-shadow:inset 0 1px #ffffff18,0 3px 7px #0006}
+.studio-home .session-console .mix-track.is-selected.is-armed{border-color:#bd7964}
+.studio-home .session-console .mix-track:not(.is-selected) .session-rename{display:none}
+.studio-home .session-console .mix-track .session-track-title strong{color:#efe6d3}
+.studio-home .session-console .mix-track .session-track-title small{font-size:10px}
+.studio-home .session-console .mix-track:not(.is-selected).is-muted .session-track-title small:after{content:' · MUTED';color:#d69179}
+.studio-home .session-console .mix-track:not(.is-selected) .session-arm{min-height:34px}
+.studio-home .session-console .mix-track.is-selected .mix-track-header{margin-bottom:3px}
+
+/* Patchbay: four complete bays, with banking and snapshots out of the way. */
+.studio-home .patch-compact .patch-title{display:none}
+.studio-home .patch-compact .patch-toolbar{justify-content:space-between;margin:0 0 6px}
+.patch-compact .patch-bank-select{max-width:48%;width:auto;min-height:34px;padding:4px 8px;color:#e3d7bb;font-size:12px}
+.studio-home .patch-compact .patch-scroll{container-type:inline-size}
+@supports(width:1cqw){.studio-home .patch-compact .patch{grid-template-columns:repeat(24,calc((100cqw - 17px)/4));gap:3px;padding:4px}}
+.studio-home .patch-compact .patch-label{min-height:52px}
+.studio-home .patch-compact .patch-label .label{font-size:10px;line-height:1.15;overflow-wrap:normal;hyphens:auto}
+.studio-home .patch-compact .patch-jack-row{min-height:35px}
+.studio-home .patch-compact .patch-channel{padding:3px 2px}
+.studio-home .patch-compact .patch-help{font-size:10px;line-height:1.4;margin:5px 0}
+.studio-home .patch-compact .patch-cables .listitem{min-height:0;margin:3px 0;padding:4px 5px;gap:5px}
+.studio-home .patch-compact .patch-cables button{min-height:31px;font-size:11px;padding:4px 7px}
+.studio-home .patch-compact .patch-snapshots{border-top:1px solid #4e5648;margin-top:7px}
+.patch-snapshot-actions{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:6px}
+.patch-snapshot-actions button{min-height:36px;font-size:11px;padding:4px 7px}
+.patch-snapshot-actions .patch-recall{min-width:0;margin:0!important}
+.patch-snapshot-actions select{max-width:100%;min-width:0}
+
+/* Utility controls step back from the playable drum pads and amp faceplates. */
+.studio-home .drum-machine .drum-controls{gap:5px;margin-top:6px}
+.studio-home .drum-machine .drum-controls button{min-height:34px;font-size:11px;background:linear-gradient(#343b32,#252b24);border-color:#555e50;box-shadow:inset 0 1px #ffffff10,0 2px #121711}
+.studio-home .drum-machine .drum-editors{margin-top:5px}
+.studio-home .drum-machine .drum-editors .drum-editor>summary{min-height:30px;padding:5px 3px;font-size:11px}
+.studio-home .amp-finish-vox:has(.vox-pilot-light) .ac30-group h3{letter-spacing:.12em}
+.studio-home .amp-finish-vox:has(.vox-pilot-light) .ac30-grille{height:29px}
