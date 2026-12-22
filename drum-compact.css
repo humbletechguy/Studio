@@ -1,7 +1,7 @@
 /* Drum machine: compact, touch-friendly layout for the songwriting desk. */
 .studio-home .drum-machine{padding:7px 9px 9px}
-.studio-home .drum-machine>summary{padding:5px 3px 8px;font-size:19px;letter-spacing:.02em}
-.studio-home .drum-machine>summary small{display:none}
+.studio-home .drum-machine>.module-heading{padding:5px 3px 8px;font-size:19px;letter-spacing:.02em}
+.studio-home .drum-machine>.module-heading small{display:none}
 .studio-home .drum-face{min-width:0}
 .studio-home .drum-lcd{min-height:42px;box-sizing:border-box;padding:4px 9px;border-width:2px}
 .studio-home .drum-lcd label{margin:0;gap:6px}
