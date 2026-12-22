@@ -953,3 +953,16 @@ html .studio-home .rack-fold .patch-compact{background:repeating-linear-gradient
 .studio-home .amp-finish-vox:has(.vox-pilot-light)>.module-heading{grid-template-columns:minmax(0,1fr) auto 32px}
 .studio-home .amp-finish-vox:has(.vox-pilot-light)>.module-heading .ac30-chevron{grid-column:3;grid-row:1}
 @media(max-width:340px){.studio-home .recorder-fold[data-compact=true]>.console-quick-transport{gap:4px;padding-inline:7px}.studio-home .console-quick-transport .console-quick-clock{padding-inline:5px}}
+
+/* Compact board stays a horizontal hardware preview; open board is three across. */
+.studio-home .studio-pedal-strip[data-compact=true]>.module-heading>.home-pedal-menu{display:none!important}
+.studio-home .studio-pedal-strip[data-compact=true]>.module-heading>.module-toggle{margin-left:auto}
+.studio-home .studio-pedal-strip[data-compact=false]>.real-board{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px;align-items:stretch;justify-items:center;overflow:visible;scroll-snap-type:none;background:repeating-linear-gradient(0deg,#111512 0 4px,#252a23 4px 6px,#171b16 6px 9px);padding:12px 9px 17px!important}
+.studio-home .studio-pedal-strip[data-compact=false]>.real-board>.real-pedal:not(.preview-pedal){width:100%;max-width:164px;min-width:0;max-height:none;height:146px;zoom:1;scroll-snap-align:none;justify-self:center;--mini-knob:clamp(13px,4.5vw,20px)}
+.studio-home .studio-pedal-strip[data-compact=false]>.real-board>.real-pedal:not(.preview-pedal).dl4 .pedal-dials,.studio-home .studio-pedal-strip[data-compact=false]>.real-board>.real-pedal:not(.preview-pedal).finish-sansamp .pedal-dials{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.studio-home .studio-pedal-strip[data-compact=false]>.real-board>.real-pedal:not(.preview-pedal).finish-black-eq .pedal-dials,.studio-home .studio-pedal-strip[data-compact=false]>.real-board>.real-pedal:not(.preview-pedal).finish-beige-eq .pedal-dials{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+.studio-home .studio-pedal-strip[data-compact=false]>.real-board>.real-pedal:not(.preview-pedal) strong{overflow-wrap:anywhere}
+.studio-home .studio-pedal-strip[data-compact=false] .home-pedal-choices{overscroll-behavior:contain;max-height:min(53vh,400px);overflow-y:auto}
+.studio-home .home-pedal-choices input{flex:none}
+.studio-home .pedalboard-empty{grid-column:1/-1;width:100%;margin:0;color:#bfb6a0;text-align:center;padding:12px;font-size:12px}
+@media(max-width:365px){.studio-home .studio-pedal-strip[data-compact=false]>.real-board{gap:10px 6px;padding-inline:6px!important}.studio-home .studio-pedal-strip[data-compact=false]>.real-board>.real-pedal:not(.preview-pedal){height:136px;--mini-knob:14px}}
