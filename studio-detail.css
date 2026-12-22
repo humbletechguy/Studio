@@ -910,3 +910,29 @@ html .studio-home .rack-fold .patch-compact{background:repeating-linear-gradient
 .studio-home .recorder-fold[data-compact=true] .session-master-wave{height:74px!important}
 .studio-home .home-pedal-menu .home-pedal-choices label{display:flex;align-items:center;gap:7px;min-height:36px;padding:4px 3px}
 .home-pedal-dialog{width:min(100%,520px);min-width:0}.home-pedal-dialog .virtual-device{margin:0}.home-pedal-dialog .desk-menu-header{margin-bottom:8px}
+
+/* A collapsed Console is a recording shortcut; the full transport stays inside. */
+.studio-home .recorder-fold[data-compact=true]>.recorder-console{display:none!important}
+.studio-home .recorder-fold[data-compact=true]>.module-heading .console-format{display:none!important}
+.studio-home .console-quick-record{display:none}
+.studio-home .recorder-fold[data-compact=true] .console-quick-record{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:34px;padding:4px 9px;border:1px solid #875e50;border-radius:4px;background:linear-gradient(#50362e,#30221d);color:#efd2bc;font:600 12px/1 system-ui,sans-serif;box-shadow:inset 0 1px #ffc8aa25,0 1px 2px #0008}
+.studio-home .console-quick-record>span:first-child{color:#ec8873;font-size:14px}
+.studio-home .console-quick-record.recording{border-color:#f09579;background:linear-gradient(#814633,#482720);color:#fff4e5}
+.studio-home .console-quick-record:disabled{opacity:.55}
+.studio-home .recorder-fold>.module-heading{min-height:48px;align-items:center}
+.studio-home .rack-fold>.module-heading{display:flex;align-items:center;min-height:45px;cursor:default}
+.studio-home .rack-fold>.module-heading:before,.studio-home .rack-fold>.module-heading:after{content:none!important;display:none!important}
+.studio-home .rack-fold .rack-wordmark,.studio-home .studio-pedal-strip .pedalboard-wordmark,.studio-home .drum-machine>.module-heading .drum-brand{color:#eee1c7;font:italic 750 clamp(23px,6.6vw,29px)/.95 system-ui,sans-serif;letter-spacing:-.065em;text-shadow:0 1px #050806}
+.studio-home .drum-machine>.module-heading .drum-brand small{font:500 9px/1 ui-monospace,monospace;letter-spacing:.12em}
+.studio-home .drum-machine>.module-heading .drum-brand{white-space:normal}
+.studio-home .rack-fold .rack-rotary{transform:rotate(var(--rack-angle,0deg));transition:transform .08s linear}
+.studio-home .rack-fold .eq-rack-sliders>i:after{top:clamp(0px,calc(var(--rack-fader-top,50%) - 2px),calc(100% - 4px))}
+.studio-home .rack-fold .patch-rack-jacks{position:relative;isolation:isolate}
+.studio-home .rack-fold .patch-rack-jacks.has-cables{padding-bottom:15px}
+.studio-home .rack-fold .patch-rack-jacks .mini-patch-cables{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
+.studio-home .rack-fold .patch-rack-jacks i[data-patched=true]{background:radial-gradient(circle,#242725 0 24%,var(--cable-color,#c9a65d) 29% 60%,#303532 65%);border-color:#232625}
+.studio-home .rack-fold .patch-rack-jacks i[data-traced=true]{box-shadow:0 0 5px var(--cable-color,#bda163)}
+.mpa-motion-row{display:flex;justify-content:flex-end;padding:5px 7px;background:#1a1e1e;border-bottom:1px solid #3b403c}
+.mpa-motion-row button{min-height:30px;padding:5px 9px;color:#e3cda4;background:linear-gradient(#343a35,#242925);border:1px solid #65685b;border-radius:3px;font:600 10px system-ui,sans-serif}
+@media(max-width:365px){.studio-home .studio-pedal-strip .pedalboard-wordmark,.studio-home .drum-machine>.module-heading .drum-brand{font-size:20px}.studio-home .drum-machine>.module-heading .drum-brand small{display:none}}
+@media(prefers-reduced-motion:reduce){.studio-home .rack-fold .rack-rotary{transition:none}}
