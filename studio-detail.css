@@ -1191,3 +1191,23 @@ html:not([data-paper]) .studio-home .writing-desk .home-lyric-paper,html[data-pa
 .studio-home :is(.amp-finish-marshall-cfx,.amp-finish-marshall-dfx)[data-compact=false] .ac30-footer{grid-column:2;display:flex;align-items:end;justify-content:end;margin:0;padding:4px 0;border:0}
 .studio-home :is(.amp-finish-marshall-cfx,.amp-finish-marshall-dfx)[data-compact=false] .ac30-footer span{display:none}
 .studio-home :is(.amp-finish-marshall-cfx,.amp-finish-marshall-dfx)[data-compact=false] .ac30-footer button{height:30px;min-height:30px;padding:3px 7px;font-size:11px;margin:0}
+
+/* Marcel's individual pedal enclosures, shared by miniature and editor */
+:is(.real-pedal,.clean-stomp).finish-mauler{background:linear-gradient(135deg,#f6f4ed,#c5c6c5 65%,#e6e5df);color:#8b171c;border-color:#96989a}
+.finish-mauler :is(.pedal-art,.stomp-art){background:repeating-linear-gradient(125deg,transparent 0 8px,#42464a22 9px 12px,transparent 13px 20px);opacity:.8}
+.finish-mauler :is(.pedal-brand,.stomp-brand){color:#a01c22;font-weight:900;letter-spacing:.13em}
+.finish-mauler :is(strong,.stomp-title){color:#8c171b;font-family:Impact,'Arial Black',sans-serif;text-transform:uppercase;letter-spacing:-.025em;text-shadow:0 1px #fff}
+.real-pedal.finish-mauler .pedal-dials{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+.real-pedal.finish-mauler .mini-dial i{width:16px;height:16px}
+.clean-stomp.finish-mauler .stomp-controls{grid-template-columns:repeat(4,minmax(0,1fr))}
+:is(.real-pedal,.clean-stomp).finish-cs400{background:linear-gradient(125deg,#77d7d1,#269e9c 55%,#147b7c);color:#122e30;border-color:#a1d8d2}
+.finish-cs400 :is(.pedal-brand,.stomp-brand){color:#163b3b;font-weight:900}
+.finish-cs400 :is(.pedal-art,.stomp-art){background:linear-gradient(0deg,#d6e5df 0 26%,#164e50 26% 29%,transparent 29%);opacity:.9}
+.finish-cs400 :is(strong,.stomp-title){color:#163638;font-family:Arial,sans-serif;font-weight:900}
+.real-pedal.finish-cs400 .pedal-dials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.clean-stomp.finish-cs400 .stomp-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+:is(.real-pedal,.clean-stomp).finish-silencer{background:linear-gradient(135deg,#42464a,#202225 65%,#35383a);color:#e2e2dc;border-color:#8c9091}
+.finish-silencer :is(.pedal-art,.stomp-art){background:repeating-linear-gradient(135deg,transparent 0 12px,#bfc2c433 13px 14px,transparent 15px 23px)}
+.finish-silencer :is(.pedal-brand,.stomp-brand){color:#ddd;font-weight:700}
+.finish-silencer :is(strong,.stomp-title){color:#e4e5e1;font-family:Impact,'Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.025em}
+.real-pedal.finish-silencer .pedal-dials,.clean-stomp.finish-silencer .stomp-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
