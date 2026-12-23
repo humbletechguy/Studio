@@ -1127,3 +1127,36 @@ html:not([data-paper]) .studio-home .writing-desk .home-lyric-paper,html[data-pa
 .studio-home .amp-finish-marshall-cfx[data-compact=true] .ac30-dial[data-amp-quick=false]{display:none}
 .studio-home .amp-finish-marshall-cfx[data-compact=true] .ac30-grille{height:26px}
 .studio-home .amp-finish-marshall-cfx[data-compact=true] .ac30-grille:after{font-size:19px}
+
+/* MG50DFX gold combo */
+
+.studio-home .amp-finish-marshall-dfx{background:repeating-linear-gradient(135deg,#27282a 0 3px,#393a3c 3px 6px,#202123 6px 9px);border:2px solid #55565a;border-radius:10px;padding:6px;box-shadow:0 5px 0 #111,0 10px 18px #0005;color:#eee}
+.studio-home .amp-finish-marshall-dfx .module-heading{background:linear-gradient(170deg,#333638,#121416);border-bottom:2px solid #aaa;border-radius:5px 5px 0 0;padding:12px;position:relative}
+.studio-home .amp-finish-marshall-dfx .ac30-model{color:#f1f1e9;font-family:Arial,sans-serif;font-weight:800;letter-spacing:.04em;text-shadow:0 1px 2px #000}
+.studio-home .amp-finish-marshall-dfx .marshall-pilot{width:8px;height:8px;background:#d75c35;border-radius:50%;box-shadow:0 0 7px #ff7545;position:absolute;right:48px;top:50%;transform:translateY(-50%)}
+.studio-home .amp-finish-marshall-dfx .ac30-panel{background:repeating-linear-gradient(0deg,#ffffff0a 0 1px,#00000008 1px 2px),linear-gradient(110deg,#c6c9ca,#f0f0ed 48%,#a6aaad);color:#202326;border:1px solid #777;padding:6px;border-radius:2px}
+.studio-home .amp-finish-marshall-dfx .ac30-channel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;width:100%}
+.studio-home .amp-finish-marshall-dfx .ac30-channel button{background:linear-gradient(#424548,#202224);color:#eee;border:1px solid #73777a;font-size:12px;min-width:0;padding:8px 2px}
+.studio-home .amp-finish-marshall-dfx .ac30-channel button[aria-pressed=true]{background:#252729;color:#fff;border-color:#303030;box-shadow:inset 0 -3px #75c66b}
+.studio-home .amp-finish-marshall-dfx .ac30-channel button[data-amp-channel^=od][aria-pressed=true]{box-shadow:inset 0 -3px #dc583c}
+.studio-home .amp-finish-marshall-dfx .ac30-groups{display:block}
+.studio-home .amp-finish-marshall-dfx .ac30-group{width:100%;border:0;border-top:1px solid #7776;padding:5px 0}
+.studio-home .amp-finish-marshall-dfx .ac30-knobs{display:flex;justify-content:space-around;gap:3px}
+.studio-home .amp-finish-marshall-dfx .ac30-dial{min-width:0;flex:1;text-align:center;color:#202326}
+.studio-home .amp-finish-marshall-dfx .ac30-dial span,.studio-home .amp-finish-marshall-dfx .ac30-dial output,.studio-home .amp-finish-marshall-dfx h3,.studio-home .amp-finish-marshall-dfx .ac30-input-level{color:#202326}
+.studio-home .amp-finish-marshall-dfx .ac30-knob{background:conic-gradient(from 25deg,#777,#e6e7e8,#8a8c8e,#f2f2ef,#777);border:3px solid #303235;box-shadow:0 2px 3px #0007;width:34px;height:34px;touch-action:none}
+.studio-home .amp-finish-marshall-dfx .ac30-knob i{background:#242424}
+.studio-home .amp-finish-marshall-dfx .amp-extra-controls select{background:#303235;color:#eee;border:1px solid #777}
+.studio-home .amp-finish-marshall-dfx .ac30-grille{display:block;height:46px;background:repeating-linear-gradient(45deg,#161718 0 1px,#292a2b 1px 2px);border:2px solid #393b3d;position:relative}
+.studio-home .amp-finish-marshall-dfx .ac30-grille:after{content:'Marshall';position:absolute;inset:0;display:grid;place-items:center;color:#f5f2e7;font-family:'Brush Script MT','Snell Roundhand',cursive;font-size:28px;font-weight:700;font-style:italic;text-shadow:1px 2px #000}
+.studio-home .amp-finish-marshall-dfx[data-compact=true] .ac30-dial[data-amp-quick=false]{display:none}
+.studio-home .amp-finish-marshall-dfx[data-compact=true] .ac30-grille{height:26px}
+.studio-home .amp-finish-marshall-dfx[data-compact=true] .ac30-grille:after{font-size:19px}
+
+.studio-home .amp-finish-marshall-dfx{background:repeating-linear-gradient(45deg,#171717 0 2px,#252525 2px 3px);border-color:#393939}
+.studio-home .amp-finish-marshall-dfx .ac30-panel{background:repeating-linear-gradient(0deg,#ffffff12 0 1px,#00000009 1px 2px),linear-gradient(110deg,#9c7b38,#e2c88a 48%,#b49652)}
+.studio-home .amp-finish-marshall-dfx .ac30-knob{background:conic-gradient(from 25deg,#96713a,#f4dfaa,#b48d4b,#f7e6b6,#96713a);border-color:#654d2c}
+.studio-home .amp-finish-marshall-dfx .ac30-channel{grid-template-columns:repeat(2,minmax(0,1fr))}
+.studio-home .amp-finish-marshall-dfx .ac30-channel button[data-amp-channel=od][aria-pressed=true]{box-shadow:inset 0 -3px #dc583c}
+.studio-home .amp-finish-marshall-dfx[data-compact=true] .ac30-group:not(:has([data-amp-quick=true])){display:none}
+.studio-home .amp-finish-marshall-dfx .ac30-grille{height:54px}
