@@ -975,3 +975,16 @@ html .studio-home .rack-fold .patch-compact{background:repeating-linear-gradient
 .studio-home .studio-pedal-strip[data-compact=false]>.real-board>.real-pedal:not(.preview-pedal) strong{font-size:11px!important;line-height:1.03!important}
 .studio-home .studio-pedal-strip[data-compact=false]>.real-board>.real-pedal:not(.preview-pedal).finish-black-eq .pedal-dials,.studio-home .studio-pedal-strip[data-compact=false]>.real-board>.real-pedal:not(.preview-pedal).finish-beige-eq .pedal-dials{gap:2px 1px!important;padding-inline:1px}
 }
+
+/* Personal rack illumination, independent of audio and hardware settings. */
+.rack-fold .rack-light-switch{margin-left:auto;display:inline-flex;align-items:center;gap:0;padding:2px;border:1px solid #77766b;border-radius:4px;background:#151716;box-shadow:inset 0 1px 3px #000;min-height:30px;color:#a9aaa0;cursor:pointer}
+.rack-light-switch span{display:grid;place-items:center;width:25px;height:23px;font:600 11px Arial,sans-serif;background:linear-gradient(#41433e,#242623)}
+.rack-light-switch[aria-checked=true] span:first-child,.rack-light-switch[aria-checked=false] span:last-child{background:#171a17;box-shadow:inset 0 2px 4px #000;color:#ddd}
+.rack-light-switch[aria-checked=true] span:first-child{color:#c9e5a2;text-shadow:0 0 5px #a5d87b}
+.studio-home .rack-fold[data-rack-lit=true] .mpa-face .vu-face{fill:#f5c978;filter:drop-shadow(0 0 3px #e7ac50)}
+.studio-home .rack-fold[data-rack-lit=true] .mpa-rack-meter .lodge-meter svg{box-shadow:inset 0 1px 5px #0008,0 0 10px #e9ab5266}
+.studio-home .rack-fold[data-rack-lit=true] .umc-rack-face .rack-power{background:#a5dc75!important;box-shadow:0 0 7px #a5dc75!important}
+.studio-home .rack-fold[data-rack-lit=true] .umc-rack-face .rack-signal-pair i:last-child{background:#80c65d;box-shadow:0 0 4px #80c65d}
+.studio-home .rack-fold[data-rack-lit=false] .mpa-face .vu-face{fill:#82765d;filter:none}
+.studio-home .rack-fold[data-rack-lit=false] .mpa-rack-meter .lodge-meter svg{box-shadow:inset 0 1px 5px #000c}
+.studio-home .rack-fold[data-rack-lit=false] :is(.rack-power,.rack-mini-light,.rack-signal-pair i,.mpa-leds i,.rack-switch-pair i){background:#343831!important;box-shadow:none!important;animation:none!important}
