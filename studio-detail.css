@@ -1179,3 +1179,15 @@ html:not([data-paper]) .studio-home .writing-desk .home-lyric-paper,html[data-pa
 .studio-home .amp-finish-yorkville50 .ac30-grille:after{content:'Yorkville';position:absolute;bottom:7px;left:50%;transform:translateX(-50%);background:#e1d8b4;color:#22658b;font:bold 10px Arial;padding:4px 7px;border:1px solid #aaa18a;box-shadow:0 1px 3px #000}
 .studio-home .amp-finish-yorkville50[data-compact=true] .ac30-grille{height:34px}
 .studio-home .amp-finish-yorkville50[data-compact=true] .ac30-grille:after{bottom:4px}
+
+/* Marshall expanded utility controls: one compact hardware strip */
+.studio-home :is(.amp-finish-marshall-cfx,.amp-finish-marshall-dfx)[data-compact=false] .ac30-panel{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;row-gap:6px;align-items:end}
+.studio-home :is(.amp-finish-marshall-cfx,.amp-finish-marshall-dfx)[data-compact=false] :is(.ac30-control-header,.ac30-groups){grid-column:1/-1}
+.studio-home :is(.amp-finish-marshall-cfx,.amp-finish-marshall-dfx)[data-compact=false] .amp-extra-controls{grid-column:1;display:grid;gap:5px;margin:0;padding:4px 0;min-width:0}
+.studio-home .amp-finish-marshall-cfx[data-compact=false] .amp-extra-controls{grid-template-columns:repeat(3,minmax(0,1fr))}
+.studio-home .amp-finish-marshall-dfx[data-compact=false] .amp-extra-controls{grid-template-columns:minmax(0,1fr)}
+.studio-home :is(.amp-finish-marshall-cfx,.amp-finish-marshall-dfx)[data-compact=false] .amp-extra-controls .ac30-input-level{min-width:0;width:100%;margin:0;font-size:9px;letter-spacing:.03em;gap:4px}
+.studio-home :is(.amp-finish-marshall-cfx,.amp-finish-marshall-dfx)[data-compact=false] .amp-extra-controls select{width:100%;min-width:0;font-size:11px;padding:4px 2px;height:30px}
+.studio-home :is(.amp-finish-marshall-cfx,.amp-finish-marshall-dfx)[data-compact=false] .ac30-footer{grid-column:2;display:flex;align-items:end;justify-content:end;margin:0;padding:4px 0;border:0}
+.studio-home :is(.amp-finish-marshall-cfx,.amp-finish-marshall-dfx)[data-compact=false] .ac30-footer span{display:none}
+.studio-home :is(.amp-finish-marshall-cfx,.amp-finish-marshall-dfx)[data-compact=false] .ac30-footer button{height:30px;min-height:30px;padding:3px 7px;font-size:11px;margin:0}
