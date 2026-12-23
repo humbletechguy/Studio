@@ -988,3 +988,22 @@ html .studio-home .rack-fold .patch-compact{background:repeating-linear-gradient
 .studio-home .rack-fold[data-rack-lit=false] .mpa-face .vu-face{fill:#82765d;filter:none}
 .studio-home .rack-fold[data-rack-lit=false] .mpa-rack-meter .lodge-meter svg{box-shadow:inset 0 1px 5px #000c}
 .studio-home .rack-fold[data-rack-lit=false] :is(.rack-power,.rack-mini-light,.rack-signal-pair i,.mpa-leds i,.rack-switch-pair i){background:#343831!important;box-shadow:none!important;animation:none!important}
+
+/* Songwriter's desk: walnut, warm paper and tactile objects. */
+html[data-wood=""] .studio-home .unified-console,html:not([data-wood]) .studio-home .unified-console{background-image:radial-gradient(ellipse at 38% 0%,#e3b87835,transparent 75%),repeating-linear-gradient(2deg,#d2a16a0b 0 1px,transparent 1px 5px),repeating-linear-gradient(-3deg,transparent 0 17px,#170b0740 18px,transparent 20px 36px),linear-gradient(110deg,#755035,#48301f 70%,#61412c)!important}
+.studio-home .unified-console{padding:10px!important}
+.studio-home .home-lyric-paper.paper-with-picker{margin:0!important;background-image:repeating-linear-gradient(to bottom,transparent 0 31px,#727e752b 31px 32px);box-shadow:0 2px 2px #d1bc83,0 4px 1px #c5ad71,0 7px 12px #0006; border-color:#c6b578}
+html:not([data-paper]) .studio-home .home-lyric-paper,html[data-paper=""] .studio-home .home-lyric-paper{background-color:#f0dfa1!important}
+.studio-home .paper-with-picker .paper-name{font-family:var(--pen-font,'Bradley Hand','Segoe Print',cursive)}
+.desk-objects{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:65px;padding:8px 12px 2px}
+.desk-objects button{position:relative;flex-shrink:0;min-height:44px;border:0;background:none;box-shadow:none;padding:0;cursor:pointer}
+.desk-real-pen{width:39%;transform:rotate(-5deg)}
+.desk-real-pen i{display:block;position:absolute;left:0;right:12px;top:17px;height:10px;border-radius:5px 2px 2px 5px;background:linear-gradient(#777,#202020 28%,#111 72%,#454545);box-shadow:0 3px 4px #0009}
+.desk-real-pen i:before{content:'';position:absolute;left:8px;top:1px;width:25%;height:2px;background:#d0ad65;border-radius:2px;box-shadow:0 1px #000}
+.desk-real-pen i:after{content:'';position:absolute;right:-12px;top:1px;width:14px;height:8px;background:linear-gradient(#e5c37d,#95713d);clip-path:polygon(0 0,100% 50%,0 100%)}
+.desk-objects .desk-ashtray{width:56px;height:49px;border-radius:50%;background:radial-gradient(ellipse,#332c26 0 34%,#6c655d 38%,#332e29 49%,#9b8f7b 55%,#403c36 67%,#b1a38d 72%);box-shadow:0 4px 7px #0008,inset 0 1px 2px #fff6;transform:rotate(8deg)}
+.desk-joint{position:absolute;width:43px;height:7px;left:13px;top:14px;transform:rotate(-35deg);border-radius:3px 1px 1px 3px;background:linear-gradient(90deg,#b5a080 0 22%,#eee2c6 24% 88%,#777066 89%);box-shadow:0 2px 3px #0008}
+.desk-picks{width:64px}
+.desk-picks i{position:absolute;width:25px;height:29px;clip-path:polygon(12% 8%,35% 0,70% 2%,92% 15%,100% 38%,79% 70%,51% 100%,22% 71%,0 37%);background:linear-gradient(145deg,#d4a966,#86502b);filter:drop-shadow(0 2px 2px #0008);left:5px;top:8px;transform:rotate(-23deg)}
+.desk-picks i:nth-child(2){left:25px;top:5px;background:linear-gradient(145deg,#9eaa93,#435b4a);transform:rotate(28deg)}
+.desk-picks i:nth-child(3){left:18px;top:18px;background:linear-gradient(145deg,#b77b62,#6b3026);transform:rotate(70deg)}
