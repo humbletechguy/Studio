@@ -1081,3 +1081,18 @@ html:not([data-paper]) .studio-home .writing-desk .home-lyric-paper,html[data-pa
 .notebook-designer .designer-dock-header{display:block!important}
 .notebook-designer .designer-dock-header #design-toggle,.notebook-designer .designer-done{display:none!important}
 .notebook-designer .designer-tabs button[aria-pressed=true]{text-decoration:underline;background:#b59a5020!important}
+
+/* Shared 32px notebook baseline grid. */
+.studio-home .writing-desk .home-lyric-paper{padding-top:8px!important;background-position:0 0,0 0!important}
+.writing-desk .paper-front-meta>div{height:32px!important;min-height:32px!important;align-items:center!important;gap:6px!important}
+.writing-desk .paper-front-meta>div>button{padding:0!important;line-height:32px!important}
+.writing-desk .paper-front-meta>div>span,.writing-desk .paper-front-meta>div>button{transform:translateY(5px)}
+.studio-home .writing-desk dialog.desk-inline-page[open]{padding-top:8px!important}
+.writing-desk .desk-inline-page .desk-menu-header,.notebook-full-page .desk-menu-header,.notebook-designer .desk-menu-header{background:transparent!important;box-shadow:none!important;border:0!important;padding:0 40px 0 0!important;height:32px!important;min-height:32px!important;margin:0 0 32px!important;gap:8px!important}
+.desk-menu-header .desk-menu-icon{background:transparent!important;border:0!important;box-shadow:none!important;outline-offset:0!important;min-height:32px!important;height:32px!important;padding:0 8px!important}
+.writing-desk .desk-inline-page .desk-menu-actions{display:grid!important;gap:0!important;margin:0!important;padding:0!important}
+.writing-desk .desk-inline-page .desk-menu-row{height:32px!important;min-height:32px!important;line-height:32px!important;margin:0!important;padding:0 8px!important}
+.writing-desk .desk-inline-page .desk-menu-copy strong{line-height:32px!important}
+.notebook-full-page{padding-top:8px!important}
+.notebook-full-page .song-sleeve{min-height:64px!important;margin:0!important;padding-block:0!important}
+.notebook-full-page .song-sleeve :is(strong,small){line-height:32px!important}
