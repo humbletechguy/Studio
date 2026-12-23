@@ -1160,3 +1160,22 @@ html:not([data-paper]) .studio-home .writing-desk .home-lyric-paper,html[data-pa
 .studio-home .amp-finish-marshall-dfx .ac30-channel button[data-amp-channel=od][aria-pressed=true]{box-shadow:inset 0 -3px #dc583c}
 .studio-home .amp-finish-marshall-dfx[data-compact=true] .ac30-group:not(:has([data-amp-quick=true])){display:none}
 .studio-home .amp-finish-marshall-dfx .ac30-grille{height:54px}
+
+/* Yorkville Bass Master 50 — carpet cabinet and perforated steel */
+.studio-home .amp-finish-yorkville50{background:repeating-linear-gradient(115deg,#45484b 0 2px,#383b3e 2px 4px,#505255 4px 5px);border:2px solid #606164;border-radius:8px;padding:8px;box-shadow:0 5px 0 #191a1b,0 9px 16px #0005}
+.studio-home .amp-finish-yorkville50 .module-heading{background:linear-gradient(#414345,#252729);position:relative;padding:10px;border-bottom:1px solid #777}
+.studio-home .amp-finish-yorkville50 .ac30-model{font-family:Arial,sans-serif;font-weight:800;color:#e8e4d6;letter-spacing:.02em}
+.studio-home .amp-finish-yorkville50 .yorkville-pilot{position:absolute;right:46px;top:50%;width:7px;height:7px;border-radius:50%;background:#a63b29;box-shadow:0 0 5px #ed573a}
+.studio-home .amp-finish-yorkville50 .ac30-panel{background:linear-gradient(110deg,#aaa69b,#e3ded0 50%,#aaa69b);color:#242424;border:2px solid #242424;padding:8px}
+.studio-home .amp-finish-yorkville50 .ac30-groups{display:block}
+.studio-home .amp-finish-yorkville50 .ac30-group{width:100%;border:0;padding:0}
+.studio-home .amp-finish-yorkville50 .ac30-group h3{display:none}
+.studio-home .amp-finish-yorkville50 .ac30-knobs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.studio-home .amp-finish-yorkville50 .ac30-dial{min-width:0;color:#252525}
+.studio-home .amp-finish-yorkville50 .ac30-dial span,.studio-home .amp-finish-yorkville50 .ac30-dial output{color:#252525}
+.studio-home .amp-finish-yorkville50 .ac30-knob{width:38px;height:38px;border:5px solid #252525;background:radial-gradient(circle at 38% 30%,#fff8df,#c4bba3 75%);box-shadow:1px 3px 4px #0008;touch-action:none}
+.studio-home .amp-finish-yorkville50 .ac30-knob i{background:#39362e}
+.studio-home .amp-finish-yorkville50 .ac30-grille{display:block;position:relative;height:82px;border:3px solid #333537;background:radial-gradient(circle,#101112 32%,#6e6b60 42%,#464641 55%,transparent 62%) 0 0/7px 7px,linear-gradient(110deg,#55534a,#a19a83,#55534a)}
+.studio-home .amp-finish-yorkville50 .ac30-grille:after{content:'Yorkville';position:absolute;bottom:7px;left:50%;transform:translateX(-50%);background:#e1d8b4;color:#22658b;font:bold 10px Arial;padding:4px 7px;border:1px solid #aaa18a;box-shadow:0 1px 3px #000}
+.studio-home .amp-finish-yorkville50[data-compact=true] .ac30-grille{height:34px}
+.studio-home .amp-finish-yorkville50[data-compact=true] .ac30-grille:after{bottom:4px}
