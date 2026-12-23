@@ -4,7 +4,7 @@ export default async function handler(req,res){
  if(req.method!=='POST')return res.status(405).json({error:'Method not allowed'});
  const {username,password}=req.body||{};
  if(typeof username!=='string'||typeof password!=='string'||!password)return res.status(401).json({error:'Invalid username or password.'});
- const email=new Map([['sean','s.aylward12@gmail.com'],['murray','murraychi@gmail.com'],['tyler','tyler@studio.invalid']]).get(username.trim().toLowerCase());
+ const email=new Map([['sean','s.aylward12@gmail.com'],['murray','murraychi@gmail.com'],['tyler','tyler@studio.invalid'],['marcel','marcel@studio.invalid']]).get(username.trim().toLowerCase());
  if(!email)return res.status(401).json({error:'Invalid username or password.'});
  try{
  const r=await fetch(BASE+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({email,password})});
