@@ -995,15 +995,9 @@ html[data-wood=""] .studio-home .unified-console,html:not([data-wood]) .studio-h
 .studio-home .home-lyric-paper.paper-with-picker{margin:0!important;background-image:repeating-linear-gradient(to bottom,transparent 0 31px,#727e752b 31px 32px);box-shadow:0 2px 2px #d1bc83,0 4px 1px #c5ad71,0 7px 12px #0006; border-color:#c6b578}
 html:not([data-paper]) .studio-home .home-lyric-paper,html[data-paper=""] .studio-home .home-lyric-paper{background-color:#f0dfa1!important}
 .studio-home .paper-with-picker .paper-name{font-family:var(--pen-font,'Bradley Hand','Segoe Print',cursive)}
-.desk-objects{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:65px;padding:8px 12px 2px}
-.desk-objects button{position:relative;flex-shrink:0;min-height:44px;border:0;background:none;box-shadow:none;padding:0;cursor:pointer}
-.desk-real-pen{width:39%;transform:rotate(-5deg)}
-.desk-real-pen i{display:block;position:absolute;left:0;right:12px;top:17px;height:10px;border-radius:5px 2px 2px 5px;background:linear-gradient(#777,#202020 28%,#111 72%,#454545);box-shadow:0 3px 4px #0009}
-.desk-real-pen i:before{content:'';position:absolute;left:8px;top:1px;width:25%;height:2px;background:#d0ad65;border-radius:2px;box-shadow:0 1px #000}
-.desk-real-pen i:after{content:'';position:absolute;right:-12px;top:1px;width:14px;height:8px;background:linear-gradient(#e5c37d,#95713d);clip-path:polygon(0 0,100% 50%,0 100%)}
-.desk-objects .desk-ashtray{width:56px;height:49px;border-radius:50%;background:radial-gradient(ellipse,#332c26 0 34%,#6c655d 38%,#332e29 49%,#9b8f7b 55%,#403c36 67%,#b1a38d 72%);box-shadow:0 4px 7px #0008,inset 0 1px 2px #fff6;transform:rotate(8deg)}
-.desk-joint{position:absolute;width:43px;height:7px;left:13px;top:14px;transform:rotate(-35deg);border-radius:3px 1px 1px 3px;background:linear-gradient(90deg,#b5a080 0 22%,#eee2c6 24% 88%,#777066 89%);box-shadow:0 2px 3px #0008}
-.desk-picks{width:64px}
-.desk-picks i{position:absolute;width:25px;height:29px;clip-path:polygon(12% 8%,35% 0,70% 2%,92% 15%,100% 38%,79% 70%,51% 100%,22% 71%,0 37%);background:linear-gradient(145deg,#d4a966,#86502b);filter:drop-shadow(0 2px 2px #0008);left:5px;top:8px;transform:rotate(-23deg)}
-.desk-picks i:nth-child(2){left:25px;top:5px;background:linear-gradient(145deg,#9eaa93,#435b4a);transform:rotate(28deg)}
-.desk-picks i:nth-child(3){left:18px;top:18px;background:linear-gradient(145deg,#b77b62,#6b3026);transform:rotate(70deg)}
+
+/* Dedicated writing furniture, independent of the console finish. */
+.studio-home .writing-desk.unified-console{padding:12px!important;border:1px solid #8d7254!important;border-bottom:4px solid #39271d!important;border-radius:7px!important;background:radial-gradient(ellipse at 40% 0%,#d4a57526,transparent 70%),repeating-linear-gradient(1deg,#d7a97c09 0 1px,transparent 1px 5px),repeating-linear-gradient(-2deg,transparent 0 18px,#1c100c25 19px,transparent 21px 34px),linear-gradient(110deg,#62452f,#39291f 70%,#513726)!important;box-shadow:inset 0 1px #c7a27b66,inset 0 -2px #21150e,0 6px 14px #0008!important}
+.studio-home .writing-desk .home-lyric-paper{border-radius:2px!important;box-shadow:0 2px 0 #d1bd85,0 4px 0 #ac9864,0 7px 10px #0007!important}
+.studio-home .writing-desk .desk-expand-paper{display:inline-flex;align-items:center;justify-content:center;width:34px;min-width:34px;height:36px;min-height:36px;background:transparent!important;color:#554b34!important;border:0!important;box-shadow:none!important;padding:0!important}
+.studio-home .writing-desk .paper-title{align-items:center;gap:6px}
