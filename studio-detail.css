@@ -1024,3 +1024,15 @@ html:not([data-paper]) .studio-home .home-lyric-paper,html[data-paper=""] .studi
 .desk-inline-page :is(.desk-menu-symbol,.desk-menu-chevron,.desk-menu-copy small,.desk-picker-copy small){color:#78694c!important}
 .desk-inline-page .desk-menu-close{border:0!important;font-size:25px!important}
 @media(prefers-reduced-motion:reduce){.studio-home .writing-desk dialog.desk-inline-page[open]{animation:none}}
+
+/* Notebook navigation and ink-first controls. */
+.room-studio .studio-topbar .studio-menu{display:none!important}
+.writing-desk .desk-inline-page .desk-menu-close{display:none!important}
+.writing-desk .desk-inline-page .reverse-corner{position:absolute!important;top:0!important;right:0!important;left:auto!important;transform:none!important;width:44px!important;height:44px!important;clip-path:polygon(0 0,100% 0,100% 100%);background:linear-gradient(45deg,transparent 49%,#b9a36c 50%,#fff0bc 54%,#e0cd91 100%)!important;border:0!important;z-index:5}
+.writing-desk .desk-inline-page :is(label,legend,small,.subtle,p,span){color:#514b39!important}
+.writing-desk .desk-inline-page :is(button,input,select,textarea){background:transparent!important;color:#34382e!important;box-shadow:none!important;border-color:#9d8a5b55!important}
+.writing-desk .desk-inline-page button:not(.paper-corner){font-family:'Studio Pen Kalam','Bradley Hand','Segoe Print',cursive!important}
+.writing-desk .desk-inline-page :is(h2,h3){font-size:21px!important;line-height:32px!important;margin:0 40px 8px 0!important}
+.writing-desk .desk-inline-page .desk-menu-header{padding-left:0!important}
+.writing-desk .desk-inline-page button[aria-pressed=true]{background:#b49b5220!important;text-decoration:underline}
+.writing-desk .desk-inline-page :is(.desk-menu-row,.desk-picker-row){background:none!important;border:0!important}
