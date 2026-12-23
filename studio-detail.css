@@ -1001,3 +1001,9 @@ html:not([data-paper]) .studio-home .home-lyric-paper,html[data-paper=""] .studi
 .studio-home .writing-desk .home-lyric-paper{border-radius:2px!important;box-shadow:0 2px 0 #d1bd85,0 4px 0 #ac9864,0 7px 10px #0007!important}
 .studio-home .writing-desk .desk-expand-paper{display:inline-flex;align-items:center;justify-content:center;width:34px;min-width:34px;height:36px;min-height:36px;background:transparent!important;color:#554b34!important;border:0!important;box-shadow:none!important;padding:0!important}
 .studio-home .writing-desk .paper-title{align-items:center;gap:6px}
+
+.studio-home .rack-fold[data-rack-lit=false] .mpa-face .vu-face{fill:#d5c39b;filter:none}
+.studio-home .rack-fold[data-rack-lit=false] .mpa-rack-meter .lodge-meter svg{box-shadow:inset 0 1px 3px #0006}
+.studio-home .rack-fold[data-rack-lit=false] .mpa-leds i.signal-lit{background:#83ad67!important;box-shadow:none!important}
+.studio-home .rack-fold[data-rack-lit=false] .mpa-leds i:nth-child(-n+2).signal-lit{background:#c5a45f!important}
+.studio-home .rack-fold[data-rack-lit=false] .mpa-leds i:first-child.signal-lit{background:#cf8065!important}
