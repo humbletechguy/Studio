@@ -1096,3 +1096,10 @@ html:not([data-paper]) .studio-home .writing-desk .home-lyric-paper,html[data-pa
 .notebook-full-page{padding-top:8px!important}
 .notebook-full-page .song-sleeve{min-height:64px!important;margin:0!important;padding-block:0!important}
 .notebook-full-page .song-sleeve :is(strong,small){line-height:32px!important}
+
+/* Keep writer names intact on narrow notebook pages. */
+.writing-desk .desk-inline-page #desk-collaborator-list{display:block!important;width:100%!important;min-width:0!important}
+.writing-desk .desk-inline-page #desk-collaborator-list .desk-menu-row{display:flex!important;align-items:center!important;justify-content:flex-start!important;width:100%!important;gap:12px!important;overflow:visible!important;text-align:left!important}
+.writing-desk .desk-inline-page #desk-collaborator-list .desk-menu-copy{display:block!important;flex:1 1 auto!important;min-width:0!important;width:auto!important;overflow:visible!important}
+.writing-desk .desk-inline-page #desk-collaborator-list .desk-menu-copy strong{display:block!important;white-space:nowrap!important;overflow:visible!important;overflow-wrap:normal!important;word-break:normal!important;letter-spacing:normal!important;font-family:'Studio Pen Kalam','Bradley Hand','Segoe Print',cursive!important;font-size:17px!important;line-height:32px!important;transform:none!important}
+.writing-desk .desk-inline-page #desk-collaborator-list .desk-person-check{flex:0 0 24px!important;color:#38372d!important;margin-left:auto!important}
