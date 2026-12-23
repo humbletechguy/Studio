@@ -1053,3 +1053,31 @@ html:not([data-paper]) .studio-home .writing-desk .home-lyric-paper,html[data-pa
 .studio-home .writing-desk .pen-written-line{line-height:32px}
 .studio-home .writing-desk .paper-title{gap:4px}
 .studio-home .writing-desk .paper-corner:focus-visible{outline:2px solid #73552b;outline-offset:-4px}
+
+
+/* Notebook pages share ink, typography and navigation, not hardware controls. */
+.writing-desk .paper-front-meta{display:block!important;color:#302d25!important;font:18px/32px 'Studio Pen Kalam','Bradley Hand',cursive!important}
+.writing-desk .paper-front-meta>div{display:flex!important;align-items:baseline!important;flex-wrap:wrap;gap:6px!important;margin:0!important;min-height:32px!important}
+.writing-desk .paper-front-meta>div>button{display:inline!important;width:auto!important;min-width:0!important;min-height:32px!important;padding:0 5px!important;background:none!important;border:0!important;box-shadow:none!important;color:#302d25!important;font:inherit!important}
+.writing-desk .paper-front-meta>div>span{font:inherit!important;color:inherit!important}
+.writing-desk .desk-inline-page .pen-font-tile,.writing-desk .desk-inline-page .pen-preview{background:transparent!important;box-shadow:none!important;color:#302d25!important}
+.writing-desk .desk-inline-page .pen-font-choice input:checked+.pen-font-tile{background:#b59a5020!important;border-color:#8d7445!important}
+.writing-desk .desk-inline-page .desk-menu-chevron,.writing-desk .desk-inline-page .desk-menu-symbol{display:none!important}
+.writing-desk .desk-inline-page .desk-menu-row{display:flex!important;padding:0 4px!important;min-height:40px!important}
+.writing-desk .desk-inline-page .desk-menu-header,.notebook-full-page .desk-menu-header,.notebook-designer .desk-menu-header{display:flex!important;align-items:center;gap:12px;position:relative;padding:8px 40px 8px 0!important}
+.writing-desk .desk-inline-page .desk-menu-header h2,.notebook-full-page .desk-menu-header h2,.notebook-designer .desk-menu-header h2{font:400 21px/32px 'Studio Pen Kalam','Bradley Hand',cursive!important;margin:0!important;color:#34382e!important}
+.room-more .studio-menu,.room-songbook .studio-menu,.room-studio-designer .studio-menu{display:none!important}
+.room-more .menu-list{background:none!important;box-shadow:none!important;border:0!important}
+.notebook-full-page,.notebook-designer .designer-dock{position:relative!important;inset:auto!important;width:100%!important;max-width:none!important;max-height:none!important;overflow:visible!important;background:repeating-linear-gradient(transparent 0 31px,#8c92743b 31px 32px),#f0dfa1!important;color:#34382e!important;border:1px solid #b9a46d!important;border-radius:2px!important;padding:16px!important;box-sizing:border-box}
+.notebook-full-page .song-library{display:block!important}
+.notebook-full-page .song-sleeve,.notebook-full-page .paper-ideas .panel,.notebook-full-page button:not(.song-delete):not(.paper-corner),.notebook-designer .designer-dock button:not(.paper-corner),.notebook-designer .designer-dock input,.notebook-designer .designer-dock select{background:transparent!important;color:#34382e!important;box-shadow:none!important;border-color:#9d8a5b55!important}
+.notebook-full-page .song-sleeve{border:0!important;border-bottom:1px solid #9d8a5b55!important;border-radius:0!important}
+.notebook-full-page .song-sleeve strong,.notebook-full-page h3{font-family:'Studio Pen Kalam','Bradley Hand',cursive!important;color:#34382e!important}
+.notebook-full-page .song-sleeve small,.notebook-designer .designer-dock :is(label,p,small,strong){color:#514b39!important}
+.notebook-full-page .paper-corner,.notebook-designer .paper-corner{position:absolute!important;right:-16px;top:-16px;width:44px;height:44px;clip-path:polygon(0 0,100% 0,100% 100%);background:linear-gradient(45deg,transparent 49%,#b9a36c 50%,#fff0bc 54%,#e0cd91 100%)!important;border:0!important}
+.notebook-designer{display:flex!important;flex-direction:column!important;padding-bottom:0!important}
+.notebook-designer .designer-dock{order:-1;transform:none!important;z-index:auto!important}
+.notebook-designer .designer-real-preview{padding-bottom:0!important}
+.notebook-designer .designer-dock-header{display:block!important}
+.notebook-designer .designer-dock-header #design-toggle,.notebook-designer .designer-done{display:none!important}
+.notebook-designer .designer-tabs button[aria-pressed=true]{text-decoration:underline;background:#b59a5020!important}
