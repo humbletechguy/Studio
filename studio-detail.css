@@ -1234,3 +1234,20 @@ html:not([data-paper]) .studio-home .writing-desk .home-lyric-paper,html[data-pa
 .virtual-device.clean-stomp.finish-silencer .stomp-controls [data-face-control="Release"]{grid-column:1/span 2}
 .virtual-device.clean-stomp.finish-silencer .stomp-controls [data-face-control="Threshold"]{grid-column:3/span 2}
 .virtual-device.clean-stomp.finish-silencer .stomp-controls [data-face-control="Reduction"]{grid-column:2/span 2}
+
+/* Small Clone: violet lower enclosure, single rate knob and depth toggle. */
+.studio-pedal-strip .real-pedal.expansion-mini.finish-purple,.virtual-device.pedal-face.clean-stomp.finish-purple{background:linear-gradient(0deg,#533781 0 48%,#b29ad0 48% 49%,#29282d 49%)!important;--enclosure:linear-gradient(0deg,#533781 0 48%,#b29ad0 48% 49%,#29282d 49%);color:#f4eaf9!important}
+.studio-pedal-strip .real-pedal.expansion-mini.finish-purple .pedal-art,.virtual-device.clean-stomp.finish-purple .stomp-art{background:linear-gradient(0deg,transparent 0 47%,#b29ad0 47% 48%,transparent 48%),repeating-linear-gradient(125deg,transparent 0 17px,#a895c244 18px 19px,transparent 20px 26px)!important}
+.studio-pedal-strip .real-pedal.expansion-mini.finish-purple strong,.virtual-device.clean-stomp.finish-purple .stomp-title{font:900 15px/.95 'Arial Black',Arial,sans-serif!important;letter-spacing:-.05em!important;text-transform:uppercase;color:#fff!important}
+.studio-pedal-strip .real-pedal.expansion-mini.finish-purple .pedal-dials{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.studio-pedal-strip .real-pedal.expansion-mini.finish-purple .mini-dial:first-child i{width:25px!important;height:25px!important}
+/* EQ miniatures: actual vertical tracks, with saved slider positions. */
+.studio-pedal-strip .real-pedal.expansion-mini:is(.finish-black-eq,.finish-beige-eq) .pedal-dials{display:grid!important;gap:1px!important;align-items:stretch!important;min-height:62px!important;padding:5px 2px!important;background:#161918!important;border:1px solid #9b9c95!important}
+.studio-pedal-strip .real-pedal.expansion-mini.finish-black-eq .pedal-dials{grid-template-columns:repeat(12,minmax(0,1fr))!important}
+.studio-pedal-strip .real-pedal.expansion-mini.finish-beige-eq .pedal-dials{grid-template-columns:repeat(8,minmax(0,1fr))!important}
+.studio-pedal-strip .real-pedal.expansion-mini:is(.finish-black-eq,.finish-beige-eq) .mini-fader{position:relative!important;display:block!important;width:100%!important;height:58px!important;background:linear-gradient(90deg,transparent 36%,#080a09 36% 64%,transparent 64%),repeating-linear-gradient(0deg,transparent 0 9px,#aaa3 9px 10px)!important;border:0!important}
+.studio-pedal-strip .real-pedal.expansion-mini:is(.finish-black-eq,.finish-beige-eq) .mini-fader i{position:absolute!important;left:0!important;top:calc(100% - var(--fader-pos,50%))!important;width:100%!important;height:5px!important;min-width:0!important;border-radius:1px!important;background:linear-gradient(#eee,#999)!important;transform:translateY(-50%)!important;box-shadow:0 1px 2px #000!important}
+.studio-pedal-strip .real-pedal.expansion-mini.finish-black-eq{background:linear-gradient(135deg,#444849,#1e2223)!important}
+.studio-pedal-strip .real-pedal.expansion-mini.finish-beige-eq{background:linear-gradient(135deg,#e4e2d7,#b5b5aa)!important;color:#252725!important}
+.studio-pedal-strip .real-pedal.expansion-mini.finish-black-eq strong{font:800 12px/1 Arial,sans-serif!important;color:#eee!important}
+.studio-pedal-strip .real-pedal.expansion-mini.finish-beige-eq strong{font:900 12px/1 Arial,sans-serif!important;color:#252725!important}
