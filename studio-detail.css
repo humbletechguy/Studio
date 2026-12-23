@@ -1007,3 +1007,20 @@ html:not([data-paper]) .studio-home .home-lyric-paper,html[data-paper=""] .studi
 .studio-home .rack-fold[data-rack-lit=false] .mpa-leds i.signal-lit{background:#83ad67!important;box-shadow:none!important}
 .studio-home .rack-fold[data-rack-lit=false] .mpa-leds i:nth-child(-n+2).signal-lit{background:#c5a45f!important}
 .studio-home .rack-fold[data-rack-lit=false] .mpa-leds i:first-child.signal-lit{background:#cf8065!important}
+
+/* Analog notebook: the reverse sheet lives on the same furniture. */
+.studio-home .writing-desk{position:relative;perspective:1200px}
+.studio-home .writing-desk .home-lyric-paper{position:relative;min-height:0!important;height:auto!important;background-image:linear-gradient(90deg,transparent 19px,#b36b6266 19px 20px,transparent 20px),repeating-linear-gradient(transparent 0 31px,#8c92743b 31px 32px)!important}
+.studio-home .writing-desk .pen-writing-preview{min-height:128px!important;height:auto!important;max-height:none!important;overflow:visible!important}
+.studio-home .writing-desk .paper-writing{max-height:none!important;overflow:hidden!important}
+.studio-home .writing-desk .paper-corner{position:absolute;right:0;top:0;width:44px;height:44px;min-width:44px;background:linear-gradient(45deg,transparent 49%,#b9a36c 50%,#fff0bc 54%,#e0cd91 100%)!important;border:0!important;border-radius:0!important;box-shadow:none!important;clip-path:polygon(0 0,100% 0,100% 100%);padding:0}
+.studio-home .writing-desk.page-turned>.home-lyric-paper{display:none!important}
+.studio-home .writing-desk dialog.desk-inline-page[open]{position:relative!important;inset:auto!important;display:block!important;margin:0!important;width:100%!important;max-width:none!important;max-height:none!important;height:auto!important;overflow:visible!important;box-sizing:border-box;padding:12px 14px 18px!important;border:1px solid #b9a46d!important;border-radius:2px!important;background:repeating-linear-gradient(transparent 0 31px,#8c92743b 31px 32px),#f0dfa1!important;color:#38372d!important;box-shadow:0 3px #b7a26e,0 6px 10px #0006!important;animation:deskPageTurn .28s ease-out;transform-origin:left center}
+@keyframes deskPageTurn{from{transform:rotateY(-22deg);opacity:.55}to{transform:rotateY(0);opacity:1}}
+.desk-inline-page :is(.desk-menu-sheet,.desk-picker-sheet,.desk-menu-header,.desk-menu-actions,.desk-picker-results){background:transparent!important;color:inherit!important;max-height:none!important;overflow:visible!important;border-color:#a99b7355!important}
+.desk-inline-page :is(button,input,select,textarea){color:#393a30!important;background:transparent!important;border-color:#a99b7355!important;box-shadow:none!important}
+.desk-inline-page :is(.desk-menu-row,.desk-picker-row){min-height:42px!important;padding:6px 4px!important;border-radius:0!important;border-bottom:1px solid #a99b7355!important}
+.desk-inline-page :is(.desk-menu-copy strong,.desk-picker-copy strong,h2,h3){font-family:'Studio Pen Kalam','Bradley Hand','Segoe Print',cursive!important;font-weight:400!important;color:#38372d!important}
+.desk-inline-page :is(.desk-menu-symbol,.desk-menu-chevron,.desk-menu-copy small,.desk-picker-copy small){color:#78694c!important}
+.desk-inline-page .desk-menu-close{border:0!important;font-size:25px!important}
+@media(prefers-reduced-motion:reduce){.studio-home .writing-desk dialog.desk-inline-page[open]{animation:none}}
