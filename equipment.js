@@ -46,7 +46,7 @@ export const expansionPedals=expansionProfiles.map(([slug,brand,name,sub,finish,
  if(slug==='ge-7')controls=['100 Hz','200 Hz','400 Hz','800 Hz','1.6 kHz','3.2 kHz','6.4 kHz','Level'].map(n=>faderBand(n,15));
  if(slug==='whammy-4'||slug==='power-wah')controls.push(num('Treadle',0,100,1,'%','Heel to toe position','fader'));
  models[id]=model(name,finish,url,[group(sub,controls)],[],[],'Manual recall of physical settings; does not control the hardware.');
- return {id,kind:'gear',category:'Pedal',title:brand+' '+name,detail:{status:'Selectable pedal · manual settings recall',controls:controls.map(c=>c.name).join(', '),url},brand,name,sub,finish,miniControls:controls.slice(0,slug==='northern-mauler'?8:6).map(c=>c.name)};
+ return {id,kind:'gear',category:'Pedal',title:brand+' '+name,detail:{status:'Selectable pedal · manual settings recall',controls:controls.map(c=>c.name).join(', '),url},brand,name,sub,finish,miniControls:controls.slice(0,slug==='m108'||slug==='ge-7'?controls.length:slug==='northern-mauler'?8:6).map(c=>c.name)};
 });
 const expansionById=Object.fromEntries(expansionPedals.map(g=>[g.id,g]));
 
