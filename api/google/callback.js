@@ -1,13 +1,29 @@
 import {createHmac,timingSafeEqual} from 'node:crypto';
+import {URL as BASE} from '../../config.js';
+import {encryptCredentials} from '../../lib/google-crypto.js';
 
 const COOKIE='__Host-studio_google';
 const scope='https://www.googleapis.com/auth/drive.file';
 const equal=(a,b)=>typeof a==='string'&&typeof b==='string'&&Buffer.byteLength(a)===Buffer.byteLength(b)&&timingSafeEqual(Buffer.from(a),Buffer.from(b));
 
-// Step 5 replaces this fail-closed boundary with encrypted server-side storage.
-// The owner must come exclusively from the verified initiation envelope.
 async function persistTokens({userId,accessToken,refreshToken,expiresAt,scope}) {
- return false;
+ const service=process.env.SUPABASE_SERVICE_ROLE_KEY;
+ if(!service)return false;
+ try {
+  const headers={apikey:service,Authorization:'Bearer '+service,Accept:'application/json'};
+  const owner=await fetch(BASE+'/auth/v1/admin/users/'+encodeURIComponent(userId),{headers,redirect:'error',signal:AbortSignal.timeout(10000)});
+  if(!owner.ok||(await owner.json()).id!==userId)return false;
+  const envelope=encryptCredentials(userId,{accessToken,refreshToken,expiresAt,scope});
+  const row={user_id:userId,...envelope,expires_at:new Date(expiresAt).toISOString(),updated_at:new Date().toISOString()};
+  const result=await fetch(BASE+'/rest/v1/studio_google_credentials?on_conflict=user_id&select=user_id,ciphertext,iv,auth_tag,key_version',{
+   method:'POST',redirect:'error',signal:AbortSignal.timeout(10000),
+   headers:{...headers,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=representation'},
+   body:JSON.stringify(row)
+  });
+  if(!result.ok)return false;
+  const saved=await result.json();
+  return Array.isArray(saved)&&saved.length===1&&['user_id','ciphertext','iv','auth_tag','key_version'].every(k=>saved[0][k]===row[k]);
+ }catch{return false}
 }
 
 export function verifyState(cookie,state,secret,now=Date.now()){
@@ -50,7 +66,7 @@ export default async function handler(req,res){
   const tokens=await response.json();
   if(typeof tokens.access_token!=='string'||!tokens.access_token||typeof tokens.refresh_token!=='string'||!tokens.refresh_token||typeof tokens.token_type!=='string'||tokens.token_type.toLowerCase()!=='bearer'||!Number.isFinite(tokens.expires_in)||tokens.expires_in<=0||typeof tokens.scope!=='string'||!tokens.scope.split(/\s+/).includes(scope))return res.status(502).json({error:'Google returned incomplete authorization'});
   const saved=await persistTokens({userId:pending.sub,accessToken:tokens.access_token,refreshToken:tokens.refresh_token,expiresAt:Date.now()+tokens.expires_in*1000,scope:tokens.scope});
-  if(saved!==true)return res.status(503).json({error:'Google connection is not enabled yet'});
+  if(saved!==true)return res.status(503).json({error:'Unable to securely save Google authorization'});
   return res.status(200).json({connected:true});
  }catch{return res.status(502).json({error:'Unable to complete Google authorization'})}
 }
