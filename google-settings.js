@@ -1,3 +1,4 @@
+import {uploadDriveRecording} from './google-audio.js';
 export function drivePreferences(userId,songId){
  const key='studio:drive:'+userId+':'+songId;
  let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{}
@@ -34,6 +35,18 @@ export async function bindDriveSettings(root,{getToken,userId,songId}){
     location.assign(url.href);
    }catch{status.textContent='Connection change failed. Try again.';button.disabled=false}
   };
+  const upload=root.querySelector('[data-drive-upload]'),file=root.querySelector('[data-drive-file]'),progress=root.querySelector('[data-drive-progress]');
+  if(upload&&file&&progress&&songId){
+   upload.disabled=!state.connected;
+   upload.onclick=()=>file.click();
+   file.onchange=async()=>{
+    const selected=file.files?.[0];if(!selected)return;
+    upload.disabled=true;progress.textContent='Uploading…';
+    try{await uploadDriveRecording({token:await getToken(),songId,contributorId:userId,file:selected,onProgress:()=>{progress.textContent='Uploading…'}});progress.textContent='Audio saved to Google Drive.'}
+    catch{progress.textContent='Upload failed. Your original file is unchanged.'}
+    finally{file.value='';upload.disabled=!state.connected}
+   };
+  }
   if(songId)for(const input of root.querySelectorAll('[data-drive-preference]')){
    const name=input.dataset.drivePreference;
    if(!['backup','recordings'].includes(name))continue;
