@@ -1,0 +1,45 @@
+import {URL as BASE} from '../../config.js';
+import {authorizeSong,SongAccessError} from '../../lib/google-song-access.js';
+import {prepareRecording,verifyRecording} from '../../lib/google-recording-store.js';
+const uuid=v=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
+export default async function handler(req,res){
+ res.setHeader('Cache-Control','no-store');
+ res.setHeader('X-Content-Type-Options','nosniff');
+ const auth=req.headers.authorization;
+ try{
+  const service=process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if(!service)return res.status(503).json({error:'Drive storage unavailable'});
+  async function db(params,method='GET',body){
+   const r=await fetch(BASE+'/rest/v1/studio_drive_recordings?'+new URLSearchParams(params),{method,headers:{apikey:service,Authorization:'Bearer '+service,'Content-Type':'application/json',Prefer:'return=representation'},body:body===undefined?undefined:JSON.stringify(body),redirect:'error',signal:AbortSignal.timeout(10000)});
+   if(!r.ok)throw new Error('Manifest request failed');
+   return r.json();
+  }
+  if(req.method==='GET'){
+   const access=await authorizeSong(auth,req.query.songId);
+   const rows=await db({song_id:'eq.'+access.songId,status:'eq.verified',select:'id,song_id,uploader_id,contributor_id,storage_owner_id,name,mime_type,size_bytes,created_at',order:'created_at.asc'});
+   return res.status(200).json({recordings:rows});
+  }
+  if(req.method!=='POST'){res.setHeader('Allow','GET, POST');return res.status(405).json({error:'Method not allowed'})}
+  const b=typeof req.body==='string'?JSON.parse(req.body):req.body||{};
+  if(b.action==='prepare'){
+   const m=await prepareRecording(auth,b);
+   const rows=await db({},'POST',{id:m.recordingId,song_id:m.songId,uploader_id:m.uploaderId,contributor_id:m.contributorId,storage_owner_id:m.storageOwnerId,name:m.name,mime_type:m.mimeType,size_bytes:m.size,parent_id:m.parent});
+   if(rows.length!==1||rows[0].id!==m.recordingId)throw new Error('Manifest creation failed');
+   // A resumable session is a narrowly scoped upload capability. Return only to its authenticated uploader.
+   return res.status(201).json({recordingId:m.recordingId,uploadUrl:m.session});
+  }
+  if(b.action==='verify'){
+   const access=await authorizeSong(auth,b.songId);
+   if(!uuid(b.recordingId)||typeof b.fileId!=='string')return res.status(400).json({error:'Invalid recording'});
+   const rows=await db({id:'eq.'+b.recordingId,song_id:'eq.'+access.songId,uploader_id:'eq.'+access.uploaderId});
+   if(rows.length!==1)return res.status(404).json({error:'Recording not found'});
+   const m=rows[0];
+   if(m.status==='verified')return res.status(200).json({recordingId:m.id,verified:true});
+   const verified=await verifyRecording(auth,{recordingId:m.id,songId:m.song_id,uploaderId:m.uploader_id,storageOwnerId:m.storage_owner_id,parent:m.parent_id,size:m.size_bytes},b.fileId);
+   const saved=await db({id:'eq.'+m.id,uploader_id:'eq.'+access.uploaderId,status:'eq.pending'},'PATCH',{drive_file_id:verified.fileId,checksum:verified.checksum,status:'verified',verified_at:new Date().toISOString()});
+   if(saved.length!==1)throw new Error('Manifest verification failed');
+   return res.status(200).json({recordingId:m.id,verified:true});
+  }
+  return res.status(400).json({error:'Invalid action'});
+ }catch(e){return res.status(e instanceof SongAccessError?e.status:500).json({error:'Recording operation failed'})}
+}
