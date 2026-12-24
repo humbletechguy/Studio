@@ -1,4 +1,4 @@
-import {bindDriveSettings} from './google-settings.js';
+import {bindDriveSettings,drivePreferences} from './google-settings.js';
 
 let layerContext=null,layerSources=[],layerGeneration=0,layerReset=null,consolePaint=null;
 function stopLayers(message=''){
@@ -213,10 +213,25 @@ async function patchCollaborativeRecord(id,base,draft,title,baseTitle){
   const titleChanged=title!==undefined&&title!==baseTitle;
   if(titleChanged&&fresh.title!==baseTitle&&fresh.title!==title)throw Error('Another collaborator renamed this song. Reopen before saving.');
   if(auth?.user?.id!==actor||sessionGeneration!==generation)throw Error('Account changed');const rows=await db('studio_records?id=eq.'+id+'&updated_at=eq.'+encodeURIComponent(fresh.updated_at),{method:'PATCH',body:{data:(!sameValue(fresh.data,merged)||titleChanged)&&isSharedSong(fresh)?stampContribution(merged,fresh.data,actor):merged,...(titleChanged?{title}:{})}});
-  if(rows?.[0]?.id)return rows;
+  if(rows?.[0]?.id){if(fresh.kind==='song'&&(titleChanged||['lyrics','freeformLyrics','lyricSections','chords','notes','arrangement','tempo','key','writers'].some(k=>!sameValue(fresh.data?.[k],merged[k]))))queueWritingBackup(id,actor);return rows;}
  }
  throw Error('Song changed while saving. Try again.');
  }finally{collaborationWrites--}
+}
+const writingBackupTimers=new Map(),writingBackupChains=new Map();
+function queueWritingBackup(id,owner){
+ if(!drivePreferences(owner,id).backup)return;
+ const key=owner+':'+id;clearTimeout(writingBackupTimers.get(key));
+ writingBackupTimers.set(key,setTimeout(()=>{
+  writingBackupTimers.delete(key);
+  const work=(writingBackupChains.get(key)||Promise.resolve()).catch(()=>{}).then(async()=>{
+   if(auth?.user?.id!==owner||!drivePreferences(owner,id).backup)return;
+   await ensureSession();if(auth?.user?.id!==owner)return;
+   const response=await fetch('/api/google/backup',{method:'POST',headers:{Authorization:'Bearer '+auth.access_token,'Content-Type':'application/json'},body:JSON.stringify({songId:id})});
+   if(!response.ok)throw Error('Drive backup failed');
+  }).catch(()=>{if(auth?.user?.id===owner)notify('Song saved in Studio; Google Drive backup failed')});
+  writingBackupChains.set(key,work);void work.finally(()=>{if(writingBackupChains.get(key)===work)writingBackupChains.delete(key)});
+ },2000));
 }
 let collaborationPolling=false,collaborationWrites=0;
 async function syncCollaboration(){
