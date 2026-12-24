@@ -13,10 +13,10 @@ function layerTrackName(a,i){const label=String(a.label||'').trim(),name=String(
 function sessionSlotPlan(takes,saved){
  const paths=new Set(takes.map(a=>a.path)),used=new Set(),initialized=Array.isArray(saved.__consoleSlots);
  const slots=Array.from({length:8},(_,i)=>{const p=initialized?saved.__consoleSlots[i]:null;if(p&&paths.has(p)&&!used.has(p)){used.add(p);return p}return null});
- if(!initialized||Array.isArray(saved.__consoleKnownPaths)){const known=new Set(saved.__consoleKnownPaths||[]),ordered=initialized?takes.filter(a=>!known.has(a.path)):[...takes.filter(a=>saved[a.path]?.['data-layer']===true),...takes.filter(a=>saved[a.path]?.['data-layer']!==true)];for(const a of ordered){const i=slots.indexOf(null);if(i<0)break;if(!a.path||used.has(a.path))continue;slots[i]=a.path;used.add(a.path)}}
+ {const known=new Set(saved.__consoleKnownPaths||[]),ordered=initialized?takes.filter(a=>!known.has(a.path)):[...takes.filter(a=>saved[a.path]?.['data-layer']===true),...takes.filter(a=>saved[a.path]?.['data-layer']!==true)];for(const a of ordered){const i=slots.indexOf(null);if(i<0)break;if(!a.path||used.has(a.path))continue;slots[i]=a.path;used.add(a.path)}}
  return slots
 }
-function sessionTrackState(takes,saved){const slots=sessionSlotPlan(takes,saved),legacy=!Array.isArray(saved.__consoleSlots)&&takes.some(a=>typeof saved[a.path]?.['data-layer']==='boolean');return slots.map(path=>{const a=takes.find(x=>x.path===path),v=saved[path]||{},vol=Number(v['data-layer-volume']??.8),pan=Number(v['data-layer-pan']??0);return {a,volume:Number.isFinite(vol)?Math.max(0,Math.min(1,vol)):.8,pan:Number.isFinite(pan)?Math.max(-1,Math.min(1,pan)):0,mute:!!v['data-layer-mute']||(legacy&&v['data-layer']!==true),solo:!!v['data-layer-solo']}})}
+function sessionTrackState(takes,saved){const slots=sessionSlotPlan(takes,saved),legacy=!Array.isArray(saved.__consoleSlots)&&takes.some(a=>typeof saved[a.path]?.['data-layer']==='boolean');return slots.map(path=>{const a=takes.find(x=>x.path===path),v=saved[path]||{},vol=Number(v['data-layer-volume']??.8),pan=Number(v['data-layer-pan']??0);return {a,volume:Number.isFinite(vol)?Math.max(0,Math.min(1,vol)):.8,pan:Number.isFinite(pan)?Math.max(-1,Math.min(1,pan)):0,mute:!!v['data-layer-mute']||(legacy&&v['data-layer']===false),solo:!!v['data-layer-solo']}})}
 const consoleTrackColors=['#c7ad72','#84b69b','#8aaac8','#bd9ab1','#c58d76','#b0b77e','#9ba3ca','#d2b28f'];
 const consoleTime=v=>Number.isFinite(Number(v))?Math.max(0,Number(v)):0;
 const consoleOffset=a=>consoleTime(a?.sessionOffset);
