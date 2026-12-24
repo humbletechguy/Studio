@@ -67,6 +67,7 @@ export default async function handler(req,res){
   if(typeof tokens.access_token!=='string'||!tokens.access_token||typeof tokens.refresh_token!=='string'||!tokens.refresh_token||typeof tokens.token_type!=='string'||tokens.token_type.toLowerCase()!=='bearer'||!Number.isFinite(tokens.expires_in)||tokens.expires_in<=0||typeof tokens.scope!=='string'||!tokens.scope.split(/\s+/).includes(scope))return res.status(502).json({error:'Google returned incomplete authorization'});
   const saved=await persistTokens({userId:pending.sub,accessToken:tokens.access_token,refreshToken:tokens.refresh_token,expiresAt:Date.now()+tokens.expires_in*1000,scope:tokens.scope});
   if(saved!==true)return res.status(503).json({error:'Unable to securely save Google authorization'});
-  return res.status(200).json({connected:true});
+  res.setHeader('Location','/');
+  return res.status(303).end();
  }catch{return res.status(502).json({error:'Unable to complete Google authorization'})}
 }
