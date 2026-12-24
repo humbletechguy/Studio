@@ -42,7 +42,7 @@ export async function bindDriveSettings(root,{getToken,userId,songId}){
    file.onchange=async()=>{
     const selected=file.files?.[0];if(!selected)return;
     upload.disabled=true;progress.textContent='Uploading…';
-    try{await uploadDriveRecording({token:await getToken(),songId,contributorId:userId,file:selected,onProgress:()=>{progress.textContent='Uploading…'}});progress.textContent='Audio saved to Google Drive.'}
+    try{await uploadDriveRecording({token:await getToken(),songId,contributorId:root.querySelector('[data-drive-contributor]')?.value||userId,file:selected,onProgress:()=>{progress.textContent='Uploading…'}});progress.textContent='Audio saved to Google Drive.'}
     catch{progress.textContent='Upload failed. Your original file is unchanged.'}
     finally{file.value='';upload.disabled=!state.connected}
    };
