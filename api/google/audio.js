@@ -20,12 +20,18 @@ export default async function handler(req,res){
   const headers={Authorization:'Bearer '+token};
   const range=req.headers.range;
   if(range!==undefined){if(typeof range!=='string'||!/^bytes=(?:[0-9]+-[0-9]*|-[0-9]+)$/.test(range))return res.status(416).end();headers.Range=range}
-  const upstream=await fetch('https://www.googleapis.com/drive/v3/files/'+file.drive_file_id+'?alt=media',{headers,redirect:'error',signal:AbortSignal.timeout(120000)});
+  let upstream=await fetch('https://www.googleapis.com/drive/v3/files/'+file.drive_file_id+'?alt=media',{headers,redirect:'manual',signal:AbortSignal.timeout(120000)});
+  for(let hop=0;hop<3&&[301,302,303,307,308].includes(upstream.status);hop++){
+   const location=upstream.headers.get('location');if(!location)throw Error('Missing audio redirect');
+   const url=new URL(location);if(url.protocol!=='https:'||url.username||url.password||url.port||!(url.hostname==='googleapis.com'||url.hostname.endsWith('.googleapis.com')||url.hostname.endsWith('.googleusercontent.com')))throw Error('Invalid audio redirect');
+   upstream=await fetch(url,{headers:range?{Range:range}:{},redirect:'manual',signal:AbortSignal.timeout(120000)});
+  }
   if(!upstream.ok){if(upstream.status===416)return res.status(416).end();throw Error('Audio unavailable')}
   res.status(upstream.status);
   res.setHeader('Content-Type',/^audio\/[a-zA-Z0-9.+-]+$/.test(file.mime_type)?file.mime_type:'application/octet-stream');
   res.setHeader('Content-Disposition',(req.query.download==='1'?'attachment':'inline')+"; filename*=UTF-8''"+encodeURIComponent(file.name).replace(/['()*]/g,c=>'%'+c.charCodeAt(0).toString(16)));
   for(const h of ['content-length','content-range','accept-ranges']){const v=upstream.headers.get(h);if(v)res.setHeader(h,v)}
+  if(Number(file.size_bytes)<=3*1024*1024&&!range){const bytes=Buffer.from(await upstream.arrayBuffer());if(bytes.length!==Number(file.size_bytes))throw Error('Incomplete audio');return res.end(bytes)}
   await pipeline(Readable.fromWeb(upstream.body),res);
- }catch(e){if(res.headersSent){res.destroy();return}return res.status(e instanceof SongAccessError?e.status:503).end()}
+ }catch(e){console.warn('Studio audio retrieval failed',e instanceof SongAccessError?'authorization':e.name);if(res.headersSent){res.destroy();return}return res.status(e instanceof SongAccessError?e.status:503).end()}
 }
