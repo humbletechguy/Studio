@@ -1259,3 +1259,10 @@ html:not([data-paper]) .studio-home .writing-desk .home-lyric-paper,html[data-pa
 .studio-home .studio-pedal-strip[data-compact=false]>.real-board>.real-pedal:not(.preview-pedal):is(.finish-black-eq,.finish-beige-eq) .mini-fader{position:relative!important;inset:auto!important;grid-column:auto!important;grid-row:1!important;min-width:0!important;min-height:0!important;height:100%!important;max-height:100%!important;width:100%!important;margin:0!important;padding:0!important;transform:none!important;overflow:hidden!important}
 .studio-home .studio-pedal-strip[data-compact=false]>.real-board>.real-pedal:not(.preview-pedal):is(.finish-black-eq,.finish-beige-eq) .mini-fader i{top:clamp(3px,calc(100% - var(--fader-pos,50%)),calc(100% - 3px))!important;bottom:auto!important;left:0!important;right:auto!important;height:5px!important;width:100%!important;transform:translateY(-50%)!important}
 .studio-home .studio-pedal-strip[data-compact=false]>.real-board>.real-pedal:not(.preview-pedal):is(.finish-black-eq,.finish-beige-eq) .mini-fader small{display:none!important}
+
+/* Compact songwriting paper; keep title and writers visible. */
+.home-lyric-paper.desk-paper-compact .pen-writing-wrap{max-height:96px;overflow:hidden}
+.home-lyric-paper.desk-paper-compact .pen-writing-preview{min-height:96px}
+.home-lyric-paper.desk-paper-compact .paper-notes{display:none!important}
+.home-lyric-paper .desk-paper-toggle{display:block;width:100%;min-height:32px;margin:0;padding:0;border:0;background:transparent!important;box-shadow:none!important;color:#665b40!important;font:24px/32px system-ui,sans-serif;text-align:center;cursor:pointer}
+.home-lyric-paper .desk-paper-toggle:focus-visible{outline:1px dashed #796a3f}
