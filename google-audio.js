@@ -10,21 +10,22 @@ export async function uploadDriveRecording({token,songId,contributorId,file,onPr
  const prepared=await api({action:'prepare',songId,contributorId,name:file.name,mimeType,size:file.size});
  const url=new URL(prepared.uploadUrl);
  if(url.protocol!=='https:'||url.hostname!=='www.googleapis.com'||!url.pathname.startsWith('/upload/drive/'))throw new Error('Invalid upload destination');
- const chunkSize=4*1024*1024;
+ const chunkSize=2*1024*1024;
  let offset=0,final;
  while(offset<file.size){
   const end=Math.min(offset+chunkSize,file.size);
-  const r=await fetch(url,{method:'PUT',headers:{'Content-Type':mimeType,'Content-Range':'bytes '+offset+'-'+(end-1)+'/'+file.size},body:file.slice(offset,end,mimeType),credentials:'omit',referrerPolicy:'no-referrer'});
-  if(r.status===308){
-   const range=r.headers.get('Range'),match=/^bytes=0-(\d+)$/.exec(range||'');
+  const bytes=new Uint8Array(await file.slice(offset,end).arrayBuffer());
+  let binary='';for(let i=0;i<bytes.length;i+=16384)binary+=String.fromCharCode(...bytes.subarray(i,i+16384));
+  const result=await api({action:'chunk',songId,recordingId:prepared.recordingId,session:prepared.uploadUrl,offset,bytes:btoa(binary)});
+  if(!result.complete){
+   const match=/^bytes=0-(\d+)$/.exec(result.range||'');
    const next=match?Number(match[1])+1:0;
-   if(next<=offset||next>end)throw new Error('Drive upload interrupted');
+   if(next<=offset||next>end)throw Error('Drive upload interrupted');
    offset=next;onProgress(offset/file.size);continue;
   }
-  if(!r.ok)throw new Error('Drive upload failed ('+r.status+')');
-  final=await r.json();offset=end;onProgress(offset/file.size);
-  if(offset!==file.size)throw new Error('Drive upload completed unexpectedly');
+  final=result.fileId;offset=end;onProgress(offset/file.size);
+  if(offset!==file.size)throw Error('Drive upload completed unexpectedly');
  }
- if(!final?.id)throw new Error('Drive did not confirm upload');
- return api({action:'verify',songId,recordingId:prepared.recordingId,fileId:final.id});
+ if(!final)throw Error('Drive did not confirm upload');
+ return api({action:'verify',songId,recordingId:prepared.recordingId,fileId:final});
 }
