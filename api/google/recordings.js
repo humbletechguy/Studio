@@ -1,6 +1,7 @@
 import {URL as BASE} from '../../config.js';
 import {authorizeSong,SongAccessError} from '../../lib/google-song-access.js';
 import {prepareRecording,verifyRecording} from '../../lib/google-recording-store.js';
+import {getGoogleAccessToken} from '../../lib/google-refresh.js';
 const uuid=v=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
 export default async function handler(req,res){
  res.setHeader('Cache-Control','no-store');
@@ -21,6 +22,18 @@ export default async function handler(req,res){
   }
   if(req.method!=='POST'){res.setHeader('Allow','GET, POST');return res.status(405).json({error:'Method not allowed'})}
   const b=typeof req.body==='string'?JSON.parse(req.body):req.body||{};
+  if(b.action==='trash'){
+   const access=await authorizeSong(auth,b.songId);
+   if(!uuid(b.recordingId))return res.status(400).json({error:'Invalid recording'});
+   const rows=await db({id:'eq.'+b.recordingId,song_id:'eq.'+access.songId,uploader_id:'eq.'+access.uploaderId,storage_owner_id:'eq.'+access.uploaderId,status:'eq.verified'});
+   if(rows.length!==1)return res.status(404).json({error:'Owned recording not found'});
+   const m=rows[0],token=await getGoogleAccessToken(access.uploaderId);
+   const response=await fetch('https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(m.drive_file_id)+'?fields=id,trashed',{method:'PATCH',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({trashed:true}),redirect:'error',signal:AbortSignal.timeout(10000)});
+   if(!response.ok)return res.status(502).json({error:'Google Drive trash failed'});
+   const file=await response.json();
+   if(file.id!==m.drive_file_id||file.trashed!==true)throw Error('Trash not confirmed');
+   return res.json({trashed:true});
+  }
   if(b.action==='prepare'){
    const m=await prepareRecording(auth,b);
    const rows=await db({},'POST',{id:m.recordingId,song_id:m.songId,uploader_id:m.uploaderId,contributor_id:m.contributorId,storage_owner_id:m.storageOwnerId,name:m.name,mime_type:m.mimeType,size_bytes:m.size,parent_id:m.parent});
