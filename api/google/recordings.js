@@ -25,13 +25,17 @@ export default async function handler(req,res){
   if(b.action==='trash'){
    const access=await authorizeSong(auth,b.songId);
    if(!uuid(b.recordingId))return res.status(400).json({error:'Invalid recording'});
-   const rows=await db({id:'eq.'+b.recordingId,song_id:'eq.'+access.songId,uploader_id:'eq.'+access.uploaderId,storage_owner_id:'eq.'+access.uploaderId,status:'eq.verified'});
+   const rows=await db({id:'eq.'+b.recordingId,song_id:'eq.'+access.songId,uploader_id:'eq.'+access.uploaderId,storage_owner_id:'eq.'+access.uploaderId,status:'in.(verified,failed)'});
    if(rows.length!==1)return res.status(404).json({error:'Owned recording not found'});
-   const m=rows[0],token=await getGoogleAccessToken(access.uploaderId);
+   const m=rows[0];if(!m.drive_file_id||!m.verified_at)return res.status(404).json({error:'Recording not found'});
+   if(m.status==='failed')return res.json({trashed:true});
+   const token=await getGoogleAccessToken(access.uploaderId);
    const response=await fetch('https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(m.drive_file_id)+'?fields=id,trashed',{method:'PATCH',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({trashed:true}),redirect:'error',signal:AbortSignal.timeout(10000)});
    if(!response.ok)return res.status(502).json({error:'Google Drive trash failed'});
    const file=await response.json();
    if(file.id!==m.drive_file_id||file.trashed!==true)throw Error('Trash not confirmed');
+   const saved=await db({id:'eq.'+m.id,storage_owner_id:'eq.'+access.uploaderId,status:'eq.verified'},'PATCH',{status:'failed'});
+   if(saved.length!==1)throw Error('Trash manifest update failed');
    return res.json({trashed:true});
   }
   if(b.action==='prepare'){
