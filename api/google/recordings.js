@@ -28,6 +28,18 @@ export default async function handler(req,res){
    // A resumable session is a narrowly scoped upload capability. Return only to its authenticated uploader.
    return res.status(201).json({recordingId:m.recordingId,uploadUrl:m.session});
   }
+  if(b.action==='chunk'){
+   const access=await authorizeSong(auth,b.songId);
+   if(!uuid(b.recordingId)||typeof b.session!=='string'||typeof b.bytes!=='string'||b.bytes.length>2800000)return res.status(400).json({error:'Invalid chunk'});
+   const rows=await db({id:'eq.'+b.recordingId,song_id:'eq.'+access.songId,uploader_id:'eq.'+access.uploaderId,status:'eq.pending'});
+   if(rows.length!==1)return res.status(404).json({error:'Recording not found'});
+   const m=rows[0],u=new URL(b.session),bytes=Buffer.from(b.bytes,'base64'),offset=b.offset;
+   if(u.protocol!=='https:'||u.hostname!=='www.googleapis.com'||u.port||u.username||u.password||u.pathname!=='/upload/drive/v3/files'||!u.searchParams.get('upload_id')||!Number.isSafeInteger(offset)||offset<0||!bytes.length||bytes.length>2097152||offset+bytes.length>Number(m.size_bytes))return res.status(400).json({error:'Invalid upload range'});
+   const response=await fetch(u,{method:'PUT',headers:{'Content-Type':m.mime_type,'Content-Range':'bytes '+offset+'-'+(offset+bytes.length-1)+'/'+m.size_bytes},body:bytes,redirect:'manual',signal:AbortSignal.timeout(25000)});
+   if(response.status===308)return res.json({range:response.headers.get('range'),complete:false});
+   if(!response.ok)return res.status(502).json({error:'Drive transfer failed',status:response.status});
+   const file=await response.json();return res.json({complete:true,fileId:file.id});
+  }
   if(b.action==='verify'){
    const access=await authorizeSong(auth,b.songId);
    if(!uuid(b.recordingId)||typeof b.fileId!=='string')return res.status(400).json({error:'Invalid recording'});
