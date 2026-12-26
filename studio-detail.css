@@ -1304,3 +1304,9 @@ html .studio-home .session-console .mix-signal i{background:repeating-linear-gra
 .patch-panel .patch-cables .cable-trace{border-left:3px solid var(--cable-color);padding:3px 6px;color:#eee8d8;font-size:11px;line-height:1.2;text-align:left;flex:1;min-width:0}
 .patch-panel .patch-cables .cable-trace small{display:block;font-size:9px;letter-spacing:.03em;color:#bfc6bd}
 .patch-panel .patch-cables .listitem>button:last-child{min-width:28px;min-height:28px;padding:2px 7px;color:#e9e5d7;font-size:16px}
+
+/* Keep the complete lyric sheet readable and swipe-scrollable before editing. */
+.studio-home .writing-desk .home-lyric-paper.desk-paper-compact .pen-writing-wrap{max-height:none!important;overflow:visible!important}
+.studio-home .writing-desk .home-lyric-paper.desk-paper-compact .desk-paper-content{max-height: min(52vh, 420px)!important;overflow-y:auto!important;overflow-x:hidden!important;touch-action:pan-y;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
+.studio-home .writing-desk .home-lyric-paper.desk-paper-compact .pen-writing-preview{max-height:none!important;overflow:visible!important;touch-action:pan-y}
+.studio-home .writing-desk .home-lyric-paper:not(.desk-paper-compact) .desk-paper-content{max-height:none!important;overflow:visible!important}
