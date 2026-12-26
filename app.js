@@ -502,6 +502,7 @@ function deskCollaboratorRows(song){
 }
 function deskMoreActions(){return deskMenuRow(studioText('Studio Designer'),'desk-nav:Studio Designer','')+deskMenuRow('Gear Closet','gear-closet','')+deskMenuRow('Google Drive','drive-settings','')+deskMenuRow(studioText('Sign out'),'logout','')}
 let closetTab='rack';
+function refreshAfterCloset(){if(!dialog.open)render()}
 function openGearCloset(){
  const d=studioDesign,selected=new Set(eligiblePedals().map(g=>g.id));
  const check=(kind,id,label,on)=>'<label class="gear-check"><input type="checkbox" data-closet-kind="'+kind+'" value="'+e(id)+'" '+(on?'checked':'')+'> '+e(label)+'</label>';
@@ -514,7 +515,9 @@ function openGearCloset(){
  else if(kind==='pedal'){const ids=new Set(eligiblePedals().map(g=>g.id));if(t.checked)ids.add(id);else ids.delete(id);studioDesign=safeDesign({...studioDesign,pedalIds:[...ids]})}
  else if(kind==='amp'){const ids=new Set(studioDesign.ampIds);if(t.checked)ids.add(id);else ids.delete(id);const model=ids.has(studioDesign.ampModel)?studioDesign.ampModel:[...ids][0]||studioDesign.ampModel;studioDesign=safeDesign({...studioDesign,ampIds:[...ids],ampModel:model,ampName:model===studioDesign.ampModel?studioDesign.ampName:'',ampVisible:ids.size>0})}
  else {studioDesign=safeDesign({...studioDesign,ampModel:id,ampName:'',ampVisible:true})}
- queueDesignSave();const scroll=dialog.querySelector('.closet-list').scrollTop;render();openGearCloset();dialog.querySelector('.closet-list').scrollTop=scroll;
+ queueDesignSave(); // Keep the closet DOM and scroll position intact while selecting gear.
+ dialog.querySelectorAll('[data-closet-kind]').forEach(input=>{const k=input.dataset.closetKind;input.checked=(k==='rack'?studioDesign.visible:k==='pedal'?studioDesign.pedalIds:studioDesign.ampIds)?.includes(input.value)??false});
+ dialog.removeEventListener('close',refreshAfterCloset);dialog.addEventListener('close',refreshAfterCloset,{once:true});
  });
 }
 function openDeskSongMenu(){deskMenuDialog('<section class="desk-menu-sheet desk-more-sheet"><div class="desk-menu-actions">'+deskMoreActions()+'</div></section>')}
