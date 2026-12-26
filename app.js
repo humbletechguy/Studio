@@ -892,8 +892,55 @@ controls.addEventListener('click',ev=>{const b=ev.target.closest('[data-design-s
 $('#design-reset').onclick=()=>{if(!confirm(studioText('Reset your studio appearance and block order to the original design? Your gear selections and settings are retained.')))return;const d=studioDesign;studioDesign=safeDesign({language:d.language,ampModel:d.ampModel,ampName:d.ampName,ampVisible:d.ampVisible,customGear:d.customGear,pedalIds:d.pedalIds,rack:d.rack,visible:d.visible,rackConfigured:d.rackConfigured});lightLevel=studioDesign.intensity;queueDesignSave();render()};controls.style.setProperty('--designer-wall-sample',designerMaterial('wall',studioDesign.wall,studioDesign));controls.style.setProperty('--designer-wood-sample',designerMaterial('wood',studioDesign.wood,studioDesign));controls.style.setProperty('--designer-paper-sample',designerMaterial('paper',studioDesign.paper,studioDesign));syncDesignerPreview()}
 
 function studioName(){return studioDesign.name.trim()||defaultStudioName()}
+// The header remembers its own state, independently of song and gear settings.
+const studioHeaderStates=new Map();
+function studioHeaderOpen(){
+ const key=preferenceKey('studio-header-open');if(!key)return true;
+ if(!studioHeaderStates.has(key)){let open=true;try{open=localStorage.getItem(key)!=='false'}catch{}studioHeaderStates.set(key,open)}
+ return studioHeaderStates.get(key)
+}
+function setStudioHeaderOpen(menu,open){
+ menu.open=open;const key=preferenceKey('studio-header-open');
+ if(key){studioHeaderStates.set(key,open);savePreference('studio-header-open',open)}
+ scheduleStudioHeader()
+}
+function studioHeaderLabel(en,fr){return studioLanguage()==='fr'?fr:en}
+function studioSectionButtons(){
+ return [['desk','Desk'],['recorder','Console'],['rack','Rack'],['pedals','Pedals'],['drums','Drums'],['amp','Amp']]
+ .filter(([id])=>id==='rack'?studioDesign.visible.length>0:id==='amp'?studioDesign.ampVisible:true)
+ .map(([id,label])=>'<button type="button" data-studio-jump="'+id+'">'+e(studioText(label))+'</button>').join('')
+}
+let studioHeaderFrame=0,studioHeaderObserver=null;
+function studioHeaderTargets(){return [...root.querySelectorAll('#content > .studio-home > [data-design-room-block]')].filter(el=>!el.hidden&&el.getClientRects().length)}
+function paintStudioHeader(){
+ studioHeaderFrame=0;const header=root.querySelector('.studio-topbar'),home=root.querySelector('#content > .studio-home');if(!header)return;
+ const height=header.getBoundingClientRect().height;
+ if(home)home.style.setProperty('--studio-header-offset',Math.ceil(height+8)+'px');
+ const targets=studioHeaderTargets();let current=null;
+ if(targets.length){
+  const line=height+8;current=targets[0];
+  for(const target of targets)if(target.getBoundingClientRect().top<=line+2)current=target;
+  const scroller=document.scrollingElement;
+  if(scroller&&scroller.scrollHeight>scroller.clientHeight+2&&scroller.scrollTop+scroller.clientHeight>=scroller.scrollHeight-2)current=targets[targets.length-1];
+ }
+ for(const button of header.querySelectorAll('[data-studio-jump]')){
+  const active=current?.dataset.designRoomBlock===button.dataset.studioJump;
+  if(active)button.setAttribute('aria-current','location');else button.removeAttribute('aria-current')
+ }
+}
+function scheduleStudioHeader(){if(!studioHeaderFrame)studioHeaderFrame=requestAnimationFrame(paintStudioHeader)}
+function bindStudioHeader(){
+ const menu=root.querySelector('.studio-jump-menu'),summary=menu?.querySelector('summary');if(!summary)return;
+ summary.addEventListener('click',ev=>{ev.preventDefault();setStudioHeaderOpen(menu,!menu.open)});
+ studioHeaderObserver?.disconnect();
+ if(typeof ResizeObserver==='function'){
+  studioHeaderObserver=new ResizeObserver(scheduleStudioHeader);
+  studioHeaderObserver.observe(menu.closest('header'));const home=root.querySelector('#content > .studio-home');if(home)studioHeaderObserver.observe(home)
+ }
+ scheduleStudioHeader()
+}
 let consoleOpenStates=new Map();let consoleOwner=null;
-function render(){pitchblackStop?.();studioLocale();if(dialog.classList.contains('desk-inline-page')){if(dialog.open)dialog.close();dialog.classList.remove('desk-inline-page');document.body.append(dialog)}const owner=auth?.user?.id;if(owner!==consoleOwner){consoleOpenStates.clear();consoleOwner=owner;if(owner)try{consoleOpenStates=new Map(JSON.parse(localStorage.getItem(preferenceKey('console-open'))||'[]'))}catch{}consoleOpenStates.delete('rack:patch');quickPatchOpen=false;quickFrom='1A';quickTo='2B'}else if(owner&&root.dataset.consoleOwner===owner){const quick=root.querySelector('.quick-patch');if(quick){quickPatchOpen=quick.open;quickFrom=quick.querySelector('[data-quick-from]').value;quickTo=quick.querySelector('[data-quick-to]').value}}const selector='.rack-expand,.drum-machine details';const key=d=>d.closest('.patch-home')?'rack:patch':d.closest('[data-design-unit]')?.dataset.designUnit?'rack:'+d.closest('[data-design-unit]').dataset.designUnit:d.dataset.ampCard?'amp:'+d.dataset.ampCard:d.querySelector('[data-device-host]')?.dataset.deviceHost||d.querySelector('summary')?.textContent.trim().split(/\s+/).slice(0,4).join(' ');if(owner&&root.dataset.consoleOwner===owner)root.querySelectorAll(selector).forEach(d=>{const k=key(d);if(k)consoleOpenStates.set(k,d.open)});if(owner)root.dataset.consoleOwner=owner;else delete root.dataset.consoleOwner;document.title=studioName();applyStudioDesign();persistWorkingState();const rackScroll=$('#patchscroll');if(rackScroll?.clientWidth)patchScroll=rackScroll.scrollLeft;activateSongRack();root.innerHTML='<div class="shell room-'+e(page.toLowerCase().replace(/\s+/g,'-'))+'"><aside class="sidebar"><button class="brand" data-nav="Studio"><img src="/apple-touch-icon.png" alt="" width="40" height="40"><div><h1>'+e(studioName())+'</h1><span>Summerside · PEI</span></div></button>'+mainTabs.map(([p,label,symbol])=>navItem(p,studioText(label),symbol)).join('')+'</aside><main class="main"><header class="topbar studio-topbar"><details class="studio-jump-menu"><summary class="mobilebrand studio-wordmark" aria-label="Studio section navigation">'+studioWordmark()+'</summary><nav aria-label="Studio sections">'+[['desk','Desk'],['recorder','Console'],['rack','Rack'],['pedals','Pedals'],['drums','Drums'],['amp','Amp']].map(([id,label])=>'<button type="button" data-studio-jump="'+id+'">'+e(studioText(label))+'</button>').join('')+'</nav></details><details class="studio-menu"><summary aria-label="'+e(studioText("Open navigation menu"))+'">☰</summary><nav aria-label="'+e(studioText("Main navigation"))+'">'+mainTabs.map(([p,label,symbol])=>navItem(p,studioText(label),symbol)).join('')+'</nav></details></header><div id="content">'+pageContent()+'</div></main></div>';root.querySelectorAll(selector).forEach(d=>{const k=key(d);if(consoleOpenStates.has(k))d.open=consoleOpenStates.get(k);d.addEventListener('toggle',()=>{if(!d.isConnected||auth?.user?.id!==owner||!k)return;consoleOpenStates.set(k,d.open);savePreference('console-open',JSON.stringify([...consoleOpenStates].filter(([id])=>id!=='rack:patch')))})});bindDynamic();bindDriveLibrary();if(page==='Studio'){const song=activeHomeSong();const options=root.querySelector('[data-drive-song-options]');if(options){options.hidden=!song?.id;if(song?.id){options.querySelector('p').textContent=(song.title||'Selected song')+' · optional Drive storage';const select=options.querySelector('[data-drive-contributor]');const members=[...new Set([auth?.user?.id,song.owner,...songShares.filter(x=>x.song_id===song.id&&x.owner_id===song.owner).map(x=>x.collaborator_id)])].filter(Boolean);for(const id of members){const option=document.createElement('option');option.value=id;option.textContent=studioPerson(id);select.append(option)}}}void bindDriveSettings(root,{userId:auth?.user?.id,songId:song?.id,getToken:async()=>{await ensureSession();return auth.access_token}})}}
+function render(){pitchblackStop?.();studioLocale();if(dialog.classList.contains('desk-inline-page')){if(dialog.open)dialog.close();dialog.classList.remove('desk-inline-page');document.body.append(dialog)}const owner=auth?.user?.id;if(owner!==consoleOwner){consoleOpenStates.clear();consoleOwner=owner;if(owner)try{consoleOpenStates=new Map(JSON.parse(localStorage.getItem(preferenceKey('console-open'))||'[]'))}catch{}consoleOpenStates.delete('rack:patch');quickPatchOpen=false;quickFrom='1A';quickTo='2B'}else if(owner&&root.dataset.consoleOwner===owner){const quick=root.querySelector('.quick-patch');if(quick){quickPatchOpen=quick.open;quickFrom=quick.querySelector('[data-quick-from]').value;quickTo=quick.querySelector('[data-quick-to]').value}}const selector='.rack-expand,.drum-machine details';const key=d=>d.closest('.patch-home')?'rack:patch':d.closest('[data-design-unit]')?.dataset.designUnit?'rack:'+d.closest('[data-design-unit]').dataset.designUnit:d.dataset.ampCard?'amp:'+d.dataset.ampCard:d.querySelector('[data-device-host]')?.dataset.deviceHost||d.querySelector('summary')?.textContent.trim().split(/\s+/).slice(0,4).join(' ');if(owner&&root.dataset.consoleOwner===owner)root.querySelectorAll(selector).forEach(d=>{const k=key(d);if(k)consoleOpenStates.set(k,d.open)});if(owner)root.dataset.consoleOwner=owner;else delete root.dataset.consoleOwner;document.title=studioName();applyStudioDesign();persistWorkingState();const rackScroll=$('#patchscroll');if(rackScroll?.clientWidth)patchScroll=rackScroll.scrollLeft;activateSongRack();root.innerHTML='<div class="shell room-'+e(page.toLowerCase().replace(/\s+/g,'-'))+'"><aside class="sidebar"><button class="brand" data-nav="Studio"><img src="/apple-touch-icon.png" alt="" width="40" height="40"><div><h1>'+e(studioName())+'</h1><span>Summerside · PEI</span></div></button>'+mainTabs.map(([p,label,symbol])=>navItem(p,studioText(label),symbol)).join('')+'</aside><main class="main"><header class="topbar studio-topbar"><details class="studio-jump-menu"'+(studioHeaderOpen()?' open':'')+'><summary class="studio-header-toggle" aria-label="'+e(studioHeaderLabel('Studio section navigation','Navigation des sections du studio'))+'"><span class="studio-wordmark">'+studioWordmark()+'</span></summary><nav aria-label="'+e(studioHeaderLabel('Studio sections','Sections du studio'))+'">'+studioSectionButtons()+'</nav></details><details class="studio-menu"><summary aria-label="'+e(studioText("Open navigation menu"))+'">☰</summary><nav aria-label="'+e(studioText("Main navigation"))+'">'+mainTabs.map(([p,label,symbol])=>navItem(p,studioText(label),symbol)).join('')+'</nav></details></header><div id="content">'+pageContent()+'</div></main></div>';root.querySelectorAll(selector).forEach(d=>{const k=key(d);if(consoleOpenStates.has(k))d.open=consoleOpenStates.get(k);d.addEventListener('toggle',()=>{if(!d.isConnected||auth?.user?.id!==owner||!k)return;consoleOpenStates.set(k,d.open);savePreference('console-open',JSON.stringify([...consoleOpenStates].filter(([id])=>id!=='rack:patch')))})});bindDynamic();bindStudioHeader();bindDriveLibrary();if(page==='Studio'){const song=activeHomeSong();const options=root.querySelector('[data-drive-song-options]');if(options){options.hidden=!song?.id;if(song?.id){options.querySelector('p').textContent=(song.title||'Selected song')+' · optional Drive storage';const select=options.querySelector('[data-drive-contributor]');const members=[...new Set([auth?.user?.id,song.owner,...songShares.filter(x=>x.song_id===song.id&&x.owner_id===song.owner).map(x=>x.collaborator_id)])].filter(Boolean);for(const id of members){const option=document.createElement('option');option.value=id;option.textContent=studioPerson(id);select.append(option)}}}void bindDriveSettings(root,{userId:auth?.user?.id,songId:song?.id,getToken:async()=>{await ensureSession();return auth.access_token}})}}
 let eqTouch=null;
 let motionBound=false,vuImpulse=0,vuVelocity=0,vuOffset=0,vuFrame=0,lastTilt=null;
 function paintRackPeak(id,angle){document.querySelectorAll('.mpa-face [data-vu="'+id+'"]').forEach(n=>{const bank=n.closest('.mpa-rack-meter')?.querySelector('.mpa-leds');if(bank)[...bank.children].reverse().forEach((led,i)=>led.classList.toggle('signal-lit',i<Math.min(7,Math.round(Math.max(0,angle+52)*7/104))))})}
@@ -1059,8 +1106,49 @@ html .studio-home .writing-desk .desk-hardware-panel button:disabled{opacity:.45
 html .studio-home .writing-desk.page-turned .desk-hardware-panel{display:grid!important}
 `;document.head.append(deskHardwareStyle);
 
-document.addEventListener('click',ev=>{const b=ev.target.closest('[data-studio-jump]');if(!b){if(!ev.target.closest('.studio-jump-menu'))document.querySelector('.studio-jump-menu')?.removeAttribute('open');return}const id=b.dataset.studioJump;b.closest('details').open=false;if(page!=='Studio')go('Studio');requestAnimationFrame(()=>{const target=document.querySelector('.studio-home [data-design-room-block="'+id+'"]');if(target&&!target.hidden)target.scrollIntoView({behavior:'smooth',block:'start'});else notify('Section not available')})});
-const jumpStyle=document.createElement('style');jumpStyle.textContent='.studio-jump-menu{position:static;min-width:0;width:100%}.studio-jump-menu summary{display:flex;align-items:center;cursor:pointer;list-style:none}.studio-jump-menu summary::-webkit-details-marker{display:none}.studio-jump-menu summary::after{content:none!important}.studio-topbar:has(.studio-jump-menu[open]){flex-wrap:wrap}.studio-jump-menu nav{position:static;width:100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;padding:4px 0 0;border:0;background:transparent;box-shadow:none}.studio-jump-menu:not([open]) nav{display:none}.studio-jump-menu nav button{min-width:0;min-height:32px;padding:0 1px;border:0;background:transparent;box-shadow:none;color:#e4ddc8;font-size:10px;letter-spacing:0;white-space:nowrap;text-transform:none}.studio-home [data-design-room-block]{scroll-margin-top:76px}';document.head.append(jumpStyle);
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('[data-studio-jump]');if(!b)return;const id=b.dataset.studioJump;
+ if(page!=='Studio'||query)go('Studio');
+ requestAnimationFrame(()=>{
+  const target=studioHeaderTargets().find(el=>el.dataset.designRoomBlock===id);
+  const header=root.querySelector('.studio-topbar');
+  if(!target||!header){notify(studioHeaderLabel('Section not available','Section indisponible'));return}
+  const offset=header.getBoundingClientRect().height+8;
+  window.scrollTo({top:Math.max(0,window.scrollY+target.getBoundingClientRect().top-offset),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  scheduleStudioHeader()
+ })
+});
+window.addEventListener('scroll',scheduleStudioHeader,{passive:true});
+window.addEventListener('resize',scheduleStudioHeader,{passive:true});
+const jumpStyle=document.createElement('style');jumpStyle.textContent=`
+html .studio-topbar{
+ position:sticky;top:0;z-index:20;align-items:flex-start;flex-wrap:nowrap!important;gap:8px;
+ padding:calc(6px + env(safe-area-inset-top)) 12px 5px!important;margin-bottom:12px;
+ background:linear-gradient(180deg,#ffffff0b 0%,#00000012 65%,#00000028 100%),var(--designer-room,#273429);
+ border:1px solid #77745c!important;border-top-color:#9b98787a!important;border-bottom-color:#b89a63a0!important;
+ border-radius:0 0 7px 7px;box-shadow:inset 0 1px 0 #fff1,inset 0 -2px 0 #10170f65,0 3px 0 #141b16a0,0 8px 15px #0005!important
+}
+html .studio-topbar .studio-jump-menu{position:static;flex:1 1 0%;min-width:0;width:auto}
+html .studio-topbar .studio-header-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:35px;cursor:pointer;list-style:none;padding:1px 0;touch-action:manipulation}
+html .studio-topbar .studio-header-toggle::-webkit-details-marker{display:none}
+html .studio-topbar .studio-header-toggle::after{content:'';flex:none;width:8px;height:8px;margin:0 5px 3px 0;border:solid #d7bc84;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);opacity:.78;transition:transform .16s ease}
+html .studio-topbar .studio-jump-menu[open] .studio-header-toggle::after{transform:rotate(225deg);margin-bottom:-3px}
+html .studio-topbar .studio-header-toggle .studio-wordmark{display:block;min-width:0;padding:0;font-size:clamp(23px,6vw,29px);line-height:1.1;transition:font-size .16s ease;overflow-wrap:anywhere}
+html .studio-topbar .studio-header-toggle .studio-wordmark::after{content:none}
+html .studio-topbar .studio-jump-menu:not([open]) .studio-wordmark{font-size:clamp(20px,5.4vw,25px)}
+html .studio-topbar .studio-jump-menu nav{position:static;width:100%;display:flex;gap:2px;padding:2px 0 0;border:0;border-top:1px solid #d5b87c24;background:transparent;box-shadow:none}
+html .studio-topbar .studio-jump-menu:not([open]) nav{display:none}
+html .studio-topbar .studio-jump-menu[open] nav{animation:studio-nav-in .15s ease-out}
+html .studio-topbar .studio-jump-menu nav button{position:relative;flex:1 1 0%;min-width:0;min-height:31px;padding:3px 0 5px;border:0;border-radius:3px;background:transparent;box-shadow:none;color:#d8d5c4;font-size:clamp(10px,2.9vw,12px);font-weight:550;letter-spacing:0;white-space:nowrap;text-transform:none}
+html .studio-topbar .studio-jump-menu nav button[aria-current="location"]{color:#f0d498;background:linear-gradient(180deg,transparent,#e3c18010)}
+html .studio-topbar .studio-jump-menu nav button[aria-current="location"]::after{content:'';position:absolute;bottom:1px;left:18%;right:18%;height:2px;border-radius:2px;background:#c5a36a;box-shadow:0 0 5px #d9bd6a30}
+html .studio-topbar .studio-jump-menu nav button:focus-visible,html .studio-topbar .studio-header-toggle:focus-visible{outline:2px solid #d5b87c;outline-offset:1px}
+html .studio-topbar .studio-menu summary{width:35px;height:35px;font-size:20px}
+.studio-home [data-design-room-block]{scroll-margin-top:var(--studio-header-offset,88px)}
+@keyframes studio-nav-in{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:370px){html .studio-topbar{padding-inline:8px!important}html .studio-topbar .studio-jump-menu nav{gap:0}html .studio-topbar .studio-jump-menu nav button{font-size:10px}}
+@media(prefers-reduced-motion:reduce){html .studio-topbar .studio-header-toggle::after,html .studio-topbar .studio-header-toggle .studio-wordmark{transition:none}html .studio-topbar .studio-jump-menu[open] nav{animation:none}}
+`;document.head.append(jumpStyle);
 
 const deskWorkspaceStyle=document.createElement('style');deskWorkspaceStyle.textContent=`
 html .writing-desk.page-turned .desk-hardware-panel{display:grid!important}
