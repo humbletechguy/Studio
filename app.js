@@ -914,7 +914,11 @@ let studioHeaderFrame=0,studioHeaderObserver=null;
 function studioHeaderTargets(){return [...root.querySelectorAll('#content > .studio-home > [data-design-room-block]')].filter(el=>!el.hidden&&el.getClientRects().length)}
 function paintStudioHeader(){
  studioHeaderFrame=0;const header=root.querySelector('.studio-topbar'),home=root.querySelector('#content > .studio-home');if(!header)return;
- const height=header.getBoundingClientRect().height;
+ const nav=header.querySelector('.studio-jump-menu[open] nav');
+ const rect=header.getBoundingClientRect();
+ const fold=nav?Math.max(0,nav.getBoundingClientRect().top-rect.top):0;
+ header.style.setProperty('--studio-title-fold',fold+'px');
+ const height=Math.max(0,rect.height-fold)+Math.max(0,parseFloat(getComputedStyle(header).getPropertyValue('--studio-safe-top'))||0);
  if(home)home.style.setProperty('--studio-header-offset',Math.ceil(height+8)+'px');
  const targets=studioHeaderTargets();let current=null;
  if(targets.length){
@@ -1113,7 +1117,8 @@ document.addEventListener('click',ev=>{
   const target=studioHeaderTargets().find(el=>el.dataset.designRoomBlock===id);
   const header=root.querySelector('.studio-topbar');
   if(!target||!header){notify(studioHeaderLabel('Section not available','Section indisponible'));return}
-  const offset=header.getBoundingClientRect().height+8;
+  const nav=header.querySelector('.studio-jump-menu[open] nav');
+  const offset=(nav?nav.getBoundingClientRect().height+6:header.getBoundingClientRect().height)+ (parseFloat(getComputedStyle(header).getPropertyValue('--studio-safe-top'))||0)+8;
   window.scrollTo({top:Math.max(0,window.scrollY+target.getBoundingClientRect().top-offset),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
   scheduleStudioHeader()
  })
@@ -1122,18 +1127,19 @@ window.addEventListener('scroll',scheduleStudioHeader,{passive:true});
 window.addEventListener('resize',scheduleStudioHeader,{passive:true});
 const jumpStyle=document.createElement('style');jumpStyle.textContent=`
 html .studio-topbar{
- position:sticky;top:0;z-index:20;align-items:flex-start;flex-wrap:nowrap!important;gap:8px;
+ position:sticky;--studio-safe-top:env(safe-area-inset-top, 0px);top:0;z-index:20;align-items:flex-start;flex-wrap:nowrap!important;gap:8px;
  padding:calc(6px + env(safe-area-inset-top)) 12px 5px!important;margin-bottom:12px;
  background:linear-gradient(180deg,#ffffff0b 0%,#00000012 65%,#00000028 100%),var(--designer-room,#273429);
  border:1px solid #77745c!important;border-top-color:#9b98787a!important;border-bottom-color:#b89a63a0!important;
  border-radius:0 0 7px 7px;box-shadow:inset 0 1px 0 #fff1,inset 0 -2px 0 #10170f65,0 3px 0 #141b16a0,0 8px 15px #0005!important
 }
+html .studio-topbar:has(.studio-jump-menu[open]){top:calc(var(--studio-safe-top) - var(--studio-title-fold,0px));}
 html .studio-topbar .studio-jump-menu{position:static;flex:1 1 0%;min-width:0;width:auto}
 html .studio-topbar .studio-header-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:35px;cursor:pointer;list-style:none;padding:1px 0;touch-action:manipulation}
 html .studio-topbar .studio-header-toggle::-webkit-details-marker{display:none}
 html .studio-topbar .studio-header-toggle::after{content:'';flex:none;width:8px;height:8px;margin:0 5px 3px 0;border:solid #d7bc84;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);opacity:.78;transition:transform .16s ease}
 html .studio-topbar .studio-jump-menu[open] .studio-header-toggle::after{transform:rotate(225deg);margin-bottom:-3px}
-html .studio-topbar .studio-header-toggle .studio-wordmark{display:block;min-width:0;padding:0;font-size:clamp(23px,6vw,29px);line-height:1.1;transition:font-size .16s ease;overflow-wrap:anywhere}
+html .studio-topbar .studio-header-toggle .studio-wordmark{display:block;min-width:0;padding:0;font-size:clamp(28px,7.2vw,36px);line-height:1.1;transition:font-size .16s ease;overflow-wrap:anywhere}
 html .studio-topbar .studio-header-toggle .studio-wordmark::after{content:none}
 html .studio-topbar .studio-jump-menu:not([open]) .studio-wordmark{font-size:clamp(20px,5.4vw,25px)}
 html .studio-topbar .studio-jump-menu nav{position:static;width:100%;display:flex;gap:2px;padding:2px 0 0;border:0;border-top:1px solid #d5b87c24;background:transparent;box-shadow:none}
