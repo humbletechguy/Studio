@@ -1139,7 +1139,7 @@ html .studio-topbar .studio-header-toggle{display:flex;align-items:center;justif
 html .studio-topbar .studio-header-toggle::-webkit-details-marker{display:none}
 html .studio-topbar .studio-header-toggle::after{content:'';flex:none;width:8px;height:8px;margin:0 5px 3px 0;border:solid #d7bc84;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);opacity:.78;transition:transform .16s ease}
 html .studio-topbar .studio-jump-menu[open] .studio-header-toggle::after{transform:rotate(225deg);margin-bottom:-3px}
-html .studio-topbar .studio-header-toggle .studio-wordmark{display:block;min-width:0;padding:0;font-size:clamp(28px,7.2vw,36px);line-height:1.1;transition:font-size .16s ease;overflow-wrap:anywhere}
+html .studio-topbar .studio-header-toggle .studio-wordmark{display:block;min-width:0;padding:0;font-size:clamp(34px,9vw,44px);line-height:1.1;transition:font-size .16s ease;overflow-wrap:anywhere}
 html .studio-topbar .studio-header-toggle .studio-wordmark::after{content:none}
 html .studio-topbar .studio-jump-menu:not([open]) .studio-wordmark{font-size:clamp(20px,5.4vw,25px)}
 html .studio-topbar .studio-jump-menu nav{position:static;width:100%;display:flex;gap:2px;padding:2px 0 0;border:0;border-top:1px solid #d5b87c24;background:transparent;box-shadow:none}
