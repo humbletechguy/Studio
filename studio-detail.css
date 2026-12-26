@@ -1285,3 +1285,22 @@ html .studio-home .session-console .mix-pan input{position:absolute;inset:auto 0
 .mix-pan:focus-within .console-pan-dial{outline:2px solid #d6bd82}
 html .studio-home .session-console .mix-signal{height:7px;background:#101713}
 html .studio-home .session-console .mix-signal i{background:repeating-linear-gradient(90deg,transparent 0 5px,#101713 5px 7px),linear-gradient(90deg,#6caa68,#b7c66d 70%,#db9a59)}
+
+
+/* Compact PX3000 patch controls */
+.patch-panel .quick-patch{background:linear-gradient(#333936,#252b29);border:1px solid #777e75;border-radius:4px;color:#e9e5d7;padding:8px;margin:5px 0;font-size:12px}
+.patch-panel .quick-patch summary{color:#e9e5d7;font-weight:600;cursor:pointer;letter-spacing:.02em}
+.quick-patch-grid{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:5px;margin:8px 0}
+.patch-panel .quick-patch-grid label{min-width:0;color:#c5c8bf;font-size:10px;margin:0}
+.patch-panel .quick-patch-grid select{width:100%;min-width:0;font-size:12px;padding:7px 4px;min-height:36px;margin:3px 0 0;color:#f1eadb;background:#171d1b}
+.quick-patch-grid>span{padding-bottom:10px;color:#c9a96d}
+.patch-panel .quick-patch>button{width:100%;min-height:34px;padding:5px;font-size:12px}
+.quick-patch-shortcuts{display:flex;align-items:center;gap:6px;margin-top:6px}
+.patch-panel .quick-patch-shortcuts button{flex:1;color:#e9e5d7;border:1px solid #747e72;min-height:30px;padding:4px;font-size:11px;background:#343c37}
+.quick-patch-shortcuts details{flex:0 0 auto;position:relative}
+.quick-patch-shortcuts details p{position:absolute;right:0;bottom:100%;width:220px;background:#202623;color:#eee8d8;padding:10px;border:1px solid #888;border-radius:4px;z-index:5;font-size:12px;line-height:1.4}
+.patch-panel .patch-jack-label{background:#e6e2d5;color:#222;font:600 8px/1.05 'Arial Narrow',Arial,sans-serif!important;letter-spacing:0!important;padding:2px;min-width:0;max-width:100%;white-space:normal;word-break:normal;overflow-wrap:normal;text-align:center}
+.patch-panel .patch-cables .listitem{padding:4px 6px;gap:6px;min-height:36px}
+.patch-panel .patch-cables .cable-trace{border-left:3px solid var(--cable-color);padding:3px 6px;color:#eee8d8;font-size:11px;line-height:1.2;text-align:left;flex:1;min-width:0}
+.patch-panel .patch-cables .cable-trace small{display:block;font-size:9px;letter-spacing:.03em;color:#bfc6bd}
+.patch-panel .patch-cables .listitem>button:last-child{min-width:28px;min-height:28px;padding:2px 7px;color:#e9e5d7;font-size:16px}
