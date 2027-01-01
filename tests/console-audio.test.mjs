@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {offsetOf,trimOf,endOf,clipLength,playbackSegment,playbackIndices,audibleTrack,clipEdits,resetEdits,latencyMs,micConstraints,routeContext} from '../console-audio.mjs';
+import {offsetOf,trimOf,endOf,clipLength,playbackSegment,playbackIndices,audibleTrack,clipEdits,resetEdits,latencyMs,micConstraints,routeContext,PHONE_MIC,AIRPODS,audioPreferences,openRecordingInput} from '../console-audio.mjs';
 test('recording an empty selected track plays every other assigned track',()=>{
  const state=[{a:{}},{a:{}},{},{a:{}}];
  assert.deepEqual(playbackIndices(state,true,2,2),[0,1,3]);
@@ -49,4 +49,35 @@ test('actual console transport schedules backing tracks while recording selected
  assert.equal(fixture.events.length,2);
  assert.deepEqual(fixture.events.map(x=>[x.path,x.trim,x.duration]),[['track1',0,10],['track2',1,3]]);
  assert.equal(fixture.events[1].when-fixture.events[0].when,2);
+});
+
+test('preferred iPhone setup defaults to phone mic and AirPods without overriding explicit selections',()=>{
+ assert.deepEqual(audioPreferences({},true),{input:PHONE_MIC,output:AIRPODS,latency:0});
+ assert.deepEqual(audioPreferences({input:'usb-interface',output:'',latency:25},true),{input:'usb-interface',output:'',latency:25});
+ assert.deepEqual(audioPreferences({},false),{input:'',output:'',latency:0});
+});
+test('preferred phone mic can be discovered after permission even when AirPods were initially chosen',async()=>{
+ const calls=[],devices=[{kind:'audioinput',deviceId:'phone',label:'iPhone Microphone'},{kind:'audioinput',deviceId:'buds',label:'AirPods Pro'}];
+ let permission=false,stopped=0;
+ const stream=id=>{const track={label:id==='phone'?'iPhone Microphone':'AirPods Pro',getSettings:()=>({deviceId:id}),stop(){stopped++}};return {getAudioTracks:()=>[track],getTracks:()=>[track]}};
+ const media={enumerateDevices:async()=>permission?devices:[],getUserMedia:async c=>{const id=c.audio.deviceId?.exact||'buds';calls.push(id);permission=true;return stream(id)}};
+ const chosen=await openRecordingInput(media,PHONE_MIC);
+ assert.deepEqual(calls,['buds','phone']);assert.equal(chosen.verified,true);assert.equal(chosen.label,'iPhone Microphone');assert.equal(stopped,1);
+});
+test('preferred phone mic will not silently record a known AirPods microphone',async()=>{
+ let stopped=false;const track={label:'AirPods Pro',getSettings:()=>({deviceId:'buds'}),stop(){stopped=true}};
+ const media={enumerateDevices:async()=>[{kind:'audioinput',deviceId:'buds',label:'AirPods Pro'}],getUserMedia:async()=>({getAudioTracks:()=>[track],getTracks:()=>[track]})};
+ await assert.rejects(openRecordingInput(media,PHONE_MIC),/Phone microphone is not active/);assert.equal(stopped,true);
+});
+test('generic system microphone is allowed but never marked as verified phone mic',async()=>{
+ const track={label:'Microphone',getSettings:()=>({deviceId:'opaque'}),stop(){}};
+ const media={enumerateDevices:async()=>[],getUserMedia:async()=>({getAudioTracks:()=>[track],getTracks:()=>[track]})};
+ assert.equal((await openRecordingInput(media,PHONE_MIC)).verified,false);
+});
+test('AirPods preference routes by actual exposed device ID and otherwise follows the OS',async()=>{
+ let selected;const ctx={setSinkId:async id=>{selected=id}};
+ const media={enumerateDevices:async()=>[{kind:'audiooutput',deviceId:'buds-output',label:'AirPods Pro'}]};
+ assert.equal(await routeContext(ctx,AIRPODS,media),true);assert.equal(selected,'buds-output');
+ assert.equal(await routeContext({},AIRPODS,media),false);
+ assert.equal(await routeContext(ctx,AIRPODS,{enumerateDevices:async()=>[]}),false);
 });
