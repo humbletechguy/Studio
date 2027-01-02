@@ -957,3 +957,7 @@ html[data-temperature] .studio-home .rack-fold .oak-rack{box-shadow:inset 0 3px 
  box-sizing:border-box;height:29px;min-height:29px;margin:0;padding:3px 8px;
  font-size:10px;white-space:nowrap
 }
+
+.local-recording-queue:not([hidden]){margin:8px 12px;padding:10px 12px;border:1px solid #b79b65;border-radius:6px;background:rgba(164,125,58,.12)}
+.local-recording-queue p{margin:0 0 8px;font-size:.88rem}
+.local-recording-queue .actions{display:flex;gap:6px;flex-wrap:wrap}

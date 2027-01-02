@@ -1,7 +1,8 @@
 import {URL as BASE} from '../../config.js';
 import {authorizeSong,SongAccessError} from '../../lib/google-song-access.js';
 import {prepareRecording,verifyRecording} from '../../lib/google-recording-store.js';
-import {getGoogleAccessToken} from '../../lib/google-refresh.js';
+import {driveForOwner} from '../../lib/google-drive.js';
+import {getGoogleAccessToken,GoogleReconnectRequired} from '../../lib/google-refresh.js';
 const uuid=v=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
 export default async function handler(req,res){
  res.setHeader('Cache-Control','no-store');
@@ -47,13 +48,18 @@ export default async function handler(req,res){
   }
   if(b.action==='chunk'){
    const access=await authorizeSong(auth,b.songId);
-   if(!uuid(b.recordingId)||typeof b.session!=='string'||typeof b.bytes!=='string'||b.bytes.length>2800000)return res.status(400).json({error:'Invalid chunk'});
+   if(!uuid(b.recordingId)||typeof b.session!=='string'||(!b.probe&&(typeof b.bytes!=='string'||b.bytes.length>2800000)))return res.status(400).json({error:'Invalid chunk'});
    const rows=await db({id:'eq.'+b.recordingId,song_id:'eq.'+access.songId,uploader_id:'eq.'+access.uploaderId,status:'eq.pending'});
    if(rows.length!==1)return res.status(404).json({error:'Recording not found'});
-   const m=rows[0],u=new URL(b.session),bytes=Buffer.from(b.bytes,'base64'),offset=b.offset;
-   if(u.protocol!=='https:'||u.hostname!=='www.googleapis.com'||u.port||u.username||u.password||u.pathname!=='/upload/drive/v3/files'||!u.searchParams.get('upload_id')||!Number.isSafeInteger(offset)||offset<0||!bytes.length||bytes.length>2097152||offset+bytes.length>Number(m.size_bytes))return res.status(400).json({error:'Invalid upload range'});
-   const response=await fetch(u,{method:'PUT',headers:{'Content-Type':m.mime_type,'Content-Range':'bytes '+offset+'-'+(offset+bytes.length-1)+'/'+m.size_bytes},body:bytes,redirect:'manual',signal:AbortSignal.timeout(25000)});
+   const m=rows[0],u=new URL(b.session),bytes=b.probe?Buffer.alloc(0):Buffer.from(b.bytes,'base64'),offset=b.offset;
+   if(u.protocol!=='https:'||u.hostname!=='www.googleapis.com'||u.port||u.username||u.password||u.pathname!=='/upload/drive/v3/files'||!u.searchParams.get('upload_id')||(!b.probe&&(!Number.isSafeInteger(offset)||offset<0||!bytes.length||bytes.length>2097152||offset+bytes.length>Number(m.size_bytes))))return res.status(400).json({error:'Invalid upload range'});
+   const response=await fetch(u,{method:'PUT',headers:{'Content-Type':m.mime_type,'Content-Range':b.probe?'bytes */'+m.size_bytes:'bytes '+offset+'-'+(offset+bytes.length-1)+'/'+m.size_bytes},body:bytes,redirect:'manual',signal:AbortSignal.timeout(25000)});
    if(response.status===308)return res.json({range:response.headers.get('range'),complete:false});
+   if(response.status===404||response.status===410){
+    const drive=await driveForOwner(m.storage_owner_id);const fileId=await drive.findRecording(m.parent_id,m.id);
+    if(fileId)return res.json({complete:true,fileId});
+    return res.status(410).json({error:'Drive upload session expired',code:'upload_expired'});
+   }
    if(!response.ok)return res.status(502).json({error:'Drive transfer failed',status:response.status});
    const file=await response.json();return res.json({complete:true,fileId:file.id});
   }
@@ -70,5 +76,9 @@ export default async function handler(req,res){
    return res.status(200).json({recordingId:m.id,verified:true});
   }
   return res.status(400).json({error:'Invalid action'});
- }catch(e){return res.status(e instanceof SongAccessError?e.status:500).json({error:'Recording operation failed'})}
+ }catch(e){
+  if(e instanceof GoogleReconnectRequired)return res.status(409).json({error:'Reconnect Google Drive to save recordings',code:'google_reconnect_required'});
+  console.warn('Studio recording operation failed',e instanceof SongAccessError?'authorization':e.name);
+  return res.status(e instanceof SongAccessError?e.status:500).json({error:'Recording operation failed'})
+ }
 }

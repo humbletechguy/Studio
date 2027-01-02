@@ -1,3 +1,4 @@
+import {getGoogleAccessToken,GoogleReconnectRequired} from '../../lib/google-refresh.js';
 import {URL as BASE,KEY} from '../../config.js';
 export default async function handler(req,res){
  res.setHeader('Cache-Control','no-store');
@@ -15,6 +16,8 @@ export default async function handler(req,res){
  const r=await fetch(BASE+'/rest/v1/studio_google_credentials?'+new URLSearchParams({user_id:'eq.'+id,select:'user_id'}),{headers:{apikey:service,Authorization:'Bearer '+service},redirect:'error',signal:AbortSignal.timeout(10000)});
  if(!r.ok)return res.json({available:false,connected:false,reason:r.status===401||r.status===403?'database_authorization':'database_unavailable'});
  const rows=await r.json();
- return res.json({available:true,connected:rows.length===1});
+ if(rows.length!==1)return res.json({available:true,connected:false});
+ try{await getGoogleAccessToken(id);return res.json({available:true,connected:true})}
+ catch(err){if(err instanceof GoogleReconnectRequired)return res.json({available:true,connected:false,reason:'reconnect_required'});throw err}
  }catch{return res.status(503).json({available:false,connected:false})}
 }

@@ -1,1 +1,1 @@
-{"name":"the-garden-lodge","version":"0.1.0","private":true,"type":"module","scripts":{"check":"node --check app.js && node --check api/mcp.js"}}
+{"name":"the-garden-lodge","version":"0.1.0","private":true,"type":"module","scripts":{"check":"node --check app.js && node --check console-queue.js && node --check google-audio.js && node --check api/google/recordings.js && node --check api/google/status.js"}}

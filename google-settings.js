@@ -21,8 +21,8 @@ export async function bindDriveSettings(root,{getToken,userId,songId}){
  try{
   const state=await api('status');
   if(!root.contains(button))return;
-  status.textContent=!state.available?'Google Drive setup unavailable':state.connected?'Google Drive connected':'Google Drive not connected';
-  button.textContent=state.connected?'Disconnect Google Drive':'Connect Google Drive';
+  status.textContent=!state.available?'Google Drive setup unavailable':state.connected?'Google Drive connected':state.reason==='reconnect_required'?'Google Drive authorization expired. Reconnect.':'Google Drive not connected';
+  button.textContent=state.connected?'Disconnect Google Drive':state.reason==='reconnect_required'?'Reconnect Google Drive':'Connect Google Drive';
   button.disabled=!state.available;
   button.onclick=async()=>{
    if(state.connected&&!confirm('Disconnect Google Drive? Existing files will remain in Drive.'))return;
